@@ -22,6 +22,7 @@
                       "bridge_manager":  "D:\\projects\\wiki-live-core\\src\\bridge\\wl_bridge_manager.ps1",
                       "builder":  "D:\\projects\\wiki-live-core\\src\\builder\\wl_builder.ps1",
                       "winget":  "D:\\projects\\wiki-live-core\\src\\winget\\wl_winget.ps1",
-                      "history_manager":  "D:\\projects\\wiki-live-core\\src\\history\\wl_history_manager.ps1"
+                      "history_manager":  "D:\\projects\\wiki-live-core\\src\\history\\wl_history_manager.ps1",
+                      "think_engine":  "D:\\projects\\wiki-live-core\\src\\think\\wl_think_engine.ps1"
                   }
 }
