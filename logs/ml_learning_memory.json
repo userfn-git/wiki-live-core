@@ -1,890 +1,914 @@
 {
-    "schema_version":  "2.0",
-    "format":  "json",
-    "updated_at":  "2026-12-14T00:22:13+03:00",
-    "total_events":  147,
-    "events":  [
-                   {
-                       "timestamp":  "2026-12-13T20:57:36+03:00",
-                       "action":  "LINK_ALL",
-                       "status":  "PASS",
-                       "details":  "Linked modules: bridge, format_gate, scope_guard, linker, provisioner"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T20:57:48+03:00",
-                       "action":  "GIT_SYNC",
-                       "status":  "COMMITTED",
-                       "details":  "feature/wikilive-core-sync -\u003e chore(wikilive): sync guards, bridge, provisioner, formats, ml_router \u0026 linker"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T20:58:15+03:00",
-                       "action":  "LINK_ALL",
-                       "status":  "PASS",
-                       "details":  "Linked modules: bridge, format_gate, scope_guard, linker, provisioner"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:00:16+03:00",
-                       "action":  "LINK_ALL",
-                       "status":  "PASS",
-                       "details":  "Linked modules: bridge, format_gate, scope_guard, linker, outputs, provisioner"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:00:16+03:00",
-                       "action":  "wl-link-all",
-                       "status":  "PASS",
-                       "details":  "Executed cleanly via wl-exec"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:00:16+03:00",
-                       "action":  "wl-bridge-check",
-                       "status":  "PASS",
-                       "details":  "Executed cleanly via wl-exec"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:00:18+03:00",
-                       "action":  "GIT_SYNC",
-                       "status":  "COMMITTED",
-                       "details":  "feature/wikilive-core-sync -\u003e chore(wikilive): sync guards, bridge, provisioner, formats, ml_router \u0026 linker"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:00:18+03:00",
-                       "action":  "wl-git-sync",
-                       "status":  "PASS",
-                       "details":  "Executed cleanly via wl-exec"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:04:29+03:00",
-                       "action":  "LINK_ALL",
-                       "status":  "PASS",
-                       "details":  "Linked modules: bridge, format_gate, scope_guard, linker, outputs, provisioner"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:05:10+03:00",
-                       "action":  "GIT_SYNC",
-                       "status":  "COMMITTED",
-                       "details":  "feature/wikilive-core-sync -\u003e chore(wikilive): sync guards, bridge, provisioner, formats, ml_router \u0026 linker"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:07:18+03:00",
-                       "action":  "LINK_ALL",
-                       "status":  "PASS",
-                       "details":  "Linked modules: bridge, format_gate, git_publisher, scope_guard, linker, outputs, provisioner"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:07:22+03:00",
-                       "action":  "GIT_SYNC",
-                       "status":  "COMMITTED",
-                       "details":  "feature/wikilive-core-sync -\u003e chore(wikilive): sync guards, bridge, provisioner, formats, ml_router \u0026 linker"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:12:53+03:00",
-                       "action":  "LINK_ALL",
-                       "status":  "PASS",
-                       "details":  "Linked modules: bridge, format_gate, git_publisher, scope_guard, linker, turbo_bridge, outputs, provisioner"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:15:15+03:00",
-                       "action":  "LINK_ALL",
-                       "status":  "PASS",
-                       "details":  "Linked modules: bridge, bridge_manager, format_gate, git_publisher, scope_guard, linker, turbo_bridge, outputs, provisioner"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:15:26+03:00",
-                       "action":  "LINK_ALL",
-                       "status":  "PASS",
-                       "details":  "Linked modules: bridge, bridge_manager, format_gate, git_publisher, scope_guard, linker, turbo_bridge, outputs, provisioner"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:17:01+03:00",
-                       "action":  "LINK_ALL",
-                       "status":  "PASS",
-                       "details":  "Linked modules: bridge, bridge_manager, format_gate, git_publisher, scope_guard, linker, turbo_bridge, outputs, provisioner"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:19:52+03:00",
-                       "action":  "LINK_ALL",
-                       "status":  "PASS",
-                       "details":  "Linked modules: bridge, bridge_manager, builder, format_gate, git_publisher, scope_guard, linker, turbo_bridge, outputs, provisioner"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:19:56+03:00",
-                       "action":  "BUILD_RUST",
-                       "status":  "PASS",
-                       "details":  "Built D:\\projects\\wiki-live-core\\docs\\RUST cleanly"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:21:58+03:00",
-                       "action":  "LINK_ALL",
-                       "status":  "PASS",
-                       "details":  "Linked modules: bridge, bridge_manager, builder, format_gate, git_publisher, scope_guard, linker, turbo_bridge, outputs, provisioner, winget"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:22:07+03:00",
-                       "action":  "LINK_ALL",
-                       "status":  "PASS",
-                       "details":  "Linked modules: bridge, bridge_manager, builder, format_gate, git_publisher, scope_guard, linker, turbo_bridge, outputs, provisioner, winget"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:29:32+03:00",
-                       "action":  "GIT_PUSH",
-                       "status":  "PASS",
-                       "details":  "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:31:11+03:00",
-                       "action":  "LINK_ALL",
-                       "status":  "PASS",
-                       "details":  "Linked modules: bridge, bridge_manager, builder, format_gate, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, winget"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:31:11+03:00",
-                       "action":  "LINK_ALL",
-                       "status":  "PASS",
-                       "details":  "Linked modules: bridge, bridge_manager, builder, format_gate, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, winget"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:31:13+03:00",
-                       "action":  "GIT_SYNC",
-                       "status":  "COMMITTED",
-                       "details":  "feature/wikilive-core-clean -\u003e feat(wikilive): add history task-queue manager \u0026 complete deferred foundational updates"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:31:19+03:00",
-                       "action":  "GIT_PUSH",
-                       "status":  "PASS",
-                       "details":  "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:33:54+03:00",
-                       "action":  "LINK_ALL",
-                       "status":  "PASS",
-                       "details":  "Linked modules: bridge, bridge_manager, builder, format_gate, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:33:55+03:00",
-                       "action":  "THINK_AUDIT",
-                       "status":  "FINDINGS",
-                       "details":  "Local bloated branch \u0027feature/wikilive-core-sync\u0027 still exists. | Dependabot vulnerabilities source: D:\\projects\\wiki-live-core\\package-lock.json"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:34:08+03:00",
-                       "action":  "LINK_ALL",
-                       "status":  "PASS",
-                       "details":  "Linked modules: bridge, bridge_manager, builder, format_gate, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:34:09+03:00",
-                       "action":  "THINK_AUDIT",
-                       "status":  "FINDINGS",
-                       "details":  "Local bloated branch \u0027feature/wikilive-core-sync\u0027 still exists. | Dependabot vulnerabilities source: D:\\projects\\wiki-live-core\\package-lock.json"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:35:20+03:00",
-                       "action":  "LINK_ALL",
-                       "status":  "PASS",
-                       "details":  "Linked modules: bridge, bridge_manager, builder, format_gate, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:35:24+03:00",
-                       "action":  "WINGET_INSTALL",
-                       "status":  "PASS",
-                       "details":  "Installed jqlang.jq (jq)"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:35:24+03:00",
-                       "action":  "LINK_ALL",
-                       "status":  "PASS",
-                       "details":  "Linked modules: bridge, bridge_manager, builder, format_gate, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:35:26+03:00",
-                       "action":  "GIT_SYNC",
-                       "status":  "COMMITTED",
-                       "details":  "feature/wikilive-core-clean -\u003e feat(wikilive): add winget department, builder, bridge manager \u0026 unified wsave"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:35:33+03:00",
-                       "action":  "GIT_PUSH",
-                       "status":  "PASS",
-                       "details":  "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:35:48+03:00",
-                       "action":  "LINK_ALL",
-                       "status":  "PASS",
-                       "details":  "Linked modules: bridge, bridge_manager, builder, format_gate, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:36:43+03:00",
-                       "action":  "THINK_AUDIT",
-                       "status":  "FINDINGS",
-                       "details":  "Local bloated branch \u0027feature/wikilive-core-sync\u0027 still exists. | Dependabot vulnerabilities source: D:\\projects\\wiki-live-core\\package-lock.json"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:37:17+03:00",
-                       "action":  "THINK_AUDIT",
-                       "status":  "FINDINGS",
-                       "details":  "Dependabot vulnerabilities source: D:\\projects\\wiki-live-core\\package-lock.json"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:39:13+03:00",
-                       "action":  "LINK_ALL",
-                       "status":  "PASS",
-                       "details":  "Linked modules: bridge, bridge_manager, builder, format_gate, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:39:19+03:00",
-                       "action":  "OMNI_THINK",
-                       "status":  "FINDINGS",
-                       "details":  "Missing manifest endpoints: think_omni_map"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:41:49+03:00",
-                       "action":  "LINK_ALL",
-                       "status":  "PASS",
-                       "details":  "Linked modules: bridge, bridge_manager, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:43:36+03:00",
-                       "action":  "LINK_ALL",
-                       "status":  "PASS",
-                       "details":  "Linked modules: autopilot, bridge, bridge_manager, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:43:36+03:00",
-                       "action":  "LINK_ALL",
-                       "status":  "PASS",
-                       "details":  "Linked modules: autopilot, bridge, bridge_manager, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:43:42+03:00",
-                       "action":  "AUTO_COMMIT",
-                       "status":  "PASS",
-                       "details":  "ai-in-the-terminal (main): 2 files"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:43:45+03:00",
-                       "action":  "AUTO_COMMIT",
-                       "status":  "PASS",
-                       "details":  "fn-terminal (master): 18 files"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:43:47+03:00",
-                       "action":  "AUTO_COMMIT",
-                       "status":  "PASS",
-                       "details":  "wiki-live-core (feature/wikilive-core-clean): 9 files"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:43:54+03:00",
-                       "action":  "LINK_ALL",
-                       "status":  "PASS",
-                       "details":  "Linked modules: autopilot, bridge, bridge_manager, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:43:56+03:00",
-                       "action":  "GIT_SYNC",
-                       "status":  "COMMITTED",
-                       "details":  "feature/wikilive-core-clean -\u003e chore(autopilot): autonomous commit, think-fix \u0026 sync"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:44:01+03:00",
-                       "action":  "GIT_PUSH",
-                       "status":  "PASS",
-                       "details":  "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:46:39+03:00",
-                       "action":  "LINK_ALL",
-                       "status":  "PASS",
-                       "details":  "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:46:39+03:00",
-                       "action":  "FNT_BRIDGE_SYNC",
-                       "status":  "PASS",
-                       "details":  "Synced to D:\\projects\\fn-terminal\\logs\\fn_think_bridge.json"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:46:59+03:00",
-                       "action":  "FNT_BRIDGE_SYNC",
-                       "status":  "PASS",
-                       "details":  "Synced to D:\\projects\\fn-terminal\\logs\\fn_think_bridge.json"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:47:38+03:00",
-                       "action":  "LINK_ALL",
-                       "status":  "PASS",
-                       "details":  "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:47:45+03:00",
-                       "action":  "AUTO_COMMIT",
-                       "status":  "PASS",
-                       "details":  "fn-terminal (master): 1 files"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:47:48+03:00",
-                       "action":  "AUTO_COMMIT",
-                       "status":  "PASS",
-                       "details":  "wiki-live-core (feature/wikilive-core-clean): 5 files"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:47:54+03:00",
-                       "action":  "FNT_BRIDGE_SYNC",
-                       "status":  "PASS",
-                       "details":  "Synced to D:\\projects\\fn-terminal\\logs\\fn_think_bridge.json"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:47:54+03:00",
-                       "action":  "LINK_ALL",
-                       "status":  "PASS",
-                       "details":  "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:47:56+03:00",
-                       "action":  "GIT_SYNC",
-                       "status":  "COMMITTED",
-                       "details":  "feature/wikilive-core-clean -\u003e chore(autopilot): autonomous commit, think-fix \u0026 sync"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:48:01+03:00",
-                       "action":  "GIT_PUSH",
-                       "status":  "PASS",
-                       "details":  "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:48:15+03:00",
-                       "action":  "LINK_ALL",
-                       "status":  "PASS",
-                       "details":  "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:48:23+03:00",
-                       "action":  "AUTO_COMMIT",
-                       "status":  "PASS",
-                       "details":  "fn-terminal (master): 1 files"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:48:25+03:00",
-                       "action":  "AUTO_COMMIT",
-                       "status":  "PASS",
-                       "details":  "wiki-live-core (feature/wikilive-core-clean): 1 files"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:48:31+03:00",
-                       "action":  "FNT_BRIDGE_SYNC",
-                       "status":  "PASS",
-                       "details":  "Synced to D:\\projects\\fn-terminal\\logs\\fn_think_bridge.json"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:48:31+03:00",
-                       "action":  "LINK_ALL",
-                       "status":  "PASS",
-                       "details":  "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:48:33+03:00",
-                       "action":  "GIT_SYNC",
-                       "status":  "COMMITTED",
-                       "details":  "feature/wikilive-core-clean -\u003e chore(autopilot): autonomous commit, think-fix \u0026 sync"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:48:38+03:00",
-                       "action":  "GIT_PUSH",
-                       "status":  "PASS",
-                       "details":  "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:56:35+03:00",
-                       "action":  "LINK_ALL",
-                       "status":  "PASS",
-                       "details":  "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:56:42+03:00",
-                       "action":  "AUTO_COMMIT",
-                       "status":  "PASS",
-                       "details":  "fn-terminal (master): 2 files"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:56:44+03:00",
-                       "action":  "AUTO_COMMIT",
-                       "status":  "PASS",
-                       "details":  "wiki-live-core (feature/wikilive-core-clean): 1 files"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:56:50+03:00",
-                       "action":  "FNT_BRIDGE_SYNC",
-                       "status":  "PASS",
-                       "details":  "Synced to D:\\projects\\fn-terminal\\logs\\fn_think_bridge.json"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:56:51+03:00",
-                       "action":  "LINK_ALL",
-                       "status":  "PASS",
-                       "details":  "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:56:53+03:00",
-                       "action":  "GIT_SYNC",
-                       "status":  "COMMITTED",
-                       "details":  "feature/wikilive-core-clean -\u003e chore(autopilot): autonomous commit, think-fix \u0026 sync"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T21:56:58+03:00",
-                       "action":  "GIT_PUSH",
-                       "status":  "PASS",
-                       "details":  "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T23:32:25+03:00",
-                       "action":  "LINK_ALL",
-                       "status":  "PASS",
-                       "details":  "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T23:32:33+03:00",
-                       "action":  "AUTO_COMMIT",
-                       "status":  "PASS",
-                       "details":  "fn-terminal (master): 7 files"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T23:32:36+03:00",
-                       "action":  "AUTO_COMMIT",
-                       "status":  "PASS",
-                       "details":  "wiki-live-core (feature/wikilive-core-clean): 1 files"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T23:32:55+03:00",
-                       "action":  "FNT_BRIDGE_SYNC",
-                       "status":  "PASS",
-                       "details":  "Synced to D:\\projects\\fn-terminal\\logs\\fn_think_bridge.json"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T23:32:55+03:00",
-                       "action":  "LINK_ALL",
-                       "status":  "PASS",
-                       "details":  "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T23:32:57+03:00",
-                       "action":  "GIT_SYNC",
-                       "status":  "COMMITTED",
-                       "details":  "feature/wikilive-core-clean -\u003e chore(autopilot): autonomous commit, think-fix \u0026 sync"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T23:33:04+03:00",
-                       "action":  "GIT_PUSH",
-                       "status":  "PASS",
-                       "details":  "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T23:36:28+03:00",
-                       "action":  "LINK_ALL",
-                       "status":  "PASS",
-                       "details":  "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T23:36:36+03:00",
-                       "action":  "AUTO_COMMIT",
-                       "status":  "PASS",
-                       "details":  "fn-terminal (master): 4 files"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T23:36:39+03:00",
-                       "action":  "AUTO_COMMIT",
-                       "status":  "PASS",
-                       "details":  "wiki-live-core (feature/wikilive-core-clean): 1 files"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T23:36:46+03:00",
-                       "action":  "FNT_BRIDGE_SYNC",
-                       "status":  "PASS",
-                       "details":  "Synced to D:\\projects\\fn-terminal\\logs\\fn_think_bridge.json"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T23:36:46+03:00",
-                       "action":  "LINK_ALL",
-                       "status":  "PASS",
-                       "details":  "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T23:36:48+03:00",
-                       "action":  "GIT_SYNC",
-                       "status":  "COMMITTED",
-                       "details":  "feature/wikilive-core-clean -\u003e chore(autopilot): autonomous commit, think-fix \u0026 sync"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T23:36:53+03:00",
-                       "action":  "GIT_PUSH",
-                       "status":  "PASS",
-                       "details":  "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T23:51:20+03:00",
-                       "action":  "LINK_ALL",
-                       "status":  "PASS",
-                       "details":  "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T23:51:27+03:00",
-                       "action":  "AUTO_COMMIT",
-                       "status":  "PASS",
-                       "details":  "fn-terminal (master): 4 files"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T23:51:30+03:00",
-                       "action":  "AUTO_COMMIT",
-                       "status":  "PASS",
-                       "details":  "wiki-live-core (feature/wikilive-core-clean): 1 files"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T23:51:37+03:00",
-                       "action":  "FNT_BRIDGE_SYNC",
-                       "status":  "PASS",
-                       "details":  "Synced to D:\\projects\\fn-terminal\\logs\\fn_think_bridge.json"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T23:51:37+03:00",
-                       "action":  "LINK_ALL",
-                       "status":  "PASS",
-                       "details":  "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T23:51:39+03:00",
-                       "action":  "GIT_SYNC",
-                       "status":  "COMMITTED",
-                       "details":  "feature/wikilive-core-clean -\u003e chore(autopilot): autonomous commit, think-fix \u0026 sync"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T23:51:44+03:00",
-                       "action":  "GIT_PUSH",
-                       "status":  "PASS",
-                       "details":  "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T23:57:51+03:00",
-                       "action":  "LINK_ALL",
-                       "status":  "PASS",
-                       "details":  "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T23:57:59+03:00",
-                       "action":  "AUTO_COMMIT",
-                       "status":  "PASS",
-                       "details":  "fn-terminal (master): 3 files"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T23:58:01+03:00",
-                       "action":  "AUTO_COMMIT",
-                       "status":  "PASS",
-                       "details":  "wiki-live-core (feature/wikilive-core-clean): 1 files"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T23:58:08+03:00",
-                       "action":  "FNT_BRIDGE_SYNC",
-                       "status":  "PASS",
-                       "details":  "Synced to D:\\projects\\fn-terminal\\logs\\fn_think_bridge.json"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T23:58:08+03:00",
-                       "action":  "LINK_ALL",
-                       "status":  "PASS",
-                       "details":  "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T23:58:11+03:00",
-                       "action":  "GIT_SYNC",
-                       "status":  "COMMITTED",
-                       "details":  "feature/wikilive-core-clean -\u003e chore(autopilot): autonomous commit, think-fix \u0026 sync"
-                   },
-                   {
-                       "timestamp":  "2026-12-13T23:58:16+03:00",
-                       "action":  "GIT_PUSH",
-                       "status":  "PASS",
-                       "details":  "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
-                   },
-                   {
-                       "timestamp":  "2026-12-14T00:00:48+03:00",
-                       "action":  "LINK_ALL",
-                       "status":  "PASS",
-                       "details":  "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
-                   },
-                   {
-                       "timestamp":  "2026-12-14T00:00:56+03:00",
-                       "action":  "AUTO_COMMIT",
-                       "status":  "PASS",
-                       "details":  "fn-terminal (master): 4 files"
-                   },
-                   {
-                       "timestamp":  "2026-12-14T00:00:59+03:00",
-                       "action":  "AUTO_COMMIT",
-                       "status":  "PASS",
-                       "details":  "wiki-live-core (feature/wikilive-core-clean): 1 files"
-                   },
-                   {
-                       "timestamp":  "2026-12-14T00:01:06+03:00",
-                       "action":  "FNT_BRIDGE_SYNC",
-                       "status":  "PASS",
-                       "details":  "Synced to D:\\projects\\fn-terminal\\logs\\fn_think_bridge.json"
-                   },
-                   {
-                       "timestamp":  "2026-12-14T00:01:06+03:00",
-                       "action":  "LINK_ALL",
-                       "status":  "PASS",
-                       "details":  "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
-                   },
-                   {
-                       "timestamp":  "2026-12-14T00:01:08+03:00",
-                       "action":  "GIT_SYNC",
-                       "status":  "COMMITTED",
-                       "details":  "feature/wikilive-core-clean -\u003e chore(autopilot): autonomous commit, think-fix \u0026 sync"
-                   },
-                   {
-                       "timestamp":  "2026-12-14T00:01:14+03:00",
-                       "action":  "GIT_PUSH",
-                       "status":  "PASS",
-                       "details":  "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
-                   },
-                   {
-                       "timestamp":  "2026-12-14T00:03:03+03:00",
-                       "action":  "LINK_ALL",
-                       "status":  "PASS",
-                       "details":  "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
-                   },
-                   {
-                       "timestamp":  "2026-12-14T00:03:11+03:00",
-                       "action":  "AUTO_COMMIT",
-                       "status":  "PASS",
-                       "details":  "fn-terminal (master): 1 files"
-                   },
-                   {
-                       "timestamp":  "2026-12-14T00:03:14+03:00",
-                       "action":  "AUTO_COMMIT",
-                       "status":  "PASS",
-                       "details":  "wiki-live-core (feature/wikilive-core-clean): 1 files"
-                   },
-                   {
-                       "timestamp":  "2026-12-14T00:03:21+03:00",
-                       "action":  "FNT_BRIDGE_SYNC",
-                       "status":  "PASS",
-                       "details":  "Synced to D:\\projects\\fn-terminal\\logs\\fn_think_bridge.json"
-                   },
-                   {
-                       "timestamp":  "2026-12-14T00:03:21+03:00",
-                       "action":  "LINK_ALL",
-                       "status":  "PASS",
-                       "details":  "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
-                   },
-                   {
-                       "timestamp":  "2026-12-14T00:03:23+03:00",
-                       "action":  "GIT_SYNC",
-                       "status":  "COMMITTED",
-                       "details":  "feature/wikilive-core-clean -\u003e chore(autopilot): autonomous commit, think-fix \u0026 sync"
-                   },
-                   {
-                       "timestamp":  "2026-12-14T00:03:30+03:00",
-                       "action":  "GIT_PUSH",
-                       "status":  "PASS",
-                       "details":  "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
-                   },
-                   {
-                       "timestamp":  "2026-12-14T00:04:35+03:00",
-                       "action":  "LINK_ALL",
-                       "status":  "PASS",
-                       "details":  "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
-                   },
-                   {
-                       "timestamp":  "2026-12-14T00:08:49+03:00",
-                       "action":  "AUTO_COMMIT",
-                       "status":  "PASS",
-                       "details":  "fn-terminal (master): 4 files"
-                   },
-                   {
-                       "timestamp":  "2026-12-14T00:08:52+03:00",
-                       "action":  "AUTO_COMMIT",
-                       "status":  "PASS",
-                       "details":  "wiki-live-core (feature/wikilive-core-clean): 1 files"
-                   },
-                   {
-                       "timestamp":  "2026-12-14T00:08:59+03:00",
-                       "action":  "FNT_BRIDGE_SYNC",
-                       "status":  "PASS",
-                       "details":  "Synced to D:\\projects\\fn-terminal\\logs\\fn_think_bridge.json"
-                   },
-                   {
-                       "timestamp":  "2026-12-14T00:08:59+03:00",
-                       "action":  "LINK_ALL",
-                       "status":  "PASS",
-                       "details":  "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
-                   },
-                   {
-                       "timestamp":  "2026-12-14T00:09:01+03:00",
-                       "action":  "GIT_SYNC",
-                       "status":  "COMMITTED",
-                       "details":  "feature/wikilive-core-clean -\u003e chore(autopilot): autonomous commit, think-fix \u0026 sync"
-                   },
-                   {
-                       "timestamp":  "2026-12-14T00:09:07+03:00",
-                       "action":  "GIT_PUSH",
-                       "status":  "PASS",
-                       "details":  "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
-                   },
-                   {
-                       "timestamp":  "2026-12-14T00:10:55+03:00",
-                       "action":  "LINK_ALL",
-                       "status":  "PASS",
-                       "details":  "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
-                   },
-                   {
-                       "timestamp":  "2026-12-14T00:11:03+03:00",
-                       "action":  "AUTO_COMMIT",
-                       "status":  "PASS",
-                       "details":  "fn-terminal (master): 6 files"
-                   },
-                   {
-                       "timestamp":  "2026-12-14T00:11:06+03:00",
-                       "action":  "AUTO_COMMIT",
-                       "status":  "PASS",
-                       "details":  "wiki-live-core (feature/wikilive-core-clean): 1 files"
-                   },
-                   {
-                       "timestamp":  "2026-12-14T00:11:13+03:00",
-                       "action":  "FNT_BRIDGE_SYNC",
-                       "status":  "PASS",
-                       "details":  "Synced to D:\\projects\\fn-terminal\\logs\\fn_think_bridge.json"
-                   },
-                   {
-                       "timestamp":  "2026-12-14T00:11:13+03:00",
-                       "action":  "LINK_ALL",
-                       "status":  "PASS",
-                       "details":  "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
-                   },
-                   {
-                       "timestamp":  "2026-12-14T00:11:15+03:00",
-                       "action":  "GIT_SYNC",
-                       "status":  "COMMITTED",
-                       "details":  "feature/wikilive-core-clean -\u003e chore(autopilot): autonomous commit, think-fix \u0026 sync"
-                   },
-                   {
-                       "timestamp":  "2026-12-14T00:11:20+03:00",
-                       "action":  "GIT_PUSH",
-                       "status":  "PASS",
-                       "details":  "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
-                   },
-                   {
-                       "timestamp":  "2026-12-14T00:12:58+03:00",
-                       "action":  "LINK_ALL",
-                       "status":  "PASS",
-                       "details":  "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
-                   },
-                   {
-                       "timestamp":  "2026-12-14T00:13:05+03:00",
-                       "action":  "AUTO_COMMIT",
-                       "status":  "PASS",
-                       "details":  "fn-terminal (master): 3 files"
-                   },
-                   {
-                       "timestamp":  "2026-12-14T00:13:08+03:00",
-                       "action":  "AUTO_COMMIT",
-                       "status":  "PASS",
-                       "details":  "wiki-live-core (feature/wikilive-core-clean): 1 files"
-                   },
-                   {
-                       "timestamp":  "2026-12-14T00:13:14+03:00",
-                       "action":  "FNT_BRIDGE_SYNC",
-                       "status":  "PASS",
-                       "details":  "Synced to D:\\projects\\fn-terminal\\logs\\fn_think_bridge.json"
-                   },
-                   {
-                       "timestamp":  "2026-12-14T00:13:14+03:00",
-                       "action":  "LINK_ALL",
-                       "status":  "PASS",
-                       "details":  "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
-                   },
-                   {
-                       "timestamp":  "2026-12-14T00:13:16+03:00",
-                       "action":  "GIT_SYNC",
-                       "status":  "COMMITTED",
-                       "details":  "feature/wikilive-core-clean -\u003e chore(autopilot): autonomous commit, think-fix \u0026 sync"
-                   },
-                   {
-                       "timestamp":  "2026-12-14T00:13:22+03:00",
-                       "action":  "GIT_PUSH",
-                       "status":  "PASS",
-                       "details":  "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
-                   },
-                   {
-                       "timestamp":  "2026-12-14T00:18:06+03:00",
-                       "action":  "LINK_ALL",
-                       "status":  "PASS",
-                       "details":  "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
-                   },
-                   {
-                       "timestamp":  "2026-12-14T00:18:14+03:00",
-                       "action":  "AUTO_COMMIT",
-                       "status":  "PASS",
-                       "details":  "fn-terminal (master): 3 files"
-                   },
-                   {
-                       "timestamp":  "2026-12-14T00:18:17+03:00",
-                       "action":  "AUTO_COMMIT",
-                       "status":  "PASS",
-                       "details":  "wiki-live-core (feature/wikilive-core-clean): 1 files"
-                   },
-                   {
-                       "timestamp":  "2026-12-14T00:18:23+03:00",
-                       "action":  "FNT_BRIDGE_SYNC",
-                       "status":  "PASS",
-                       "details":  "Synced to D:\\projects\\fn-terminal\\logs\\fn_think_bridge.json"
-                   },
-                   {
-                       "timestamp":  "2026-12-14T00:18:23+03:00",
-                       "action":  "LINK_ALL",
-                       "status":  "PASS",
-                       "details":  "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
-                   },
-                   {
-                       "timestamp":  "2026-12-14T00:18:25+03:00",
-                       "action":  "GIT_SYNC",
-                       "status":  "COMMITTED",
-                       "details":  "feature/wikilive-core-clean -\u003e chore(autopilot): autonomous commit, think-fix \u0026 sync"
-                   },
-                   {
-                       "timestamp":  "2026-12-14T00:18:31+03:00",
-                       "action":  "GIT_PUSH",
-                       "status":  "PASS",
-                       "details":  "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
-                   },
-                   {
-                       "timestamp":  "2026-12-14T00:21:55+03:00",
-                       "action":  "LINK_ALL",
-                       "status":  "PASS",
-                       "details":  "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
-                   },
-                   {
-                       "timestamp":  "2026-12-14T00:22:03+03:00",
-                       "action":  "AUTO_COMMIT",
-                       "status":  "PASS",
-                       "details":  "fn-terminal (master): 3 files"
-                   },
-                   {
-                       "timestamp":  "2026-12-14T00:22:06+03:00",
-                       "action":  "AUTO_COMMIT",
-                       "status":  "PASS",
-                       "details":  "wiki-live-core (feature/wikilive-core-clean): 1 files"
-                   },
-                   {
-                       "timestamp":  "2026-12-14T00:22:12+03:00",
-                       "action":  "FNT_BRIDGE_SYNC",
-                       "status":  "PASS",
-                       "details":  "Synced to D:\\projects\\fn-terminal\\logs\\fn_think_bridge.json"
-                   },
-                   {
-                       "timestamp":  "2026-12-14T00:22:13+03:00",
-                       "action":  "LINK_ALL",
-                       "status":  "PASS",
-                       "details":  "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
-                   }
-               ]
+  "schema_version": "2.0",
+  "format": "json",
+  "updated_at": "2026-12-14T00:26:02+03:00",
+  "total_events": 151,
+  "events": [
+    {
+      "timestamp": "2026-12-13T20:57:36+03:00",
+      "action": "LINK_ALL",
+      "status": "PASS",
+      "details": "Linked modules: bridge, format_gate, scope_guard, linker, provisioner"
+    },
+    {
+      "timestamp": "2026-12-13T20:57:48+03:00",
+      "action": "GIT_SYNC",
+      "status": "COMMITTED",
+      "details": "feature/wikilive-core-sync -> chore(wikilive): sync guards, bridge, provisioner, formats, ml_router & linker"
+    },
+    {
+      "timestamp": "2026-12-13T20:58:15+03:00",
+      "action": "LINK_ALL",
+      "status": "PASS",
+      "details": "Linked modules: bridge, format_gate, scope_guard, linker, provisioner"
+    },
+    {
+      "timestamp": "2026-12-13T21:00:16+03:00",
+      "action": "LINK_ALL",
+      "status": "PASS",
+      "details": "Linked modules: bridge, format_gate, scope_guard, linker, outputs, provisioner"
+    },
+    {
+      "timestamp": "2026-12-13T21:00:16+03:00",
+      "action": "wl-link-all",
+      "status": "PASS",
+      "details": "Executed cleanly via wl-exec"
+    },
+    {
+      "timestamp": "2026-12-13T21:00:16+03:00",
+      "action": "wl-bridge-check",
+      "status": "PASS",
+      "details": "Executed cleanly via wl-exec"
+    },
+    {
+      "timestamp": "2026-12-13T21:00:18+03:00",
+      "action": "GIT_SYNC",
+      "status": "COMMITTED",
+      "details": "feature/wikilive-core-sync -> chore(wikilive): sync guards, bridge, provisioner, formats, ml_router & linker"
+    },
+    {
+      "timestamp": "2026-12-13T21:00:18+03:00",
+      "action": "wl-git-sync",
+      "status": "PASS",
+      "details": "Executed cleanly via wl-exec"
+    },
+    {
+      "timestamp": "2026-12-13T21:04:29+03:00",
+      "action": "LINK_ALL",
+      "status": "PASS",
+      "details": "Linked modules: bridge, format_gate, scope_guard, linker, outputs, provisioner"
+    },
+    {
+      "timestamp": "2026-12-13T21:05:10+03:00",
+      "action": "GIT_SYNC",
+      "status": "COMMITTED",
+      "details": "feature/wikilive-core-sync -> chore(wikilive): sync guards, bridge, provisioner, formats, ml_router & linker"
+    },
+    {
+      "timestamp": "2026-12-13T21:07:18+03:00",
+      "action": "LINK_ALL",
+      "status": "PASS",
+      "details": "Linked modules: bridge, format_gate, git_publisher, scope_guard, linker, outputs, provisioner"
+    },
+    {
+      "timestamp": "2026-12-13T21:07:22+03:00",
+      "action": "GIT_SYNC",
+      "status": "COMMITTED",
+      "details": "feature/wikilive-core-sync -> chore(wikilive): sync guards, bridge, provisioner, formats, ml_router & linker"
+    },
+    {
+      "timestamp": "2026-12-13T21:12:53+03:00",
+      "action": "LINK_ALL",
+      "status": "PASS",
+      "details": "Linked modules: bridge, format_gate, git_publisher, scope_guard, linker, turbo_bridge, outputs, provisioner"
+    },
+    {
+      "timestamp": "2026-12-13T21:15:15+03:00",
+      "action": "LINK_ALL",
+      "status": "PASS",
+      "details": "Linked modules: bridge, bridge_manager, format_gate, git_publisher, scope_guard, linker, turbo_bridge, outputs, provisioner"
+    },
+    {
+      "timestamp": "2026-12-13T21:15:26+03:00",
+      "action": "LINK_ALL",
+      "status": "PASS",
+      "details": "Linked modules: bridge, bridge_manager, format_gate, git_publisher, scope_guard, linker, turbo_bridge, outputs, provisioner"
+    },
+    {
+      "timestamp": "2026-12-13T21:17:01+03:00",
+      "action": "LINK_ALL",
+      "status": "PASS",
+      "details": "Linked modules: bridge, bridge_manager, format_gate, git_publisher, scope_guard, linker, turbo_bridge, outputs, provisioner"
+    },
+    {
+      "timestamp": "2026-12-13T21:19:52+03:00",
+      "action": "LINK_ALL",
+      "status": "PASS",
+      "details": "Linked modules: bridge, bridge_manager, builder, format_gate, git_publisher, scope_guard, linker, turbo_bridge, outputs, provisioner"
+    },
+    {
+      "timestamp": "2026-12-13T21:19:56+03:00",
+      "action": "BUILD_RUST",
+      "status": "PASS",
+      "details": "Built D:\\projects\\wiki-live-core\\docs\\RUST cleanly"
+    },
+    {
+      "timestamp": "2026-12-13T21:21:58+03:00",
+      "action": "LINK_ALL",
+      "status": "PASS",
+      "details": "Linked modules: bridge, bridge_manager, builder, format_gate, git_publisher, scope_guard, linker, turbo_bridge, outputs, provisioner, winget"
+    },
+    {
+      "timestamp": "2026-12-13T21:22:07+03:00",
+      "action": "LINK_ALL",
+      "status": "PASS",
+      "details": "Linked modules: bridge, bridge_manager, builder, format_gate, git_publisher, scope_guard, linker, turbo_bridge, outputs, provisioner, winget"
+    },
+    {
+      "timestamp": "2026-12-13T21:29:32+03:00",
+      "action": "GIT_PUSH",
+      "status": "PASS",
+      "details": "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
+    },
+    {
+      "timestamp": "2026-12-13T21:31:11+03:00",
+      "action": "LINK_ALL",
+      "status": "PASS",
+      "details": "Linked modules: bridge, bridge_manager, builder, format_gate, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, winget"
+    },
+    {
+      "timestamp": "2026-12-13T21:31:11+03:00",
+      "action": "LINK_ALL",
+      "status": "PASS",
+      "details": "Linked modules: bridge, bridge_manager, builder, format_gate, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, winget"
+    },
+    {
+      "timestamp": "2026-12-13T21:31:13+03:00",
+      "action": "GIT_SYNC",
+      "status": "COMMITTED",
+      "details": "feature/wikilive-core-clean -> feat(wikilive): add history task-queue manager & complete deferred foundational updates"
+    },
+    {
+      "timestamp": "2026-12-13T21:31:19+03:00",
+      "action": "GIT_PUSH",
+      "status": "PASS",
+      "details": "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
+    },
+    {
+      "timestamp": "2026-12-13T21:33:54+03:00",
+      "action": "LINK_ALL",
+      "status": "PASS",
+      "details": "Linked modules: bridge, bridge_manager, builder, format_gate, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
+    },
+    {
+      "timestamp": "2026-12-13T21:33:55+03:00",
+      "action": "THINK_AUDIT",
+      "status": "FINDINGS",
+      "details": "Local bloated branch 'feature/wikilive-core-sync' still exists. | Dependabot vulnerabilities source: D:\\projects\\wiki-live-core\\package-lock.json"
+    },
+    {
+      "timestamp": "2026-12-13T21:34:08+03:00",
+      "action": "LINK_ALL",
+      "status": "PASS",
+      "details": "Linked modules: bridge, bridge_manager, builder, format_gate, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
+    },
+    {
+      "timestamp": "2026-12-13T21:34:09+03:00",
+      "action": "THINK_AUDIT",
+      "status": "FINDINGS",
+      "details": "Local bloated branch 'feature/wikilive-core-sync' still exists. | Dependabot vulnerabilities source: D:\\projects\\wiki-live-core\\package-lock.json"
+    },
+    {
+      "timestamp": "2026-12-13T21:35:20+03:00",
+      "action": "LINK_ALL",
+      "status": "PASS",
+      "details": "Linked modules: bridge, bridge_manager, builder, format_gate, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
+    },
+    {
+      "timestamp": "2026-12-13T21:35:24+03:00",
+      "action": "WINGET_INSTALL",
+      "status": "PASS",
+      "details": "Installed jqlang.jq (jq)"
+    },
+    {
+      "timestamp": "2026-12-13T21:35:24+03:00",
+      "action": "LINK_ALL",
+      "status": "PASS",
+      "details": "Linked modules: bridge, bridge_manager, builder, format_gate, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
+    },
+    {
+      "timestamp": "2026-12-13T21:35:26+03:00",
+      "action": "GIT_SYNC",
+      "status": "COMMITTED",
+      "details": "feature/wikilive-core-clean -> feat(wikilive): add winget department, builder, bridge manager & unified wsave"
+    },
+    {
+      "timestamp": "2026-12-13T21:35:33+03:00",
+      "action": "GIT_PUSH",
+      "status": "PASS",
+      "details": "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
+    },
+    {
+      "timestamp": "2026-12-13T21:35:48+03:00",
+      "action": "LINK_ALL",
+      "status": "PASS",
+      "details": "Linked modules: bridge, bridge_manager, builder, format_gate, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
+    },
+    {
+      "timestamp": "2026-12-13T21:36:43+03:00",
+      "action": "THINK_AUDIT",
+      "status": "FINDINGS",
+      "details": "Local bloated branch 'feature/wikilive-core-sync' still exists. | Dependabot vulnerabilities source: D:\\projects\\wiki-live-core\\package-lock.json"
+    },
+    {
+      "timestamp": "2026-12-13T21:37:17+03:00",
+      "action": "THINK_AUDIT",
+      "status": "FINDINGS",
+      "details": "Dependabot vulnerabilities source: D:\\projects\\wiki-live-core\\package-lock.json"
+    },
+    {
+      "timestamp": "2026-12-13T21:39:13+03:00",
+      "action": "LINK_ALL",
+      "status": "PASS",
+      "details": "Linked modules: bridge, bridge_manager, builder, format_gate, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
+    },
+    {
+      "timestamp": "2026-12-13T21:39:19+03:00",
+      "action": "OMNI_THINK",
+      "status": "FINDINGS",
+      "details": "Missing manifest endpoints: think_omni_map"
+    },
+    {
+      "timestamp": "2026-12-13T21:41:49+03:00",
+      "action": "LINK_ALL",
+      "status": "PASS",
+      "details": "Linked modules: bridge, bridge_manager, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
+    },
+    {
+      "timestamp": "2026-12-13T21:43:36+03:00",
+      "action": "LINK_ALL",
+      "status": "PASS",
+      "details": "Linked modules: autopilot, bridge, bridge_manager, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
+    },
+    {
+      "timestamp": "2026-12-13T21:43:36+03:00",
+      "action": "LINK_ALL",
+      "status": "PASS",
+      "details": "Linked modules: autopilot, bridge, bridge_manager, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
+    },
+    {
+      "timestamp": "2026-12-13T21:43:42+03:00",
+      "action": "AUTO_COMMIT",
+      "status": "PASS",
+      "details": "ai-in-the-terminal (main): 2 files"
+    },
+    {
+      "timestamp": "2026-12-13T21:43:45+03:00",
+      "action": "AUTO_COMMIT",
+      "status": "PASS",
+      "details": "fn-terminal (master): 18 files"
+    },
+    {
+      "timestamp": "2026-12-13T21:43:47+03:00",
+      "action": "AUTO_COMMIT",
+      "status": "PASS",
+      "details": "wiki-live-core (feature/wikilive-core-clean): 9 files"
+    },
+    {
+      "timestamp": "2026-12-13T21:43:54+03:00",
+      "action": "LINK_ALL",
+      "status": "PASS",
+      "details": "Linked modules: autopilot, bridge, bridge_manager, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
+    },
+    {
+      "timestamp": "2026-12-13T21:43:56+03:00",
+      "action": "GIT_SYNC",
+      "status": "COMMITTED",
+      "details": "feature/wikilive-core-clean -> chore(autopilot): autonomous commit, think-fix & sync"
+    },
+    {
+      "timestamp": "2026-12-13T21:44:01+03:00",
+      "action": "GIT_PUSH",
+      "status": "PASS",
+      "details": "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
+    },
+    {
+      "timestamp": "2026-12-13T21:46:39+03:00",
+      "action": "LINK_ALL",
+      "status": "PASS",
+      "details": "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
+    },
+    {
+      "timestamp": "2026-12-13T21:46:39+03:00",
+      "action": "FNT_BRIDGE_SYNC",
+      "status": "PASS",
+      "details": "Synced to D:\\projects\\fn-terminal\\logs\\fn_think_bridge.json"
+    },
+    {
+      "timestamp": "2026-12-13T21:46:59+03:00",
+      "action": "FNT_BRIDGE_SYNC",
+      "status": "PASS",
+      "details": "Synced to D:\\projects\\fn-terminal\\logs\\fn_think_bridge.json"
+    },
+    {
+      "timestamp": "2026-12-13T21:47:38+03:00",
+      "action": "LINK_ALL",
+      "status": "PASS",
+      "details": "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
+    },
+    {
+      "timestamp": "2026-12-13T21:47:45+03:00",
+      "action": "AUTO_COMMIT",
+      "status": "PASS",
+      "details": "fn-terminal (master): 1 files"
+    },
+    {
+      "timestamp": "2026-12-13T21:47:48+03:00",
+      "action": "AUTO_COMMIT",
+      "status": "PASS",
+      "details": "wiki-live-core (feature/wikilive-core-clean): 5 files"
+    },
+    {
+      "timestamp": "2026-12-13T21:47:54+03:00",
+      "action": "FNT_BRIDGE_SYNC",
+      "status": "PASS",
+      "details": "Synced to D:\\projects\\fn-terminal\\logs\\fn_think_bridge.json"
+    },
+    {
+      "timestamp": "2026-12-13T21:47:54+03:00",
+      "action": "LINK_ALL",
+      "status": "PASS",
+      "details": "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
+    },
+    {
+      "timestamp": "2026-12-13T21:47:56+03:00",
+      "action": "GIT_SYNC",
+      "status": "COMMITTED",
+      "details": "feature/wikilive-core-clean -> chore(autopilot): autonomous commit, think-fix & sync"
+    },
+    {
+      "timestamp": "2026-12-13T21:48:01+03:00",
+      "action": "GIT_PUSH",
+      "status": "PASS",
+      "details": "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
+    },
+    {
+      "timestamp": "2026-12-13T21:48:15+03:00",
+      "action": "LINK_ALL",
+      "status": "PASS",
+      "details": "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
+    },
+    {
+      "timestamp": "2026-12-13T21:48:23+03:00",
+      "action": "AUTO_COMMIT",
+      "status": "PASS",
+      "details": "fn-terminal (master): 1 files"
+    },
+    {
+      "timestamp": "2026-12-13T21:48:25+03:00",
+      "action": "AUTO_COMMIT",
+      "status": "PASS",
+      "details": "wiki-live-core (feature/wikilive-core-clean): 1 files"
+    },
+    {
+      "timestamp": "2026-12-13T21:48:31+03:00",
+      "action": "FNT_BRIDGE_SYNC",
+      "status": "PASS",
+      "details": "Synced to D:\\projects\\fn-terminal\\logs\\fn_think_bridge.json"
+    },
+    {
+      "timestamp": "2026-12-13T21:48:31+03:00",
+      "action": "LINK_ALL",
+      "status": "PASS",
+      "details": "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
+    },
+    {
+      "timestamp": "2026-12-13T21:48:33+03:00",
+      "action": "GIT_SYNC",
+      "status": "COMMITTED",
+      "details": "feature/wikilive-core-clean -> chore(autopilot): autonomous commit, think-fix & sync"
+    },
+    {
+      "timestamp": "2026-12-13T21:48:38+03:00",
+      "action": "GIT_PUSH",
+      "status": "PASS",
+      "details": "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
+    },
+    {
+      "timestamp": "2026-12-13T21:56:35+03:00",
+      "action": "LINK_ALL",
+      "status": "PASS",
+      "details": "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
+    },
+    {
+      "timestamp": "2026-12-13T21:56:42+03:00",
+      "action": "AUTO_COMMIT",
+      "status": "PASS",
+      "details": "fn-terminal (master): 2 files"
+    },
+    {
+      "timestamp": "2026-12-13T21:56:44+03:00",
+      "action": "AUTO_COMMIT",
+      "status": "PASS",
+      "details": "wiki-live-core (feature/wikilive-core-clean): 1 files"
+    },
+    {
+      "timestamp": "2026-12-13T21:56:50+03:00",
+      "action": "FNT_BRIDGE_SYNC",
+      "status": "PASS",
+      "details": "Synced to D:\\projects\\fn-terminal\\logs\\fn_think_bridge.json"
+    },
+    {
+      "timestamp": "2026-12-13T21:56:51+03:00",
+      "action": "LINK_ALL",
+      "status": "PASS",
+      "details": "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
+    },
+    {
+      "timestamp": "2026-12-13T21:56:53+03:00",
+      "action": "GIT_SYNC",
+      "status": "COMMITTED",
+      "details": "feature/wikilive-core-clean -> chore(autopilot): autonomous commit, think-fix & sync"
+    },
+    {
+      "timestamp": "2026-12-13T21:56:58+03:00",
+      "action": "GIT_PUSH",
+      "status": "PASS",
+      "details": "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
+    },
+    {
+      "timestamp": "2026-12-13T23:32:25+03:00",
+      "action": "LINK_ALL",
+      "status": "PASS",
+      "details": "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
+    },
+    {
+      "timestamp": "2026-12-13T23:32:33+03:00",
+      "action": "AUTO_COMMIT",
+      "status": "PASS",
+      "details": "fn-terminal (master): 7 files"
+    },
+    {
+      "timestamp": "2026-12-13T23:32:36+03:00",
+      "action": "AUTO_COMMIT",
+      "status": "PASS",
+      "details": "wiki-live-core (feature/wikilive-core-clean): 1 files"
+    },
+    {
+      "timestamp": "2026-12-13T23:32:55+03:00",
+      "action": "FNT_BRIDGE_SYNC",
+      "status": "PASS",
+      "details": "Synced to D:\\projects\\fn-terminal\\logs\\fn_think_bridge.json"
+    },
+    {
+      "timestamp": "2026-12-13T23:32:55+03:00",
+      "action": "LINK_ALL",
+      "status": "PASS",
+      "details": "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
+    },
+    {
+      "timestamp": "2026-12-13T23:32:57+03:00",
+      "action": "GIT_SYNC",
+      "status": "COMMITTED",
+      "details": "feature/wikilive-core-clean -> chore(autopilot): autonomous commit, think-fix & sync"
+    },
+    {
+      "timestamp": "2026-12-13T23:33:04+03:00",
+      "action": "GIT_PUSH",
+      "status": "PASS",
+      "details": "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
+    },
+    {
+      "timestamp": "2026-12-13T23:36:28+03:00",
+      "action": "LINK_ALL",
+      "status": "PASS",
+      "details": "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
+    },
+    {
+      "timestamp": "2026-12-13T23:36:36+03:00",
+      "action": "AUTO_COMMIT",
+      "status": "PASS",
+      "details": "fn-terminal (master): 4 files"
+    },
+    {
+      "timestamp": "2026-12-13T23:36:39+03:00",
+      "action": "AUTO_COMMIT",
+      "status": "PASS",
+      "details": "wiki-live-core (feature/wikilive-core-clean): 1 files"
+    },
+    {
+      "timestamp": "2026-12-13T23:36:46+03:00",
+      "action": "FNT_BRIDGE_SYNC",
+      "status": "PASS",
+      "details": "Synced to D:\\projects\\fn-terminal\\logs\\fn_think_bridge.json"
+    },
+    {
+      "timestamp": "2026-12-13T23:36:46+03:00",
+      "action": "LINK_ALL",
+      "status": "PASS",
+      "details": "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
+    },
+    {
+      "timestamp": "2026-12-13T23:36:48+03:00",
+      "action": "GIT_SYNC",
+      "status": "COMMITTED",
+      "details": "feature/wikilive-core-clean -> chore(autopilot): autonomous commit, think-fix & sync"
+    },
+    {
+      "timestamp": "2026-12-13T23:36:53+03:00",
+      "action": "GIT_PUSH",
+      "status": "PASS",
+      "details": "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
+    },
+    {
+      "timestamp": "2026-12-13T23:51:20+03:00",
+      "action": "LINK_ALL",
+      "status": "PASS",
+      "details": "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
+    },
+    {
+      "timestamp": "2026-12-13T23:51:27+03:00",
+      "action": "AUTO_COMMIT",
+      "status": "PASS",
+      "details": "fn-terminal (master): 4 files"
+    },
+    {
+      "timestamp": "2026-12-13T23:51:30+03:00",
+      "action": "AUTO_COMMIT",
+      "status": "PASS",
+      "details": "wiki-live-core (feature/wikilive-core-clean): 1 files"
+    },
+    {
+      "timestamp": "2026-12-13T23:51:37+03:00",
+      "action": "FNT_BRIDGE_SYNC",
+      "status": "PASS",
+      "details": "Synced to D:\\projects\\fn-terminal\\logs\\fn_think_bridge.json"
+    },
+    {
+      "timestamp": "2026-12-13T23:51:37+03:00",
+      "action": "LINK_ALL",
+      "status": "PASS",
+      "details": "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
+    },
+    {
+      "timestamp": "2026-12-13T23:51:39+03:00",
+      "action": "GIT_SYNC",
+      "status": "COMMITTED",
+      "details": "feature/wikilive-core-clean -> chore(autopilot): autonomous commit, think-fix & sync"
+    },
+    {
+      "timestamp": "2026-12-13T23:51:44+03:00",
+      "action": "GIT_PUSH",
+      "status": "PASS",
+      "details": "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
+    },
+    {
+      "timestamp": "2026-12-13T23:57:51+03:00",
+      "action": "LINK_ALL",
+      "status": "PASS",
+      "details": "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
+    },
+    {
+      "timestamp": "2026-12-13T23:57:59+03:00",
+      "action": "AUTO_COMMIT",
+      "status": "PASS",
+      "details": "fn-terminal (master): 3 files"
+    },
+    {
+      "timestamp": "2026-12-13T23:58:01+03:00",
+      "action": "AUTO_COMMIT",
+      "status": "PASS",
+      "details": "wiki-live-core (feature/wikilive-core-clean): 1 files"
+    },
+    {
+      "timestamp": "2026-12-13T23:58:08+03:00",
+      "action": "FNT_BRIDGE_SYNC",
+      "status": "PASS",
+      "details": "Synced to D:\\projects\\fn-terminal\\logs\\fn_think_bridge.json"
+    },
+    {
+      "timestamp": "2026-12-13T23:58:08+03:00",
+      "action": "LINK_ALL",
+      "status": "PASS",
+      "details": "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
+    },
+    {
+      "timestamp": "2026-12-13T23:58:11+03:00",
+      "action": "GIT_SYNC",
+      "status": "COMMITTED",
+      "details": "feature/wikilive-core-clean -> chore(autopilot): autonomous commit, think-fix & sync"
+    },
+    {
+      "timestamp": "2026-12-13T23:58:16+03:00",
+      "action": "GIT_PUSH",
+      "status": "PASS",
+      "details": "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
+    },
+    {
+      "timestamp": "2026-12-14T00:00:48+03:00",
+      "action": "LINK_ALL",
+      "status": "PASS",
+      "details": "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
+    },
+    {
+      "timestamp": "2026-12-14T00:00:56+03:00",
+      "action": "AUTO_COMMIT",
+      "status": "PASS",
+      "details": "fn-terminal (master): 4 files"
+    },
+    {
+      "timestamp": "2026-12-14T00:00:59+03:00",
+      "action": "AUTO_COMMIT",
+      "status": "PASS",
+      "details": "wiki-live-core (feature/wikilive-core-clean): 1 files"
+    },
+    {
+      "timestamp": "2026-12-14T00:01:06+03:00",
+      "action": "FNT_BRIDGE_SYNC",
+      "status": "PASS",
+      "details": "Synced to D:\\projects\\fn-terminal\\logs\\fn_think_bridge.json"
+    },
+    {
+      "timestamp": "2026-12-14T00:01:06+03:00",
+      "action": "LINK_ALL",
+      "status": "PASS",
+      "details": "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
+    },
+    {
+      "timestamp": "2026-12-14T00:01:08+03:00",
+      "action": "GIT_SYNC",
+      "status": "COMMITTED",
+      "details": "feature/wikilive-core-clean -> chore(autopilot): autonomous commit, think-fix & sync"
+    },
+    {
+      "timestamp": "2026-12-14T00:01:14+03:00",
+      "action": "GIT_PUSH",
+      "status": "PASS",
+      "details": "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
+    },
+    {
+      "timestamp": "2026-12-14T00:03:03+03:00",
+      "action": "LINK_ALL",
+      "status": "PASS",
+      "details": "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
+    },
+    {
+      "timestamp": "2026-12-14T00:03:11+03:00",
+      "action": "AUTO_COMMIT",
+      "status": "PASS",
+      "details": "fn-terminal (master): 1 files"
+    },
+    {
+      "timestamp": "2026-12-14T00:03:14+03:00",
+      "action": "AUTO_COMMIT",
+      "status": "PASS",
+      "details": "wiki-live-core (feature/wikilive-core-clean): 1 files"
+    },
+    {
+      "timestamp": "2026-12-14T00:03:21+03:00",
+      "action": "FNT_BRIDGE_SYNC",
+      "status": "PASS",
+      "details": "Synced to D:\\projects\\fn-terminal\\logs\\fn_think_bridge.json"
+    },
+    {
+      "timestamp": "2026-12-14T00:03:21+03:00",
+      "action": "LINK_ALL",
+      "status": "PASS",
+      "details": "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
+    },
+    {
+      "timestamp": "2026-12-14T00:03:23+03:00",
+      "action": "GIT_SYNC",
+      "status": "COMMITTED",
+      "details": "feature/wikilive-core-clean -> chore(autopilot): autonomous commit, think-fix & sync"
+    },
+    {
+      "timestamp": "2026-12-14T00:03:30+03:00",
+      "action": "GIT_PUSH",
+      "status": "PASS",
+      "details": "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
+    },
+    {
+      "timestamp": "2026-12-14T00:04:35+03:00",
+      "action": "LINK_ALL",
+      "status": "PASS",
+      "details": "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
+    },
+    {
+      "timestamp": "2026-12-14T00:08:49+03:00",
+      "action": "AUTO_COMMIT",
+      "status": "PASS",
+      "details": "fn-terminal (master): 4 files"
+    },
+    {
+      "timestamp": "2026-12-14T00:08:52+03:00",
+      "action": "AUTO_COMMIT",
+      "status": "PASS",
+      "details": "wiki-live-core (feature/wikilive-core-clean): 1 files"
+    },
+    {
+      "timestamp": "2026-12-14T00:08:59+03:00",
+      "action": "FNT_BRIDGE_SYNC",
+      "status": "PASS",
+      "details": "Synced to D:\\projects\\fn-terminal\\logs\\fn_think_bridge.json"
+    },
+    {
+      "timestamp": "2026-12-14T00:08:59+03:00",
+      "action": "LINK_ALL",
+      "status": "PASS",
+      "details": "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
+    },
+    {
+      "timestamp": "2026-12-14T00:09:01+03:00",
+      "action": "GIT_SYNC",
+      "status": "COMMITTED",
+      "details": "feature/wikilive-core-clean -> chore(autopilot): autonomous commit, think-fix & sync"
+    },
+    {
+      "timestamp": "2026-12-14T00:09:07+03:00",
+      "action": "GIT_PUSH",
+      "status": "PASS",
+      "details": "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
+    },
+    {
+      "timestamp": "2026-12-14T00:10:55+03:00",
+      "action": "LINK_ALL",
+      "status": "PASS",
+      "details": "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
+    },
+    {
+      "timestamp": "2026-12-14T00:11:03+03:00",
+      "action": "AUTO_COMMIT",
+      "status": "PASS",
+      "details": "fn-terminal (master): 6 files"
+    },
+    {
+      "timestamp": "2026-12-14T00:11:06+03:00",
+      "action": "AUTO_COMMIT",
+      "status": "PASS",
+      "details": "wiki-live-core (feature/wikilive-core-clean): 1 files"
+    },
+    {
+      "timestamp": "2026-12-14T00:11:13+03:00",
+      "action": "FNT_BRIDGE_SYNC",
+      "status": "PASS",
+      "details": "Synced to D:\\projects\\fn-terminal\\logs\\fn_think_bridge.json"
+    },
+    {
+      "timestamp": "2026-12-14T00:11:13+03:00",
+      "action": "LINK_ALL",
+      "status": "PASS",
+      "details": "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
+    },
+    {
+      "timestamp": "2026-12-14T00:11:15+03:00",
+      "action": "GIT_SYNC",
+      "status": "COMMITTED",
+      "details": "feature/wikilive-core-clean -> chore(autopilot): autonomous commit, think-fix & sync"
+    },
+    {
+      "timestamp": "2026-12-14T00:11:20+03:00",
+      "action": "GIT_PUSH",
+      "status": "PASS",
+      "details": "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
+    },
+    {
+      "timestamp": "2026-12-14T00:12:58+03:00",
+      "action": "LINK_ALL",
+      "status": "PASS",
+      "details": "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
+    },
+    {
+      "timestamp": "2026-12-14T00:13:05+03:00",
+      "action": "AUTO_COMMIT",
+      "status": "PASS",
+      "details": "fn-terminal (master): 3 files"
+    },
+    {
+      "timestamp": "2026-12-14T00:13:08+03:00",
+      "action": "AUTO_COMMIT",
+      "status": "PASS",
+      "details": "wiki-live-core (feature/wikilive-core-clean): 1 files"
+    },
+    {
+      "timestamp": "2026-12-14T00:13:14+03:00",
+      "action": "FNT_BRIDGE_SYNC",
+      "status": "PASS",
+      "details": "Synced to D:\\projects\\fn-terminal\\logs\\fn_think_bridge.json"
+    },
+    {
+      "timestamp": "2026-12-14T00:13:14+03:00",
+      "action": "LINK_ALL",
+      "status": "PASS",
+      "details": "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
+    },
+    {
+      "timestamp": "2026-12-14T00:13:16+03:00",
+      "action": "GIT_SYNC",
+      "status": "COMMITTED",
+      "details": "feature/wikilive-core-clean -> chore(autopilot): autonomous commit, think-fix & sync"
+    },
+    {
+      "timestamp": "2026-12-14T00:13:22+03:00",
+      "action": "GIT_PUSH",
+      "status": "PASS",
+      "details": "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
+    },
+    {
+      "timestamp": "2026-12-14T00:18:06+03:00",
+      "action": "LINK_ALL",
+      "status": "PASS",
+      "details": "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
+    },
+    {
+      "timestamp": "2026-12-14T00:18:14+03:00",
+      "action": "AUTO_COMMIT",
+      "status": "PASS",
+      "details": "fn-terminal (master): 3 files"
+    },
+    {
+      "timestamp": "2026-12-14T00:18:17+03:00",
+      "action": "AUTO_COMMIT",
+      "status": "PASS",
+      "details": "wiki-live-core (feature/wikilive-core-clean): 1 files"
+    },
+    {
+      "timestamp": "2026-12-14T00:18:23+03:00",
+      "action": "FNT_BRIDGE_SYNC",
+      "status": "PASS",
+      "details": "Synced to D:\\projects\\fn-terminal\\logs\\fn_think_bridge.json"
+    },
+    {
+      "timestamp": "2026-12-14T00:18:23+03:00",
+      "action": "LINK_ALL",
+      "status": "PASS",
+      "details": "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
+    },
+    {
+      "timestamp": "2026-12-14T00:18:25+03:00",
+      "action": "GIT_SYNC",
+      "status": "COMMITTED",
+      "details": "feature/wikilive-core-clean -> chore(autopilot): autonomous commit, think-fix & sync"
+    },
+    {
+      "timestamp": "2026-12-14T00:18:31+03:00",
+      "action": "GIT_PUSH",
+      "status": "PASS",
+      "details": "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
+    },
+    {
+      "timestamp": "2026-12-14T00:21:55+03:00",
+      "action": "LINK_ALL",
+      "status": "PASS",
+      "details": "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
+    },
+    {
+      "timestamp": "2026-12-14T00:22:03+03:00",
+      "action": "AUTO_COMMIT",
+      "status": "PASS",
+      "details": "fn-terminal (master): 3 files"
+    },
+    {
+      "timestamp": "2026-12-14T00:22:06+03:00",
+      "action": "AUTO_COMMIT",
+      "status": "PASS",
+      "details": "wiki-live-core (feature/wikilive-core-clean): 1 files"
+    },
+    {
+      "timestamp": "2026-12-14T00:22:12+03:00",
+      "action": "FNT_BRIDGE_SYNC",
+      "status": "PASS",
+      "details": "Synced to D:\\projects\\fn-terminal\\logs\\fn_think_bridge.json"
+    },
+    {
+      "timestamp": "2026-12-14T00:22:13+03:00",
+      "action": "LINK_ALL",
+      "status": "PASS",
+      "details": "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
+    },
+    {
+      "timestamp": "2026-12-14T00:22:15+03:00",
+      "action": "GIT_SYNC",
+      "status": "COMMITTED",
+      "details": "feature/wikilive-core-clean -> chore(autopilot): autonomous commit, think-fix & sync"
+    },
+    {
+      "timestamp": "2026-12-14T00:22:20+03:00",
+      "action": "GIT_PUSH",
+      "status": "PASS",
+      "details": "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
+    },
+    {
+      "timestamp": "2026-12-14T00:25:53+03:00",
+      "action": "LINK_ALL",
+      "status": "PASS",
+      "details": "Linked modules: autopilot, bridge_manager, bridge, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
+    },
+    {
+      "timestamp": "2026-12-14T00:26:02+03:00",
+      "action": "AUTO_COMMIT",
+      "status": "PASS",
+      "details": "fn-terminal (master): 3 files"
+    }
+  ]
 }
