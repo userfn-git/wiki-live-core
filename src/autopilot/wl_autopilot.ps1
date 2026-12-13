@@ -30,6 +30,12 @@ function global:wl-autopilot {
         wl-think -AutoFix
     }
 
+    # 3.5 Auto-Sync Live Omni-Map to fn-terminal (wfnt)
+    if (Get-Command wl-fnt-sync -ErrorAction SilentlyContinue) {
+        Write-Host "[AUTO-PILOT -> wfnt] Syncing live map to fn-terminal..." -ForegroundColor Cyan
+        wl-fnt-sync | Out-Null
+    }
+
     # 4. Auto-Save & Push wiki-live-core to GitHub (wsave)
     if (-not $SkipPush -and (Get-Command wl-auto-save -ErrorAction SilentlyContinue)) {
         Write-Host "[AUTO-PILOT -> wsave] Pushing clean updates to GitHub..." -ForegroundColor Cyan

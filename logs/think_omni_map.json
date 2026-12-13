@@ -1,6 +1,6 @@
 {
     "schema_version":  "2.0",
-    "timestamp":  "2026-12-13T21:43:47+03:00",
+    "timestamp":  "2026-12-13T21:39:29+03:00",
     "terminal":  {
                      "profile":  true,
                      "bom_free_pipe":  true,
@@ -12,7 +12,7 @@
                          "path":  "D:\\projects\\ai-in-the-terminal",
                          "is_git":  true,
                          "branch":  "main",
-                         "uncommitted":  0
+                         "uncommitted":  2
                      },
                      {
                          "name":  "fn-control-hub",
@@ -33,7 +33,7 @@
                          "path":  "D:\\projects\\fn-terminal",
                          "is_git":  true,
                          "branch":  "master",
-                         "uncommitted":  0
+                         "uncommitted":  18
                      },
                      {
                          "name":  "fn_physics_engine",

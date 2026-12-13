@@ -26,6 +26,7 @@
                       "think_engine":  "D:\\projects\\wiki-live-core\\src\\think\\wl_think_engine.ps1",
                       "think_omni_map":  "D:\\projects\\wiki-live-core\\logs\\think_omni_map.json",
                       "git_commits":  "D:\\projects\\wiki-live-core\\src\\git_commits\\wl_git_commits.ps1",
-                      "autopilot":  "D:\\projects\\wiki-live-core\\src\\autopilot\\wl_autopilot.ps1"
+                      "autopilot":  "D:\\projects\\wiki-live-core\\src\\autopilot\\wl_autopilot.ps1",
+                      "fn_terminal_bridge":  "D:\\projects\\wiki-live-core\\src\\bridge\\wl_fn_terminal_bridge.ps1"
                   }
 }
