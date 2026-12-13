@@ -1,6 +1,6 @@
 {
     "schema_version":  "2.0",
-    "timestamp":  "2026-12-13T21:39:29+03:00",
+    "timestamp":  "2026-12-13T21:47:48+03:00",
     "terminal":  {
                      "profile":  true,
                      "bom_free_pipe":  true,
@@ -12,7 +12,7 @@
                          "path":  "D:\\projects\\ai-in-the-terminal",
                          "is_git":  true,
                          "branch":  "main",
-                         "uncommitted":  2
+                         "uncommitted":  0
                      },
                      {
                          "name":  "fn-control-hub",
@@ -33,7 +33,7 @@
                          "path":  "D:\\projects\\fn-terminal",
                          "is_git":  true,
                          "branch":  "master",
-                         "uncommitted":  18
+                         "uncommitted":  0
                      },
                      {
                          "name":  "fn_physics_engine",
@@ -72,11 +72,12 @@
                      }
                  ],
     "departments":  {
-                        "total_modules":  15,
+                        "total_modules":  16,
                         "names":  [
                                       "wl_autopilot",
                                       "wl_bridge",
                                       "wl_bridge_manager",
+                                      "wl_fn_terminal_bridge",
                                       "wl_builder",
                                       "wl_format_gate",
                                       "wl_git_commits",
@@ -116,7 +117,8 @@
                       "think_engine":  true,
                       "think_omni_map":  true,
                       "git_commits":  true,
-                      "autopilot":  true
+                      "autopilot":  true,
+                      "fn_terminal_bridge":  true
                   },
     "bridges_ai":  {
                        "rust_built":  true,
