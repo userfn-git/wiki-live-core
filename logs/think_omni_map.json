@@ -1,0 +1,124 @@
+{
+    "schema_version":  "2.0",
+    "timestamp":  "2026-12-13T21:39:13+03:00",
+    "terminal":  {
+                     "profile":  true,
+                     "bom_free_pipe":  true,
+                     "jq_active":  true
+                 },
+    "projects":  [
+                     {
+                         "name":  "ai-in-the-terminal",
+                         "path":  "D:\\projects\\ai-in-the-terminal",
+                         "is_git":  true,
+                         "branch":  "main",
+                         "uncommitted":  2
+                     },
+                     {
+                         "name":  "fn-control-hub",
+                         "path":  "D:\\projects\\fn-control-hub",
+                         "is_git":  false,
+                         "branch":  "N/A",
+                         "uncommitted":  0
+                     },
+                     {
+                         "name":  "fn-rl-curve-suite",
+                         "path":  "D:\\projects\\fn-rl-curve-suite",
+                         "is_git":  true,
+                         "branch":  "main",
+                         "uncommitted":  0
+                     },
+                     {
+                         "name":  "fn-terminal",
+                         "path":  "D:\\projects\\fn-terminal",
+                         "is_git":  true,
+                         "branch":  "master",
+                         "uncommitted":  18
+                     },
+                     {
+                         "name":  "fn_physics_engine",
+                         "path":  "D:\\projects\\fn_physics_engine",
+                         "is_git":  false,
+                         "branch":  "N/A",
+                         "uncommitted":  0
+                     },
+                     {
+                         "name":  "gemini-api-test",
+                         "path":  "D:\\projects\\gemini-api-test",
+                         "is_git":  false,
+                         "branch":  "N/A",
+                         "uncommitted":  0
+                     },
+                     {
+                         "name":  "rl-esports-suite",
+                         "path":  "D:\\projects\\rl-esports-suite",
+                         "is_git":  false,
+                         "branch":  "N/A",
+                         "uncommitted":  0
+                     },
+                     {
+                         "name":  "rocketleague-monorepo",
+                         "path":  "D:\\projects\\rocketleague-monorepo",
+                         "is_git":  true,
+                         "branch":  "main",
+                         "uncommitted":  0
+                     },
+                     {
+                         "name":  "wiki-live-core",
+                         "path":  "D:\\projects\\wiki-live-core",
+                         "is_git":  true,
+                         "branch":  "feature/wikilive-core-clean",
+                         "uncommitted":  6
+                     }
+                 ],
+    "departments":  {
+                        "total_modules":  13,
+                        "names":  [
+                                      "wl_bridge",
+                                      "wl_bridge_manager",
+                                      "wl_builder",
+                                      "wl_format_gate",
+                                      "wl_git_publisher",
+                                      "wl_scope_guard",
+                                      "wl_history_manager",
+                                      "wl_linker",
+                                      "wl_turbo_bridge",
+                                      "wl_outputs",
+                                      "wl_provisioner",
+                                      "wl_think_engine",
+                                      "wl_winget"
+                                  ]
+                    },
+    "endpoints":  {
+                      "profile":  true,
+                      "scope_guard":  true,
+                      "ml_registry":  true,
+                      "ml_router":  true,
+                      "rust_project":  true,
+                      "provisioner":  true,
+                      "incidents_log":  true,
+                      "format_policy":  true,
+                      "format_gate":  true,
+                      "bridge":  true,
+                      "linker":  true,
+                      "ml_learning_memory":  true,
+                      "outputs":  true,
+                      "last_run_report":  true,
+                      "git_publisher":  true,
+                      "heavy_worker":  true,
+                      "turbo_bridge":  true,
+                      "bridge_manager":  true,
+                      "builder":  true,
+                      "winget":  true,
+                      "history_manager":  true,
+                      "think_engine":  true,
+                      "think_omni_map":  false
+                  },
+    "bridges_ai":  {
+                       "rust_built":  true,
+                       "ollama_online":  true
+                   },
+    "findings":  [
+                     "Missing manifest endpoints: think_omni_map"
+                 ]
+}

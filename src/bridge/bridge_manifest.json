@@ -23,6 +23,9 @@
                       "builder":  "D:\\projects\\wiki-live-core\\src\\builder\\wl_builder.ps1",
                       "winget":  "D:\\projects\\wiki-live-core\\src\\winget\\wl_winget.ps1",
                       "history_manager":  "D:\\projects\\wiki-live-core\\src\\history\\wl_history_manager.ps1",
-                      "think_engine":  "D:\\projects\\wiki-live-core\\src\\think\\wl_think_engine.ps1"
+                      "think_engine":  "D:\\projects\\wiki-live-core\\src\\think\\wl_think_engine.ps1",
+                      "think_omni_map":  "D:\\projects\\wiki-live-core\\logs\\think_omni_map.json",
+                      "git_commits":  "D:\\projects\\wiki-live-core\\src\\git_commits\\wl_git_commits.ps1",
+                      "autopilot":  "D:\\projects\\wiki-live-core\\src\\autopilot\\wl_autopilot.ps1"
                   }
 }

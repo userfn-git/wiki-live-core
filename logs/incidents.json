@@ -1,8 +1,8 @@
 {
     "schema_version":  "2.0",
     "format":  "json",
-    "updated_at":  "2026-12-13T21:22:07+03:00",
-    "total_incidents":  3,
+    "updated_at":  "2026-12-13T21:35:49+03:00",
+    "total_incidents":  5,
     "incidents":  [
                       {
                           "timestamp":  "2026-12-13T20:55:13+03:00",
@@ -24,6 +24,20 @@
                           "status":  "INSTALL_FAIL",
                           "target":  "jqlang.jq",
                           "message":  "Command jq missing after winget"
+                      },
+                      {
+                          "timestamp":  "2026-12-13T21:35:48+03:00",
+                          "source":  "wl_provisioner",
+                          "status":  "CREATED_FILE",
+                          "target":  "D:\\projects\\wiki-live-core\\docs\\RUST\\Cargo.toml",
+                          "message":  "Auto-created missing file"
+                      },
+                      {
+                          "timestamp":  "2026-12-13T21:35:49+03:00",
+                          "source":  "wl_builder",
+                          "status":  "BUILD_FAIL",
+                          "target":  "D:\\projects\\wiki-live-core\\docs\\RUST",
+                          "message":  "ExitCode=101"
                       }
                   ]
 }
