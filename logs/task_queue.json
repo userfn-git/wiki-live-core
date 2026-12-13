@@ -1,0 +1,27 @@
+{
+    "schema_version":  "2.0",
+    "updated_at":  "2026-12-13T21:31:11+03:00",
+    "tasks":  [
+                  {
+                      "id":  "T-01",
+                      "title":  "Direct jq.exe install + bin PATH",
+                      "status":  "DONE",
+                      "note":  "jq-1.8.2 active",
+                      "updated_at":  "2026-12-13T21:31:11+03:00"
+                  },
+                  {
+                      "id":  "T-02",
+                      "title":  "Clean Git branch default in wsave",
+                      "status":  "DONE",
+                      "note":  "feature/wikilive-core-clean",
+                      "updated_at":  "2026-12-13T21:31:11+03:00"
+                  },
+                  {
+                      "id":  "T-03",
+                      "title":  "History \u0026 Deferred-Task Manager",
+                      "status":  "DONE",
+                      "note":  "src\\history\\wl_history_manager.ps1",
+                      "updated_at":  "2026-12-13T21:31:11+03:00"
+                  }
+              ]
+}

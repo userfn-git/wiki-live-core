@@ -21,6 +21,7 @@
                       "turbo_bridge":  "D:\\projects\\wiki-live-core\\src\\objects\\wl_turbo_bridge.ps1",
                       "bridge_manager":  "D:\\projects\\wiki-live-core\\src\\bridge\\wl_bridge_manager.ps1",
                       "builder":  "D:\\projects\\wiki-live-core\\src\\builder\\wl_builder.ps1",
-                      "winget":  "D:\\projects\\wiki-live-core\\src\\winget\\wl_winget.ps1"
+                      "winget":  "D:\\projects\\wiki-live-core\\src\\winget\\wl_winget.ps1",
+                      "history_manager":  "D:\\projects\\wiki-live-core\\src\\history\\wl_history_manager.ps1"
                   }
 }

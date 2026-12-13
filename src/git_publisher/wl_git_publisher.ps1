@@ -67,7 +67,7 @@ Set-Alias -Name wpush -Value wl-git-push -Scope Global -Force
 function global:wl-auto-save {
     param(
         [string]$Message = "chore(wikilive): auto-save departments, builds & updates",
-        [string]$Branch  = "feature/wikilive-core-sync",
+        [string]$Branch  = "feature/wikilive-core-clean",
         [switch]$AllBranches
     )
     $rootDir = "D:\projects\wiki-live-core"
