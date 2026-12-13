@@ -1,0 +1,55 @@
+# --- WikiLife Format Governance Gate ---
+# Accepts or rejects file formats during creation, build, or import.
+
+function global:wl-format-check {
+    param(
+        [Parameter(Mandatory=$true)][string]$Path
+    )
+    $policyPath = "D:\projects\wiki-live-core\src\formats\format_policy.json"
+    if (-not (Test-Path $policyPath)) {
+        Write-Host "[FAIL] Format policy missing: $policyPath" -ForegroundColor Red
+        return $false
+    }
+    $policy = Get-Content -Path $policyPath -Raw | ConvertFrom-Json
+    $ext = [System.IO.Path]::GetExtension($Path).ToLowerInvariant()
+
+    if ($policy.blocked_extensions -contains $ext) {
+        Write-Host "[REJECT] Blocked format '$ext' -> $Path" -ForegroundColor Red
+        if (Get-Command wl-log-incident -ErrorAction SilentlyContinue) {
+            wl-log-incident -Source "wl_format_gate" -Status "REJECTED" -Target $Path -Message "Blocked extension: $ext"
+        }
+        return $false
+    }
+    if ($policy.allowed_extensions -contains $ext) {
+        Write-Host "[ACCEPT] Valid format '$ext' -> $Path" -ForegroundColor Green
+        return $true
+    }
+
+    Write-Host "[REJECT] Unregistered format '$ext' -> $Path" -ForegroundColor Yellow
+    return $false
+}
+
+function global:wl-format-audit {
+    $policyPath = "D:\projects\wiki-live-core\src\formats\format_policy.json"
+    $policy = Get-Content -Path $policyPath -Raw | ConvertFrom-Json
+    $targets = @("D:\projects\wiki-live-core\src", "D:\projects\wiki-live-core\logs")
+    $bad = @()
+
+    Write-Host "`n[FORMAT-GATE] Auditing project folders for blocked formats..." -ForegroundColor Cyan
+    foreach ($t in $targets) {
+        if (Test-Path $t) {
+            Get-ChildItem -Path $t -Recurse -File -ErrorAction SilentlyContinue | ForEach-Object {
+                $ext = $_.Extension.ToLowerInvariant()
+                if ($policy.blocked_extensions -contains $ext) {
+                    Write-Host "[FAIL] Blocked file found: $($_.FullName)" -ForegroundColor Red
+                    $bad += $_.FullName
+                }
+            }
+        }
+    }
+    if ($bad.Count -eq 0) {
+        Write-Host "[PASS] Zero blocked formats found in src/ and logs/." -ForegroundColor Green
+        return $true
+    }
+    return $false
+}

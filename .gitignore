@@ -50,3 +50,65 @@ data/replays_vault/*.replay
 !docs/match_analytics/*.md
 
 node_modules/
+
+# Local AI Agent Context & Session Folders
+.opencode/
+.agents/
+# Local Secrets & Credentials
+gcp_credentials.json
+
+# --- All AI Agent Dot-Folders & Local Tooling ---
+.gemini/
+.hermes/
+.iflow/
+.inferencesh/
+.jazz/
+.junie/
+.kimchi/
+.kiro/
+.kode/
+.lingma/
+.mcpjam/
+.minimax/
+.moxby/
+.mux/
+.neovate/
+.ona/
+.openhands/
+.pochi/
+.posit/
+.qoder/
+.qwen/
+.reasonix/
+.roo/
+.rovodev/
+.tabnine/
+.terramind/
+.tinycloud/
+.trae/
+.vibe/
+.windsurf/
+.zcode/
+.zencoder/
+my-xyz-skill/
+blobs/
+*.bak.*
+
+# E: Drive Archived Telemetry & Hub
+archive_e_drive/
+data/rl_replays/
+
+# WikiLife Phase 2 - FN-FIX runtime & integrity lock
+fn_fix_memory.jsonl
+backups/
+*.bak_*
+*.legacy_bak_*
+# === FN-WARP NATIVE BUILD ARTIFACTS ===
+fn_warp/native_conpty/build/
+fn_warp/**/*.exe
+fn_warp/**/*.obj
+fn_warp/**/*.bak
+fn_warp/**/__pycache__/
+lua_core/luajit.exe
+lua_core/*.jsonl
+lua_core/*.log

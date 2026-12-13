@@ -1,0 +1,26 @@
+{
+    "module":  "wl_bridge",
+    "encoding_policy":  "utf8-no-bom",
+    "endpoints":  {
+                      "profile":  "D:\\terminals\\config\\master_profile.ps1",
+                      "scope_guard":  "D:\\projects\\wiki-live-core\\src\\guards\\wl_scope_guard.ps1",
+                      "ml_registry":  "D:\\projects\\wiki-live-core\\src\\ml_router\\branch_registry.json",
+                      "ml_router":  "D:\\projects\\wiki-live-core\\src\\ml_router\\ml_router.py",
+                      "rust_project":  "D:\\projects\\wiki-live-core\\docs\\RUST\\Cargo.toml",
+                      "provisioner":  "D:\\projects\\wiki-live-core\\src\\provisioner\\wl_provisioner.ps1",
+                      "incidents_log":  "D:\\projects\\wiki-live-core\\logs\\incidents.json",
+                      "format_policy":  "D:\\projects\\wiki-live-core\\src\\formats\\format_policy.json",
+                      "format_gate":  "D:\\projects\\wiki-live-core\\src\\formats\\wl_format_gate.ps1",
+                      "bridge":  "D:\\projects\\wiki-live-core\\src\\bridge\\wl_bridge.ps1",
+                      "linker":  "D:\\projects\\wiki-live-core\\src\\linker\\wl_linker.ps1",
+                      "ml_learning_memory":  "D:\\projects\\wiki-live-core\\logs\\ml_learning_memory.json",
+                      "outputs":  "D:\\projects\\wiki-live-core\\src\\outputs\\wl_outputs.ps1",
+                      "last_run_report":  "D:\\projects\\wiki-live-core\\logs\\last_run_report.json",
+                      "git_publisher":  "D:\\projects\\wiki-live-core\\src\\git_publisher\\wl_git_publisher.ps1",
+                      "heavy_worker":  "D:\\projects\\wiki-live-core\\src\\objects\\wl_heavy_worker.py",
+                      "turbo_bridge":  "D:\\projects\\wiki-live-core\\src\\objects\\wl_turbo_bridge.ps1",
+                      "bridge_manager":  "D:\\projects\\wiki-live-core\\src\\bridge\\wl_bridge_manager.ps1",
+                      "builder":  "D:\\projects\\wiki-live-core\\src\\builder\\wl_builder.ps1",
+                      "winget":  "D:\\projects\\wiki-live-core\\src\\winget\\wl_winget.ps1"
+                  }
+}
