@@ -1,6 +1,6 @@
 {
     "schema_version":  "2.0",
-    "timestamp":  "2026-12-13T21:39:13+03:00",
+    "timestamp":  "2026-12-13T21:43:47+03:00",
     "terminal":  {
                      "profile":  true,
                      "bom_free_pipe":  true,
@@ -12,7 +12,7 @@
                          "path":  "D:\\projects\\ai-in-the-terminal",
                          "is_git":  true,
                          "branch":  "main",
-                         "uncommitted":  2
+                         "uncommitted":  0
                      },
                      {
                          "name":  "fn-control-hub",
@@ -33,7 +33,7 @@
                          "path":  "D:\\projects\\fn-terminal",
                          "is_git":  true,
                          "branch":  "master",
-                         "uncommitted":  18
+                         "uncommitted":  0
                      },
                      {
                          "name":  "fn_physics_engine",
@@ -68,16 +68,18 @@
                          "path":  "D:\\projects\\wiki-live-core",
                          "is_git":  true,
                          "branch":  "feature/wikilive-core-clean",
-                         "uncommitted":  6
+                         "uncommitted":  1
                      }
                  ],
     "departments":  {
-                        "total_modules":  13,
+                        "total_modules":  15,
                         "names":  [
+                                      "wl_autopilot",
                                       "wl_bridge",
                                       "wl_bridge_manager",
                                       "wl_builder",
                                       "wl_format_gate",
+                                      "wl_git_commits",
                                       "wl_git_publisher",
                                       "wl_scope_guard",
                                       "wl_history_manager",
@@ -112,13 +114,15 @@
                       "winget":  true,
                       "history_manager":  true,
                       "think_engine":  true,
-                      "think_omni_map":  false
+                      "think_omni_map":  true,
+                      "git_commits":  true,
+                      "autopilot":  true
                   },
     "bridges_ai":  {
                        "rust_built":  true,
                        "ollama_online":  true
                    },
     "findings":  [
-                     "Missing manifest endpoints: think_omni_map"
+
                  ]
 }
