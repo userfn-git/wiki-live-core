@@ -1,4 +1,4 @@
-# --- WikiLife Output Governance & Autonomous Fail-Handler Layer ---
+﻿# --- WikiLife Output Governance & Autonomous Fail-Handler Layer ---
 # Unifies command outputs, intercepts any [FAIL], logs to JSON/ML, and triggers self-healing.
 
 function global:wl-exec {
