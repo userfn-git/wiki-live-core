@@ -1,0 +1,811 @@
+=== STATE JSON CHECK ===
+Exists: True | Modified: 12/14/2026 1:04:18 AM | Size: 150
+{"ts":"01:04:18","event":"SHUTDOWN","engine":true,"curve":1.20,"boost":false,"vz":453.7,"hold_s":0.200,"flip":"READY","motion":"IDLE","dur_ms":0.00}
+
+=== luajit_hw_bridge.lua (from line 105) ===
+ 105: 		kernel32.SetConsoleMode(hOut, bit.bor(mode[0], 0x0004))
+ 106: 	end
+ 107: end
+ 108: 
+ 109: local qpc_freq, qpc_now, title_buf, inp_buf, msg_buf =
+ 110: 	ffi.new("LONGLONG[1]"), ffi.new("LONGLONG[1]"), ffi.new("char[256]"), ffi.new("INPUT[1]"), ffi.new("MSG[1]")
+ 111: kernel32.QueryPerformanceFrequency(qpc_freq)
+ 112: local QPC_FREQ = tonumber(qpc_freq[0])
+ 113: local function now_sec()
+ 114: 	kernel32.QueryPerformanceCounter(qpc_now)
+ 115: 	return tonumber(qpc_now[0]) / QPC_FREQ
+ 116: end
+ 117: 
+ 118: local INPUT_KEYBOARD, KEYEVENTF_KEYUP, KEYEVENTF_SCANCODE, INPUT_SIZE = 1, 0x0002, 0x0008, ffi.sizeof("INPUT")
+ 119: local WH_KEYBOARD_LL, WM_KEYDOWN, WM_KEYUP, WM_SYSKEYDOWN, WM_SYSKEYUP, LLKHF_INJECTED, PM_REMOVE =
+ 120: 	13, 0x0100, 0x0101, 0x0104, 0x0105, 0x10, 0x01
+ 121: local INJECTED_TAG = 0x464E3633
+ 122: local SCANCODE_MAP = { w = 0x11, q = 0x10, e = 0x12 }
+ 123: local VK_DOWN, VK_W, VK_A, VK_S, VK_D, VK_Q, VK_E, VK_LMB, VK_F7, VK_F8, VK_F9 =
+ 124: 	0x28, 0x57, 0x41, 0x53, 0x44, 0x51, 0x45, 0x01, 0x76, 0x77, 0x78
+ 125: local PHYS_KEY = {
+ 126: 	[VK_DOWN] = false,
+ 127: 	[VK_W] = false,
+ 128: 	[VK_A] = false,
+ 129: 	[VK_S] = false,
+ 130: 	[VK_D] = false,
+ 131: 	[VK_Q] = false,
+ 132: 	[VK_E] = false,
+ 133: 	[VK_F7] = false,
+ 134: 	[VK_F8] = false,
+ 135: 	[VK_F9] = false,
+ 136: }
+ 137: 
+ 138: local function ll_keyboard_proc(nCode, wParam, lParam)
+ 139: 	if nCode >= 0 then
+ 140: 		local kb = ffi.cast("KBDLLHOOKSTRUCT*", lParam)
+ 141: 		if tonumber(kb.dwExtraInfo) ~= INJECTED_TAG then
+ 142: 			local vk = tonumber(kb.vkCode)
+ 143: 			if PHYS_KEY[vk] ~= nil then
+ 144: 				if wParam == WM_KEYDOWN or wParam == WM_SYSKEYDOWN then
+ 145: 					PHYS_KEY[vk] = true
+ 146: 				elseif wParam == WM_KEYUP or wParam == WM_SYSKEYUP then
+ 147: 					PHYS_KEY[vk] = false
+ 148: 				end
+ 149: 			end
+ 150: 		end
+ 151: 	end
+ 152: 	return user32.CallNextHookEx(nil, nCode, wParam, lParam)
+ 153: end
+ 154: 
+ 155: local function pump_messages()
+ 156: 	while user32.PeekMessageA(msg_buf, nil, 0, 0, PM_REMOVE) ~= 0 do
+ 157: 		action_pipe.poll()
+ 158: 		user32.TranslateMessage(msg_buf)
+ 159: 		user32.DispatchMessageA(msg_buf)
+ 160: 	end
+ 161: end
+ 162: 
+ 163: local function is_mouse_down(vk)
+ 164: 	return bit.band(user32.GetAsyncKeyState(vk), 0x8000) ~= 0
+ 165: end
+ 166: local function is_rl_active()
+ 167: 	local hwnd = user32.GetForegroundWindow()
+ 168: 	if hwnd == nil then
+ 169: 		return false
+ 170: 	end
+ 171: 	local len = user32.GetWindowTextA(hwnd, title_buf, 256)
+ 172: 	return len > 0 and string.find(ffi.string(title_buf, len), "Rocket League", 1, true) ~= nil
+ 173: end
+ 174: 
+ 175: local function send_key(key_name, is_up)
+ 176: 	local sc = SCANCODE_MAP[key_name]
+ 177: 	if not sc then
+ 178: 		return
+ 179: 	end
+ 180: 	ffi.fill(inp_buf, INPUT_SIZE, 0)
+ 181: 	inp_buf[0].type, inp_buf[0].ki.wScan, inp_buf[0].ki.dwExtraInfo = INPUT_KEYBOARD, sc, INJECTED_TAG
+ 182: 	inp_buf[0].ki.dwFlags = is_up and bit.bor(KEYEVENTF_SCANCODE, KEYEVENTF_KEYUP) or KEYEVENTF_SCANCODE
+ 183: 	user32.SendInput(1, inp_buf, INPUT_SIZE)
+ 184: end
+ 185: 
+ 186: local DOWN_BIND = { prev_down = false }
+ 187: local QE_SOCD = { prev_q = false, prev_e = false, suppressed = nil }
+ 188: 
+ 189: local function process_down_to_w(down_held)
+ 190: 	if down_held and not DOWN_BIND.prev_down then
+ 191: 		send_key("w", false)
+ 192: 	elseif not down_held and DOWN_BIND.prev_down then
+ 193: 		send_key("w", true)
+ 194: 	end
+ 195: 	DOWN_BIND.prev_down = down_held
+ 196: end
+ 197: 
+ 198: local function reset_socd_state()
+ 199: 	if DOWN_BIND.prev_down then
+ 200: 		send_key("w", true)
+ 201: 		DOWN_BIND.prev_down = false
+ 202: 	end
+ 203: 	QE_SOCD.prev_q, QE_SOCD.prev_e, QE_SOCD.suppressed = false, false, nil
+ 204: end
+ 205: 
+ 206: local function process_qe_socd(q_down, e_down)
+ 207: 	if e_down and not QE_SOCD.prev_e and q_down and QE_SOCD.suppressed ~= "q" then
+ 208: 		send_key("q", true)
+ 209: 		QE_SOCD.suppressed = "q"
+ 210: 	elseif q_down and not QE_SOCD.prev_q and e_down and QE_SOCD.suppressed ~= "e" then
+ 211: 		send_key("e", true)
+ 212: 		QE_SOCD.suppressed = "e"
+ 213: 	end
+ 214: 	if QE_SOCD.suppressed == "q" and not e_down then
+ 215: 		if q_down then
+ 216: 			send_key("q", false)
+ 217: 		end
+ 218: 		QE_SOCD.suppressed = nil
+ 219: 	elseif QE_SOCD.suppressed == "e" and not q_down then
+ 220: 		if e_down then
+ 221: 			send_key("e", false)
+ 222: 		end
+ 223: 		QE_SOCD.suppressed = nil
+ 224: 	end
+ 225: 	if not q_down and not e_down then
+ 226: 		QE_SOCD.suppressed = nil
+ 227: 	end
+ 228: 	QE_SOCD.prev_q, QE_SOCD.prev_e = q_down, e_down
+ 229: end
+ 230: 
+ 231: local NEWTON = {
+ 232: 	sharpness = 1.27,
+ 233: 	mass_kg = 180.0,
+ 234: 	Ix = 55.0,
+ 235: 	Iy = 75.0,
+ 236: 	Iz = 85.0,
+ 237: 	f_throttle = 1600.0,
+ 238: 	f_boost = 991.66,
+ 239: 	f_brake = 6300.0,
+ 240: 	f_reverse = 1600.0,
+ 241: 	a_coast_drag = 5.25,
+ 242: 	v_max_ms = 23.0,
+ 243: 	v_rev_max = -14.1,
+ 244: 	v_forward = 0.0,
+ 245: 	v_side = 0.0,
+ 246: 	p_linear = 0.0,
+ 247: 	J_accum_s = 0.0,
+ 248: 	wx = 0.0,
+ 249: 	wy = 0.0,
+ 250: 	wz = 0.0,
+ 251: 	slip_ratio = 0.0,
+ 252: 	power_w = 0.0,
+ 253: 	roll_in = 0.0,
+ 254: 	steer_in = 0.0,
+ 255: }
+ 256: 
+ 257: local function update_3d_newton_euler(w_down, s_down, a_down, d_down, q_down, e_down, lmb_down, dt)
+ 258: 	local f_net = 0.0
+ 259: 	if s_down and not w_down then
+ 260: 		f_net = (NEWTON.v_forward > 0.05) and -NEWTON.f_brake or -NEWTON.f_reverse
+ 261: 		NEWTON.J_accum_s = NEWTON.J_accum_s + (f_net * dt)
+ 262: 		NEWTON.v_forward = math.max(NEWTON.v_rev_max, NEWTON.v_forward + ((f_net / NEWTON.mass_kg) * dt))
+ 263: 	elseif w_down then
+ 264: 		NEWTON.J_accum_s = 0.0
+ 265: 		f_net = NEWTON.f_throttle + (lmb_down and NEWTON.f_boost or 0.0)
+ 266: 		NEWTON.v_forward = math.min(NEWTON.v_max_ms, NEWTON.v_forward + ((f_net / NEWTON.mass_kg) * dt))
+ 267: 	else
+ 268: 		NEWTON.J_accum_s = 0.0
+ 269: 		if math.abs(NEWTON.v_forward) > 0.05 then
+ 270: 			local sign = (NEWTON.v_forward > 0) and -1.0 or 1.0
+ 271: 			f_net = sign * (NEWTON.mass_kg * NEWTON.a_coast_drag)
+ 272: 			NEWTON.v_forward = NEWTON.v_forward + (sign * NEWTON.a_coast_drag * dt)
+ 273: 			if (sign < 0 and NEWTON.v_forward < 0) or (sign > 0 and NEWTON.v_forward > 0) then
+ 274: 				NEWTON.v_forward = 0.0
+ 275: 			end
+ 276: 		else
+ 277: 			NEWTON.v_forward = 0.0
+ 278: 		end
+ 279: 	end
+ 280: 	NEWTON.p_linear = NEWTON.mass_kg * NEWTON.v_forward
+ 281: 	local eff_q, eff_e = q_down and (QE_SOCD.suppressed ~= "q"), e_down and (QE_SOCD.suppressed ~= "e")
+ 282: 	NEWTON.roll_in = (eff_e and 1.0 or 0.0) - (eff_q and 1.0 or 0.0)
+ 283: 	NEWTON.steer_in = (d_down and 1.0 or 0.0) - (a_down and 1.0 or 0.0)
+ 284: 	local tau_x_in, tau_y_in, tau_z_in =
+ 285: 		NEWTON.roll_in * 380.0 * NEWTON.sharpness,
+ 286: 		(s_down and -180.0 or 0.0),
+ 287: 		NEWTON.steer_in * 460.0 * NEWTON.sharpness
+ 288: 	local gyro_x = NEWTON.wy * (NEWTON.Iz * NEWTON.wz) - NEWTON.wz * (NEWTON.Iy * NEWTON.wy)
+ 289: 	local gyro_y = NEWTON.wz * (NEWTON.Ix * NEWTON.wx) - NEWTON.wx * (NEWTON.Iz * NEWTON.wz)
+ 290: 	local gyro_z = NEWTON.wx * (NEWTON.Iy * NEWTON.wy) - NEWTON.wy * (NEWTON.Ix * NEWTON.wx)
+ 291: 	NEWTON.wx = (NEWTON.roll_in ~= 0.0)
+ 292: 			and math.max(-5.5, math.min(5.5, NEWTON.wx + ((tau_x_in - gyro_x) / NEWTON.Ix * dt)))
+ 293: 		or (NEWTON.wx * math.max(0.0, 1.0 - (12.0 * dt)))
+ 294: 	NEWTON.wy = s_down and math.max(-5.5, math.min(5.5, NEWTON.wy + ((tau_y_in - gyro_y) / NEWTON.Iy * dt)))
+ 295: 		or (NEWTON.wy * math.max(0.0, 1.0 - (10.0 * dt)))
+ 296: 	NEWTON.wz = (NEWTON.steer_in ~= 0.0)
+ 297: 			and math.max(-5.5, math.min(5.5, NEWTON.wz + ((tau_z_in - gyro_z) / NEWTON.Iz * dt)))
+ 298: 		or (NEWTON.wz * math.max(0.0, 1.0 - (12.0 * dt)))
+ 299: 	NEWTON.v_side = math.abs(NEWTON.v_forward * NEWTON.wz * 0.18)
+ 300: 	local denom = NEWTON.v_side + math.abs(NEWTON.v_forward)
+ 301: 	NEWTON.slip_ratio = (denom > 0.01) and (NEWTON.v_side / denom) or 0.0
+ 302: 	NEWTON.power_w = (f_net * NEWTON.v_forward)
+ 303: 		+ (tau_x_in * NEWTON.wx)
+ 304: 		+ (tau_y_in * NEWTON.wy)
+ 305: 		+ (tau_z_in * NEWTON.wz)
+ 306: end
+ 307: 
+ 308: local PERF = {
+ 309: 	interval_s = 5.0,
+ 310: 	last_rep_t = 0.0,
+ 311: 	ticks = 0,
+ 312: 	sum_ms = 0.0,
+ 313: 	min_ms = 9999.0,
+ 314: 	max_ms = 0.0,
+ 315: 	jitter_sum = 0.0,
+ 316: 	prev_ms = -1.0,
+ 317: 	hz = 0.0,
+ 318: 	avg_ms = 0.0,
+ 319: 	max_disp = 0.0,
+ 320: 	jitter_ms = 0.0,
+ 321: }
+ 322: local function update_perf_monitor(raw_dt_ms, t_now)
+ 323: 	PERF.ticks, PERF.sum_ms = PERF.ticks + 1, PERF.sum_ms + raw_dt_ms
+ 324: 	if raw_dt_ms < PERF.min_ms then
+ 325: 		PERF.min_ms = raw_dt_ms
+ 326: 	end
+ 327: 	if raw_dt_ms > PERF.max_ms then
+ 328: 		PERF.max_ms = raw_dt_ms
+ 329: 	end
+ 330: 	if PERF.prev_ms >= 0.0 then
+ 331: 		PERF.jitter_sum = PERF.jitter_sum + math.abs(raw_dt_ms - PERF.prev_ms)
+ 332: 	end
+ 333: 	PERF.prev_ms = raw_dt_ms
+ 334: 	local elapsed = t_now - PERF.last_rep_t
+ 335: 	if elapsed >= PERF.interval_s and PERF.ticks > 1 then
+ 336: 		PERF.hz, PERF.avg_ms, PERF.max_disp, PERF.jitter_ms =
+ 337: 			PERF.ticks / elapsed, PERF.sum_ms / PERF.ticks, PERF.max_ms, PERF.jitter_sum / (PERF.ticks - 1)
+ 338: 		udp_send(string.format("[PERF 5s] Hz=%.0f | Avg=%.3fms | Jitter=%.3fms", PERF.hz, PERF.avg_ms, PERF.jitter_ms))
+ 339: 		PERF.last_rep_t, PERF.ticks, PERF.sum_ms, PERF.min_ms, PERF.max_ms, PERF.jitter_sum =
+ 340: 			t_now, 0, 0.0, 9999.0, 0.0, 0.0
+ 341: 	end
+ 342: end
+ 343: 
+ 344: local function push_udp_telemetry(s_down, t_now)
+ 345: 	if (t_now - UDP.last_t) < UDP.interval_s then
+ 346: 		return
+ 347: 	end
+ 348: 	UDP.last_t = t_now
+ 349: 	if NEWTON.roll_in ~= 0.0 then
+ 350: 		udp_send(
+ 351: 			string.format(
+ 352: 				"[SOCD-ROLL %s] wx=%.2f P=%.0f",
+ 353: 				(NEWTON.roll_in > 0 and "E" or "Q"),
+ 354: 				NEWTON.wx,
+ 355: 				NEWTON.power_w
+ 356: 			)
+ 357: 		)
+ 358: 	elseif s_down then
+ 359: 		udp_send(string.format("[NEWTON-S] v=%.2f P=%.0f", NEWTON.v_forward, NEWTON.power_w))
+ 360: 	else
+ 361: 		udp_send(
+ 362: 			string.format(
+ 363: 				"[NEWTON-%s] v=%.2f wz=%.2f P=%.0f",
+ 364: 				(NEWTON.steer_in >= 0 and "D" or "A"),
+ 365: 				NEWTON.v_forward,
+ 366: 				NEWTON.wz,
+ 367: 				NEWTON.power_w
+ 368: 			)
+ 369: 		)
+ 370: 	end
+ 371: end
+ 372: 
+ 373: local HUD = { interval_s = 0.066, last_t = 0.0 }
+ 374: local C_RST, C_CYN, C_GRN, C_YEL, C_RED, C_MAG, C_DIM =
+ 375: 	"\27[0m", "\27[96m", "\27[92m", "\27[93m", "\27[91m", "\27[95m", "\27[90m"
+ 376: local function make_bar(val, min_v, max_v, w)
+ 377: 	local f = math.floor(math.max(0, math.min(1, (val - min_v) / (max_v - min_v))) * w + 0.5)
+ 378: 	return string.rep("#", f) .. string.rep("-", w - f)
+ 379: end
+ 380: local function make_center_bar(val, m, hw)
+ 381: 	local norm = math.max(-1, math.min(1, val / m))
+ 382: 	local n = math.floor(math.abs(norm) * hw + 0.5)
+ 383: 	if norm < 0 then
+ 384: 		return string.rep("-", hw - n) .. string.rep("<", n) .. "|" .. string.rep("-", hw)
+ 385: 	elseif norm > 0 then
+ 386: 		return string.rep("-", hw) .. "|" .. string.rep(">", n) .. string.rep("-", hw - n)
+ 387: 	else
+ 388: 		return string.rep("-", hw) .. "|" .. string.rep("-", hw)
+ 389: 	end
+ 390: end
+ 391: 
+ 392: local function render_hud(active, rl_focused, q_down, e_down, s_down, lmb_down, down_held, t_now)
+ 393: 	if (t_now - HUD.last_t) < HUD.interval_s then
+ 394: 		return
+ 395: 	end
+ 396: 	HUD.last_t = t_now
+ 397: 	io.write(
+ 398: 		string.format(
+ 399: 			"\27[H"
+ 400: 				.. C_CYN
+ 401: 				.. "========================================================================="
+ 402: 				.. C_RST
+ 403: 				.. "\n"
+ 404: 				.. " FN LUAJIT BRIDGE v6.3 [500Hz HYBRID | UDP:9090] | %s | %s | %s \n"
+ 405: 				.. C_CYN
+ 406: 				.. "========================================================================="
+ 407: 				.. C_RST
+ 408: 				.. "\n"
+ 409: 				.. " VELOCITY : "
+ 410: 				.. C_CYN
+ 411: 				.. "[%s]"
+ 412: 				.. C_RST
+ 413: 				.. " %6.2f m/s | %s | %s   \n"
+ 414: 				.. " ROLL wx  : "
+ 415: 				.. C_MAG
+ 416: 				.. "[%s]"
+ 417: 				.. C_RST
+ 418: 				.. " %+5.2f  |  YAW wz: "
+ 419: 				.. C_GRN
+ 420: 				.. "[%s]"
+ 421: 				.. C_RST
+ 422: 				.. " %+5.2f \n"
+ 423: 				.. " PERF (5s): Hz="
+ 424: 				.. C_GRN
+ 425: 				.. "%4.0f"
+ 426: 				.. C_RST
+ 427: 				.. " | Avg=%6.3fms | Max=%6.3f | Jit=%5.3fms \n"
+ 428: 				.. C_DIM
+ 429: 				.. " Controls : [F7] HUD On/Off   [F8] Pause/Resume   [F9] Unhook & Exit     "
+ 430: 				.. C_RST
+ 431: 				.. "\n",
+ 432: 			active and (C_GRN .. "ACTIVE" .. C_RST) or (C_YEL .. "PAUSED" .. C_RST),
+ 433: 			rl_focused and (C_CYN .. "RL FOCUSED" .. C_RST) or (C_DIM .. "WAITING RL" .. C_RST),
+ 434: 			down_held and (C_GRN .. "DN->W" .. C_RST) or (C_DIM .. "-----" .. C_RST),
+ 435: 			make_bar(NEWTON.v_forward, 0, NEWTON.v_max_ms, 24),
+ 436: 			NEWTON.v_forward,
+ 437: 			lmb_down and (C_YEL .. "BOOST" .. C_RST) or (C_DIM .. "-----" .. C_RST),
+ 438: 			s_down and (C_RED .. "BRAKE" .. C_RST) or (C_DIM .. "-----" .. C_RST),
+ 439: 			make_center_bar(NEWTON.wx, 5.5, 12),
+ 440: 			NEWTON.wx,
+ 441: 			make_center_bar(NEWTON.wz, 5.5, 12),
+ 442: 			NEWTON.wz,
+ 443: 			PERF.hz,
+ 444: 			PERF.avg_ms,
+ 445: 			PERF.max_disp,
+ 446: 			PERF.jitter_ms
+ 447: 		)
+ 448: 	)
+ 449: end
+ 450: 
+ 451: -- Hybrid 500Hz Sleep(1) + QPC Wait (Low CPU, 2.000ms target)
+ 452: local TARGET_DT = 0.002 -- 500Hz (2.000ms per tick)
+ 453: local function wait_500hz(next_t)
+ 454: 	while true do
+ 455: 		action_pipe.poll()
+ 456: 		local rem = next_t - now_sec()
+ 457: 		if rem <= 0.0 then
+ 458: 			break
+ 459: 		end
+ 460: 		if rem > 0.0012 then
+ 461: 			kernel32.Sleep(1)
+ 462: 		elseif rem > 0.00025 then
+ 463: 			kernel32.SwitchToThread()
+ 464: 		end
+ 465: 	end
+ 466: end
+ 467: 
+ 468: local function run_bridge()
+ 469: 	local active, hud_enabled, prev_f7, prev_f8 = true, true, false, false
+ 470: 	local last_t = now_sec()
+ 471: 	local next_t = last_t + TARGET_DT
+ 472: 	PERF.last_rep_t = last_t
+ 473: 	io.write("\27[2J\27[?25l")
+ 474: 
+ 475: 	while true do
+ 476: 		action_pipe.poll()
+ 477: 		pump_messages()
+ 478: 		local t_now = now_sec()
+ 479: 		local raw_dt_s = t_now - last_t
+ 480: 		local dt = math.max(0.0005, math.min(0.050, raw_dt_s))
+ 481: 		last_t = t_now
+ 482: 
+ 483: 		update_perf_monitor(raw_dt_s * 1000.0, t_now)
+ 484: 		if PHYS_KEY[VK_F9] then
+ 485: 			break
+ 486: 		end
+ 487: 
+ 488: 		local f7_down = PHYS_KEY[VK_F7]
+ 489: 		if f7_down and not prev_f7 then
+ 490: 			hud_enabled = not hud_enabled
+ 491: 			if hud_enabled then
+ 492: 				HUD.last_t = 0.0
+ 493: 				io.write("\27[2J\27[?25l")
+ 494: 			else
+ 495: 				io.write(
+ 496: 					"\27[2J\27[H\27[?25h"
+ 497: 						.. C_YEL
+ 498: 						.. "[BRIDGE v6.3] HUD OFF (500Hz + UDP:9090 LIVE) | F7=HUD | F8=Pause | F9=Exit"
+ 499: 						.. C_RST
+ 500: 						.. "\n"
+ 501: 				)
+ 502: 			end
+ 503: 		end
+ 504: 		prev_f7 = f7_down
+ 505: 
+ 506: 		local f8_down = PHYS_KEY[VK_F8]
+ 507: 		if f8_down and not prev_f8 then
+ 508: 			active = not active
+ 509: 			reset_socd_state()
+ 510: 		end
+ 511: 		prev_f8 = f8_down
+ 512: 
+ 513: 		local rl_focused = is_rl_active()
+ 514: 		local down_held = PHYS_KEY[VK_DOWN]
+ 515: 		local q_down, e_down, s_down, lmb_down = PHYS_KEY[VK_Q], PHYS_KEY[VK_E], PHYS_KEY[VK_S], is_mouse_down(VK_LMB)
+ 516: 
+ 517: 		if active and rl_focused then
+ 518: 			process_down_to_w(down_held)
+ 519: 			process_qe_socd(q_down, e_down)
+ 520: 			update_3d_newton_euler(
+ 521: 				PHYS_KEY[VK_W] or down_held,
+ 522: 				s_down,
+ 523: 				PHYS_KEY[VK_A],
+ 524: 				PHYS_KEY[VK_D],
+ 525: 				q_down,
+ 526: 				e_down,
+ 527: 				lmb_down,
+ 528: 				dt
+ 529: 			)
+ 530: 			push_udp_telemetry(s_down, t_now)
+ 531: 		else
+ 532: 			reset_socd_state()
+ 533: 		end
+ 534: 
+ 535: 		if hud_enabled then
+ 536: 			render_hud(active, rl_focused, q_down, e_down, s_down, lmb_down, down_held, t_now)
+ 537: 		end
+ 538: 
+ 539: 		-- Advance target deadline (prevent spiral if OS stalls)
+ 540: 		next_t = next_t + TARGET_DT
+ 541: 		if next_t < t_now then
+ 542: 			next_t = t_now + TARGET_DT
+ 543: 		end
+ 544: 		wait_500hz(next_t)
+ 545: 	end
+ 546: 
+ 547: 	reset_socd_state()
+ 548: 	io.write("\27[?25h\n[BRIDGE v6.3] F9 pressed. Closing UDP:9090 & unhooking cleanly...\n")
+ 549: end
+ 550: 
+ 551: if jit then
+ 552: 	jit.off(ll_keyboard_proc, true)
+ 553: 	jit.off(pump_messages, true)
+ 554: 	jit.off(send_key, true)
+ 555: 	jit.off(run_bridge, true)
+ 556: end
+ 557: 
+ 558: local hook_cb = ffi.cast("HOOKPROC", ll_keyboard_proc)
+ 559: local hhook = user32.SetWindowsHookExA(WH_KEYBOARD_LL, hook_cb, nil, 0)
+ 560: if hhook == nil then
+ 561: 	udp_close()
+ 562: 	winmm.timeEndPeriod(1)
+ 563: 	error("[BRIDGE v6.3] Failed to install WH_KEYBOARD_LL hook.")
+ 564: end
+ 565: 
+ 566: run_bridge()
+ 567: 
+ 568: user32.UnhookWindowsHookEx(hhook)
+ 569: hook_cb:free()
+ 570: udp_close()
+ 571: winmm.timeEndPeriod(1)
+=== newton_xray_monitor.py ===
+   1: # ==============================================================================
+   2: # FN LIVE RL MONITOR v3.2 (2ND MONITOR AUTO-DOCK | CLICK-THROUGH | LIVE PING ms)
+   3: # Keeps Rocket League in Exclusive Fullscreen on Primary 240Hz Monitor
+   4: # ==============================================================================
+   5: import ctypes
+   6: from ctypes import wintypes
+   7: import os
+   8: import re
+   9: import socket
+  10: import subprocess
+  11: import threading
+  12: import time
+  13: import tkinter as tk
+  14: 
+  15: try:
+  16:     import psutil
+  17: except ImportError:
+  18:     psutil = None
+  19: 
+  20: RL_LAUNCH_LOG = os.path.expanduser(
+  21:     r"~\Documents\My Games\Rocket League\TAGame\Logs\Launch.log"
+  22: )
+  23: UDP_HOST = "127.0.0.1"
+  24: UDP_PORT = 9090
+  25: CREATE_NO_WINDOW = 0x08000000
+  26: 
+  27: # Lower CPU priority so 240Hz Rocket League is never affected
+  28: try:
+  29:     ctypes.windll.kernel32.SetPriorityClass(
+  30:         ctypes.windll.kernel32.GetCurrentProcess(), 0x00004000
+  31:     )
+  32: except Exception:
+  33:     pass
+  34: 
+  35: 
+  36: # --- Win32 Multi-Monitor Enumeration (Finds Secondary Monitor Work Area) ---
+  37: class MONITORINFO(ctypes.Structure):
+  38:     _fields_ = [
+  39:         ("cbSize", wintypes.DWORD),
+  40:         ("rcMonitor", wintypes.RECT),
+  41:         ("rcWork", wintypes.RECT),
+  42:         ("dwFlags", wintypes.DWORD),
+  43:     ]
+  44: 
+  45: 
+  46: MONITORENUMPROC = ctypes.WINFUNCTYPE(
+  47:     wintypes.BOOL, wintypes.HMONITOR, wintypes.HDC, ctypes.POINTER(wintypes.RECT), wintypes.LPARAM
+  48: )
+  49: 
+  50: 
+  51: def get_secondary_monitor_work_area() -> tuple[int, int, int, int] | None:
+  52:     """Returns (left, top, right, bottom) of the first non-primary monitor."""
+  53:     secondary = None
+  54:     primary = None
+  55: 
+  56:     def _cb(hmon, _hdc, _lprect, _lparam):
+  57:         nonlocal secondary, primary
+  58:         info = MONITORINFO()
+  59:         info.cbSize = ctypes.sizeof(MONITORINFO)
+  60:         if ctypes.windll.user32.GetMonitorInfoW(hmon, ctypes.byref(info)):
+  61:             rect = (info.rcWork.left, info.rcWork.top, info.rcWork.right, info.rcWork.bottom)
+  62:             if (info.dwFlags & 1) == 0 and secondary is None:
+  63:                 secondary = rect
+  64:             elif (info.dwFlags & 1) == 1:
+  65:                 primary = rect
+  66:         return True
+  67: 
+  68:     ctypes.windll.user32.EnumDisplayMonitors(0, 0, MONITORENUMPROC(_cb), 0)
+  69:     return secondary or primary
+  70: 
+  71: 
+  72: state_lock = threading.Lock()
+  73: stop_event = threading.Event()
+  74: 
+  75: state = {
+  76:     "rl_state": "OFFLINE",
+  77:     "rl_detail": "CHECKING...",
+  78:     "rl_color": "#ffab00",
+  79:     "server_ip": None,
+  80:     "ping_ms": None,
+  81:     "vel": 0.0,
+  82:     "wx": 0.0,
+  83:     "wz": 0.0,
+  84:     "hz": 0.0,
+  85:     "jit": 0.0,
+  86:     "action": "IDLE",
+  87: }
+  88: 
+  89: RE_ROLL = re.compile(r"\[SOCD-ROLL\s+([QE]).*?wx=\s*([-\d.]+)")
+  90: RE_IMPULSE = re.compile(r"\[NEWTON-S.*?v=\s*([-\d.]+)")
+  91: RE_STEER = re.compile(r"\[NEWTON-([DA]).*?v=\s*([-\d.]+).*?wz=\s*([-\d.]+)")
+  92: RE_PERF = re.compile(r"\[PERF 5s\]\s*Hz=\s*([\d.]+).*?Jitter=([\d.]+)ms")
+  93: RE_SERVER_IP = re.compile(r"(\d{1,3}(?:\.\d{1,3}){3}):(7\d{3}|8\d{3}|9000)")
+  94: RE_PING = re.compile(r"time[=<]\s*(\d+)\s*ms", re.IGNORECASE)
+  95: 
+  96: 
+  97: def find_rl_process():
+  98:     if psutil:
+  99:         for p in psutil.process_iter(["pid", "name"]):
+ 100:             if (p.info.get("name") or "").lower() == "rocketleague.exe":
+ 101:                 return p
+ 102:         return None
+ 103:     try:
+ 104:         out = subprocess.check_output(
+ 105:             ["tasklist", "/FI", "IMAGENAME eq RocketLeague.exe", "/FO", "CSV", "/NH"],
+ 106:             creationflags=CREATE_NO_WINDOW, text=True, timeout=2,
+ 107:         )
+ 108:         for line in out.splitlines():
+ 109:             if "RocketLeague.exe" in line:
+ 110:                 return int(line.split(",")[1].strip('"'))
+ 111:     except Exception:
+ 112:         pass
+ 113:     return None
+ 114: 
+ 115: 
+ 116: def has_live_rl_udp(proc) -> bool:
+ 117:     if psutil and hasattr(proc, "net_connections"):
+ 118:         try:
+ 119:             for c in proc.net_connections(kind="udp"):
+ 120:                 if c.laddr and 7000 <= c.laddr.port <= 9000:
+ 121:                     return True
+ 122:         except Exception:
+ 123:             pass
+ 124:     return False
+ 125: 
+ 126: 
+ 127: def rl_status_worker() -> None:
+ 128:     last_ip = None
+ 129:     log_fp = None
+ 130:     log_pos = 0
+ 131: 
+ 132:     while not stop_event.is_set():
+ 133:         proc = find_rl_process()
+ 134:         if not proc:
+ 135:             last_ip = None
+ 136:             if log_fp:
+ 137:                 log_fp.close()
+ 138:                 log_fp = None
+ 139:             with state_lock:
+ 140:                 state["rl_state"] = "OFFLINE"
+ 141:                 state["rl_detail"] = "RL CLOSED"
+ 142:                 state["rl_color"] = "#ff5252"
+ 143:                 state["server_ip"] = None
+ 144:                 state["ping_ms"] = None
+ 145:             time.sleep(1.5)
+ 146:             continue
+ 147: 
+ 148:         if os.path.exists(RL_LAUNCH_LOG):
+ 149:             try:
+ 150:                 size = os.path.getsize(RL_LAUNCH_LOG)
+ 151:                 if log_fp is None or size < log_pos:
+ 152:                     if log_fp:
+ 153:                         log_fp.close()
+ 154:                     log_fp = open(RL_LAUNCH_LOG, "r", encoding="utf-8", errors="ignore")
+ 155:                     log_fp.seek(0, os.SEEK_END)
+ 156:                     log_pos = log_fp.tell()
+ 157: 
+ 158:                 for line in log_fp.readlines():
+ 159:                     m_ip = RE_SERVER_IP.search(line)
+ 160:                     if m_ip:
+ 161:                         last_ip = m_ip.group(1)
+ 162:                     elif "LoadMap: /Game/Maps/Menu" in line or "Disconnect" in line:
+ 163:                         last_ip = None
+ 164:                 log_pos = log_fp.tell()
+ 165:             except OSError:
+ 166:                 pass
+ 167: 
+ 168:         udp_live = has_live_rl_udp(proc)
+ 169:         with state_lock:
+ 170:             if udp_live or last_ip:
+ 171:                 state["rl_state"] = "ONLINE"
+ 172:                 state["server_ip"] = last_ip
+ 173:                 state["rl_detail"] = last_ip if last_ip else "LIVE SERVER"
+ 174:                 state["rl_color"] = "#00e676"
+ 175:             else:
+ 176:                 state["rl_state"] = "OFFLINE"
+ 177:                 state["server_ip"] = None
+ 178:                 state["ping_ms"] = None
+ 179:                 state["rl_detail"] = "FREE PLAY / MENU"
+ 180:                 state["rl_color"] = "#ffab00"
+ 181: 
+ 182:         time.sleep(1.0)
+ 183: 
+ 184:     if log_fp:
+ 185:         log_fp.close()
+ 186: 
+ 187: 
+ 188: def ping_worker() -> None:
+ 189:     while not stop_event.is_set():
+ 190:         with state_lock:
+ 191:             ip = state["server_ip"]
+ 192:         if ip:
+ 193:             try:
+ 194:                 out = subprocess.check_output(
+ 195:                     ["ping", "-n", "1", "-w", "1000", ip],
+ 196:                     creationflags=CREATE_NO_WINDOW, text=True, timeout=2,
+ 197:                 )
+ 198:                 m = RE_PING.search(out)
+ 199:                 with state_lock:
+ 200:                     state["ping_ms"] = int(m.group(1)) if m else None
+ 201:             except Exception:
+ 202:                 with state_lock:
+ 203:                     state["ping_ms"] = None
+ 204:             time.sleep(2.0)
+ 205:         else:
+ 206:             time.sleep(0.5)
+ 207: 
+ 208: 
+ 209: def parse_line(line: str) -> None:
+ 210:     m_perf = RE_PERF.search(line)
+ 211:     if m_perf:
+ 212:         with state_lock:
+ 213:             state["hz"] = float(m_perf.group(1))
+ 214:             state["jit"] = float(m_perf.group(2))
+ 215:         return
+ 216: 
+ 217:     m_roll = RE_ROLL.search(line)
+ 218:     if m_roll:
+ 219:         with state_lock:
+ 220:             state["wx"] = float(m_roll.group(2))
+ 221:             state["action"] = f"ROLL {m_roll.group(1)}"
+ 222:         return
+ 223: 
+ 224:     m_imp = RE_IMPULSE.search(line)
+ 225:     if m_imp:
+ 226:         with state_lock:
+ 227:             state["vel"] = float(m_imp.group(1))
+ 228:             state["action"] = "BRAKE (S)"
+ 229:         return
+ 230: 
+ 231:     m_steer = RE_STEER.search(line)
+ 232:     if m_steer:
+ 233:         with state_lock:
+ 234:             state["vel"] = float(m_steer.group(2))
+ 235:             state["wz"] = float(m_steer.group(3))
+ 236:             state["action"] = f"STEER {m_steer.group(1)}"
+ 237: 
+ 238: 
+ 239: def udp_worker() -> None:
+ 240:     sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+ 241:     sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+ 242:     sock.settimeout(0.1)
+ 243:     try:
+ 244:         sock.bind((UDP_HOST, UDP_PORT))
+ 245:     except OSError:
+ 246:         sock.close()
+ 247:         return
+ 248:     while not stop_event.is_set():
+ 249:         try:
+ 250:             data, _ = sock.recvfrom(2048)
+ 251:             parse_line(data.decode("utf-8", errors="ignore"))
+ 252:         except socket.timeout:
+ 253:             continue
+ 254:         except OSError:
+ 255:             break
+ 256:     sock.close()
+ 257: 
+ 258: 
+ 259: class SecondMonitorHUD:
+ 260:     def __init__(self) -> None:
+ 261:         self.root = tk.Tk()
+ 262:         self.root.overrideredirect(True)
+ 263:         self.root.attributes("-topmost", True)
+ 264:         self.root.attributes("-alpha", 0.90)
+ 265:         self.root.configure(bg="#0d1117")
+ 266: 
+ 267:         frame = tk.Frame(
+ 268:             self.root, bg="#0d1117", highlightbackground="#30363d",
+ 269:             highlightthickness=1, padx=10, pady=5
+ 270:         )
+ 271:         frame.pack()
+ 272: 
+ 273:         self.lbl_status = tk.Label(
+ 274:             frame, text="● OFFLINE | CHECKING...", fg="#ffab00", bg="#0d1117",
+ 275:             font=("Consolas", 10, "bold")
+ 276:         )
+ 277:         self.lbl_status.pack(anchor="w")
+ 278: 
+ 279:         self.lbl_metrics = tk.Label(
+ 280:             frame, text="VEL  0.0 m/s | ROLL +0.0 | YAW +0.0 | 1000Hz | IDLE",
+ 281:             fg="#c9d1d9", bg="#0d1117", font=("Consolas", 9)
+ 282:         )
+ 283:         self.lbl_metrics.pack(anchor="w", pady=(2, 0))
+ 284: 
+ 285:         self.target_area = get_secondary_monitor_work_area()
+ 286:         self.root.update_idletasks()
+ 287:         self._dock_secondary()
+ 288:         self._enable_click_through()
+ 289:         self._tick()
+ 290: 
+ 291:     def _dock_secondary(self) -> None:
+ 292:         w = self.root.winfo_reqwidth()
+ 293:         if self.target_area:
+ 294:             _left, top, right, _bottom = self.target_area
+ 295:             x = right - w - 16
+ 296:             y = top + 16
+ 297:         else:
+ 298:             x = self.root.winfo_screenwidth() - w - 16
+ 299:             y = 16
+ 300:         # Format with explicit signs so negative left-monitor coordinates work in Tk
+ 301:         self.root.geometry(f"{x:+d}{y:+d}")
+ 302: 
+ 303:     def _enable_click_through(self) -> None:
+ 304:         try:
+ 305:             GWL_EXSTYLE = -20
+ 306:             WS_EX_LAYERED = 0x00080000
+ 307:             WS_EX_TRANSPARENT = 0x00000020
+ 308:             hwnd = ctypes.windll.user32.GetParent(self.root.winfo_id()) or self.root.winfo_id()
+ 309:             style = ctypes.windll.user32.GetWindowLongW(hwnd, GWL_EXSTYLE)
+ 310:             ctypes.windll.user32.SetWindowLongW(hwnd, GWL_EXSTYLE, style | WS_EX_LAYERED | WS_EX_TRANSPARENT)
+ 311:         except Exception:
+ 312:             pass
+ 313: 
+ 314:     def _tick(self) -> None:
+ 315:         if stop_event.is_set():
+ 316:             self.root.destroy()
+ 317:             return
+ 318:         with state_lock:
+ 319:             ping_str = f" | {state['ping_ms']}ms" if state["ping_ms"] is not None else ""
+ 320:             self.lbl_status.config(
+ 321:                 text=f"● {state['rl_state']}{ping_str} | {state['rl_detail']}",
+ 322:                 fg=state["rl_color"],
+ 323:             )
+ 324:             self.lbl_metrics.config(
+ 325:                 text=f"VEL {state['vel']:4.1f} m/s | ROLL {state['wx']:+4.1f} | YAW {state['wz']:+4.1f} | {state['hz']:4.0f}Hz | {state['action']}"
+ 326:             )
+ 327:         self._dock_secondary()
+ 328:         self.root.after(100, self._tick)
+ 329: 
+ 330:     def run(self) -> None:
+ 331:         self.root.mainloop()
+ 332: 
+ 333: 
+ 334: if __name__ == "__main__":
+ 335:     threading.Thread(target=rl_status_worker, daemon=True).start()
+ 336:     threading.Thread(target=ping_worker, daemon=True).start()
+ 337:     threading.Thread(target=udp_worker, daemon=True).start()
+ 338:     SecondMonitorHUD().run()

@@ -1,0 +1,331 @@
+E:\Lua\scripts\core_config.lua (3874 bytes)
+E:\Lua\scripts\ghub_action_pipe.lua (5686 bytes)
+E:\Lua\scripts\luajit_hw_bridge.lua (18123 bytes)
+=== SOURCE: E:\Lua\scripts\luajit_hw_bridge.lua ===
+local action_pipe = require("ghub_action_pipe")
+action_pipe.init()
+-- ==============================================================================
+-- FN LUAJIT FFI BRIDGE v6.3 (1000Hz HYBRID QPC | UDP:9090 | DOWN->W | F7 HUD)
+-- Active ONLY inside Rocket League (Exclusive Fullscreen Compatible)
+-- ==============================================================================
+local ffi = require("ffi")
+local bit = require("bit")
+io.stdout:setvbuf("no")
+
+ffi.cdef([[
+    typedef uint16_t  WORD;
+    typedef uint32_t  DWORD;
+    typedef int32_t   LONG;
+    typedef int64_t   LONGLONG;
+    typedef uintptr_t ULONG_PTR;
+    typedef uintptr_t WPARAM;
+    typedef intptr_t  LPARAM;
+    typedef intptr_t  LRESULT;
+    typedef uintptr_t SOCKET;
+    typedef void*     HWND;
+    typedef void*     HHOOK;
+    typedef void*     HINSTANCE;
+    typedef void*     HANDLE;
+    typedef int       BOOL;
+
+    typedef struct { LONG dx; LONG dy; DWORD mouseData; DWORD dwFlags; DWORD time; ULONG_PTR dwExtraInfo; } MOUSEINPUT;
+    typedef struct { WORD wVk; WORD wScan; DWORD dwFlags; DWORD time; ULONG_PTR dwExtraInfo; } KEYBDINPUT;
+    typedef struct { DWORD uMsg; WORD wParamL; WORD wParamH; } HARDWAREINPUT;
+    typedef struct { DWORD type; union { MOUSEINPUT mi; KEYBDINPUT ki; HARDWAREINPUT hi; }; } INPUT;
+    typedef struct { DWORD vkCode; DWORD scanCode; DWORD flags; DWORD time; ULONG_PTR dwExtraInfo; } KBDLLHOOKSTRUCT;
+    typedef struct { LONG x; LONG y; } POINT;
+    typedef struct { HWND hwnd; unsigned int message; WPARAM wParam; LPARAM lParam; DWORD time; POINT pt; } MSG;
+    typedef struct { uint8_t data[408]; } WSADATA;
+    typedef struct { int16_t sin_family; uint16_t sin_port; uint32_t sin_addr; char sin_zero[8]; } sockaddr_in;
+    typedef LRESULT (__stdcall *HOOKPROC)(int nCode, WPARAM wParam, LPARAM lParam);
+
+    unsigned int SendInput(unsigned int cInputs, INPUT* pInputs, int cbSize);
+    short GetAsyncKeyState(int vKey);
+    HWND GetForegroundWindow(void);
+    int GetWindowTextA(HWND hWnd, char* lpString, int nMaxCount);
+    HHOOK SetWindowsHookExA(int idHook, HOOKPROC lpfn, HINSTANCE hMod, DWORD dwThreadId);
+    BOOL UnhookWindowsHookEx(HHOOK hhk);
+    LRESULT CallNextHookEx(HHOOK hhk, int nCode, WPARAM wParam, LPARAM lParam);
+    BOOL PeekMessageA(MSG* lpMsg, HWND hWnd, unsigned int wMsgFilterMin, unsigned int wMsgFilterMax, unsigned int wRemoveMsg);
+    BOOL TranslateMessage(const MSG* lpMsg);
+    LRESULT DispatchMessageA(const MSG* lpMsg);
+    HANDLE GetStdHandle(DWORD nStdHandle);
+    BOOL GetConsoleMode(HANDLE hConsoleHandle, DWORD* lpMode);
+    BOOL SetConsoleMode(HANDLE hConsoleHandle, DWORD dwMode);
+    BOOL SwitchToThread(void);
+    void Sleep(DWORD dwMilliseconds);
+    BOOL QueryPerformanceCounter(LONGLONG* lpPerformanceCount);
+    BOOL QueryPerformanceFrequency(LONGLONG* lpFrequency);
+    unsigned int timeBeginPeriod(unsigned int uPeriod);
+    unsigned int timeEndPeriod(unsigned int uPeriod);
+    int WSAStartup(WORD wVersionRequested, WSADATA* lpWSAData);
+    int WSACleanup(void);
+    SOCKET socket(int af, int type, int protocol);
+    int closesocket(SOCKET s);
+    uint16_t htons(uint16_t hostshort);
+    uint32_t inet_addr(const char* cp);
+    int sendto(SOCKET s, const char* buf, int len, int flags, const sockaddr_in* to, int tolen);
+]])
+
+local user32, kernel32, winmm, ws2_32 = ffi.load("user32"), ffi.load("kernel32"), ffi.load("winmm"), ffi.load("ws2_32")
+winmm.timeBeginPeriod(1)
+
+local INVALID_SOCKET = ffi.cast("SOCKET", -1)
+local UDP = {
+	sock = INVALID_SOCKET,
+	addr = ffi.new("sockaddr_in"),
+	addr_size = ffi.sizeof("sockaddr_in"),
+	ready = false,
+	interval_s = 0.066,
+	last_t = 0.0,
+}
+do
+	local wsa = ffi.new("WSADATA")
+	if ws2_32.WSAStartup(0x0202, wsa) == 0 then
+		local s = ws2_32.socket(2, 2, 17)
+		if s ~= INVALID_SOCKET then
+			UDP.sock, UDP.addr.sin_family, UDP.addr.sin_port, UDP.addr.sin_addr, UDP.ready =
+				s, 2, ws2_32.htons(9090), ws2_32.inet_addr("127.0.0.1"), true
+		end
+	end
+end
+local function udp_send(msg)
+	if UDP.ready then
+		ws2_32.sendto(UDP.sock, msg, #msg, 0, UDP.addr, UDP.addr_size)
+	end
+end
+local function udp_close()
+	if UDP.ready then
+		ws2_32.closesocket(UDP.sock)
+		ws2_32.WSACleanup()
+		UDP.ready = false
+	end
+end
+
+do
+	local hOut = kernel32.GetStdHandle(0xFFFFFFF5)
+	local mode = ffi.new("DWORD[1]")
+	if kernel32.GetConsoleMode(hOut, mode) ~= 0 then
+		kernel32.SetConsoleMode(hOut, bit.bor(mode[0], 0x0004))
+	end
+end
+
+local qpc_freq, qpc_now, title_buf, inp_buf, msg_buf =
+	ffi.new("LONGLONG[1]"), ffi.new("LONGLONG[1]"), ffi.new("char[256]"), ffi.new("INPUT[1]"), ffi.new("MSG[1]")
+kernel32.QueryPerformanceFrequency(qpc_freq)
+local QPC_FREQ = tonumber(qpc_freq[0])
+local function now_sec()
+	kernel32.QueryPerformanceCounter(qpc_now)
+	return tonumber(qpc_now[0]) / QPC_FREQ
+end
+
+local INPUT_KEYBOARD, KEYEVENTF_KEYUP, KEYEVENTF_SCANCODE, INPUT_SIZE = 1, 0x0002, 0x0008, ffi.sizeof("INPUT")
+local WH_KEYBOARD_LL, WM_KEYDOWN, WM_KEYUP, WM_SYSKEYDOWN, WM_SYSKEYUP, LLKHF_INJECTED, PM_REMOVE =
+	13, 0x0100, 0x0101, 0x0104, 0x0105, 0x10, 0x01
+E:\Lua\scripts\luajit_hw_bridge.lua.bak (18137 bytes)
+E:\Lua\scripts\newton_bridge_reader.py (1313 bytes)
+=== SOURCE: E:\Lua\scripts\newton_bridge_reader.py ===
+import json
+import os
+
+BRIDGE_JSON_PATH = r"C:\ProgramData\FN-Workstation\logs\newton_bridge_state.json"
+
+
+class NewtonBridgeJsonReader:
+    def __init__(self, path: str = BRIDGE_JSON_PATH):
+        self.path = path
+        self._last_mtime = 0.0
+        self.state = {
+            "ts": "--:--:--", "event": "WAITING", "engine": False, "curve": 1.14,
+            "boost": False, "vz": 0.0, "hold_s": 0.0, "flip": "READY",
+            "motion": "IDLE", "dur_ms": 0.0,
+        }
+
+    def poll(self) -> dict:
+        try:
+            mtime = os.path.getmtime(self.path)
+            if mtime != self._last_mtime:
+                with open(self.path, "r", encoding="utf-8") as f:
+                    raw = f.read().strip()
+                if raw:
+                    self.state = json.loads(raw)
+                    self._last_mtime = mtime
+        except (OSError, json.JSONDecodeError):
+            pass
+        return self.state
+
+    def format_hud_line(self) -> str:
+        s = self.poll()
+        eng = "ON" if s.get("engine") else "OFF"
+        return (
+            f"BRIDGE[{s.get('event', 'IDLE')}] | Eng:{eng}({s.get('curve', 0.0):.2f}) | "
+            f"Vz:{s.get('vz', 0.0):.0f} | Flip:{s.get('flip', 'READY')} | "
+            f"Motion:{s.get('motion', 'IDLE')} ({s.get('dur_ms', 0.0):.1f}ms)"
+        )
+E:\Lua\scripts\newton_xray_monitor.py (10858 bytes)
+E:\Lua\scripts\newton_xray_monitor.py.bak (9231 bytes)
+E:\Lua\scripts\xray_hud.lua (4665 bytes)
+E:\Lua\scripts\dist\lua51.dll (602379 bytes)
+E:\Lua\scripts\dist\luajit_hw_bridge_bc.hpp (85120 bytes)
+E:\Lua\scripts\dist\luajit_hw_bridge_host.cpp (898 bytes)
+=== SOURCE: E:\Lua\scripts\dist\luajit_hw_bridge_host.cpp ===
+#include <cstdio>
+#include <windows.h>
+extern "C" {
+#include "lua.h"
+#include "lauxlib.h"
+#include "lualib.h"
+}
+#include "luajit_hw_bridge_bc.hpp"
+
+int main(int argc, char** argv) {
+    SetConsoleOutputCP(CP_UTF8);
+    lua_State* L = luaL_newstate();
+    if (!L) return 1;
+    luaL_openlibs(L);
+
+    lua_createtable(L, argc, 0);
+    for (int i = 0; i < argc; ++i) {
+        lua_pushstring(L, argv[i]);
+        lua_rawseti(L, -2, i);
+    }
+    lua_setglobal(L, "arg");
+
+    if (luaL_loadbuffer(L, reinterpret_cast<const char*>(FN_LUA_BC), FN_LUA_BC_LEN, "@luajit_hw_bridge") != 0) {
+        std::fprintf(stderr, "[BOOT_ERR] %s\n", lua_tostring(L, -1));
+        lua_close(L);
+        return 1;
+    }
+    if (lua_pcall(L, 0, LUA_MULTRET, 0) != 0) {
+        std::fprintf(stderr, "[RUNTIME_ERR] %s\n", lua_tostring(L, -1));
+        lua_close(L);
+        return 1;
+    }
+    lua_close(L);
+    return 0;
+}
+E:\Lua\scripts\dist\luajit_hw_bridge.bundle.lua (24123 bytes)
+=== SOURCE: E:\Lua\scripts\dist\luajit_hw_bridge.bundle.lua ===
+-- Bundled by lua-bundle.lua (LuaJIT 2.1 FFI Standalone) | 2026-12-12 22:05:22
+-- Entry: E:\Lua\scripts\luajit_hw_bridge.lua | Modules packed: 1
+
+package.preload["ghub_action_pipe"] = function(...)
+    -- Source: E:/Lua/scripts/ghub_action_pipe.lua
+local ffi = require("ffi")
+local bit = require("bit")
+
+ffi.cdef[[
+    typedef void* HANDLE;
+    typedef unsigned long DWORD;
+    typedef int BOOL;
+
+    HANDLE CreateNamedPipeA(
+        const char* lpName,
+        DWORD dwOpenMode,
+        DWORD dwPipeMode,
+        DWORD nMaxInstances,
+        DWORD nOutBufferSize,
+        DWORD nInBufferSize,
+        DWORD nDefaultTimeOut,
+        void* lpSecurityAttributes
+    );
+
+    BOOL ConnectNamedPipe(HANDLE hNamedPipe, void* lpOverlapped);
+    BOOL DisconnectNamedPipe(HANDLE hNamedPipe);
+    BOOL ReadFile(HANDLE hFile, void* lpBuffer, DWORD nNumberOfBytesToRead, DWORD* lpNumberOfBytesRead, void* lpOverlapped);
+    BOOL WriteFile(HANDLE hFile, const void* lpBuffer, DWORD nNumberOfBytesToWrite, DWORD* lpNumberOfBytesWritten, void* lpOverlapped);
+    BOOL PeekNamedPipe(HANDLE hNamedPipe, void* lpBuffer, DWORD nBufferSize, DWORD* lpBytesRead, DWORD* lpTotalBytesAvail, DWORD* lpBytesLeftThisMessage);
+    BOOL CloseHandle(HANDLE hObject);
+    DWORD GetLastError(void);
+]]
+
+local kernel32 = ffi.load("kernel32")
+
+local INVALID_HANDLE_VALUE   = ffi.cast("HANDLE", -1)
+local PIPE_ACCESS_DUPLEX     = 0x00000003
+local PIPE_TYPE_MESSAGE      = 0x00000004
+local PIPE_READMODE_MESSAGE  = 0x00000002
+local PIPE_NOWAIT            = 0x00000001
+local ERROR_PIPE_CONNECTED   = 535
+local ERROR_BROKEN_PIPE      = 109
+
+local PIPE_NAME = "\\\\.\\pipe\\FN_RL_PRO_ACTION_PIPE"
+
+local M = {
+    handle = INVALID_HANDLE_VALUE,
+    connected = false,
+    buf = ffi.new("char[1024]"),
+    bytes_read = ffi.new("DWORD[1]"),
+    bytes_avail = ffi.new("DWORD[1]"),
+    bytes_written = ffi.new("DWORD[1]"),
+    state = {
+        engine_active = true,
+        speedflip_side = "LEFT",
+        aerial_roll_mode = "NORMAL",
+        wall_dash_armed = false
+    },
+    handlers = {}
+}
+
+M.handlers["fn_rl_engine_toggle"] = function(payload)
+    M.state.engine_active = not M.state.engine_active
+    io.stdout:write(string.format("[SDK_ACTION] fn_rl_engine_toggle -> %s\n", tostring(M.state.engine_active)))
+end
+
+M.handlers["fn_rl_speedflip_mode"] = function(payload)
+    local side = payload:match('"value"%s*:%s*"([A-Z]+)"') or payload:match("direction_side=([A-Z]+)")
+    if side == "LEFT" or side == "RIGHT" then
+        M.state.speedflip_side = side
+    else
+        M.state.speedflip_side = (M.state.speedflip_side == "LEFT") and "RIGHT" or "LEFT"
+    end
+    io.stdout:write(string.format("[SDK_ACTION] fn_rl_speedflip_mode -> %s\n", M.state.speedflip_side))
+end
+
+M.handlers["fn_rl_aerial_roll"] = function(payload)
+    M.state.aerial_roll_mode = (M.state.aerial_roll_mode == "NORMAL") and "DAR_LOCK" or "NORMAL"
+    io.stdout:write(string.format("[SDK_ACTION] fn_rl_aerial_roll -> %s\n", M.state.aerial_roll_mode))
+end
+
+M.handlers["fn_rl_wall_dash"] = function(payload)
+    M.state.wall_dash_armed = true
+    io.stdout:write("[SDK_ACTION] fn_rl_wall_dash -> PULSE_TRIGGERED\n")
+end
+
+function M.init()
+    local mode = bit.bor(PIPE_TYPE_MESSAGE, PIPE_READMODE_MESSAGE, PIPE_NOWAIT)
+    M.handle = kernel32.CreateNamedPipeA(
+        PIPE_NAME,
+        PIPE_ACCESS_DUPLEX,
+        mode,
+        1,
+        1024,
+        1024,
+        0,
+        nil
+    )
+    if M.handle == INVALID_HANDLE_VALUE then
+        io.stderr:write(string.format("[PIPE_ERR] CreateNamedPipeA failed (GetLastError=%d)\n", kernel32.GetLastError()))
+        return false
+    end
+    io.stdout:write(string.format("[PIPE_READY] Listening non-blocking on %s\n", PIPE_NAME))
+    return true
+end
+
+function M.register(action_id, fn)
+    M.handlers[action_id] = fn
+end
+
+local function dispatch_message(raw)
+    local action_id = raw:match('"actionId"%s*:%s*"([%w_%-]+)"') or raw:match("^%s*([%w_%-]+)")
+    if not action_id then return end
+
+    local fn = M.handlers[action_id]
+    if fn then
+        fn(raw)
+        local ack = string.format('{"status":"OK","actionId":%q}\n', action_id)
+        kernel32.WriteFile(M.handle, ack, #ack, M.bytes_written, nil)
+    else
+E:\Lua\scripts\dist\luajit_hw_bridge.exe (652288 bytes)
+E:\Lua\scripts\dist\luajit_hw_bridge.luac (16995 bytes)
+E:\Lua\scripts\__pycache__\newton_bridge_reader.cpython-312.pyc (2598 bytes)
