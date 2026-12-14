@@ -1,10 +1,10 @@
 {
     "schema_version":  "2.0",
-    "timestamp":  "2026-12-14T02:04:23+03:00",
+    "timestamp":  "2026-12-14T09:54:17+03:00",
     "terminal":  {
                      "profile":  true,
                      "bom_free_pipe":  true,
-                     "jq_active":  true
+                     "jq_active":  false
                  },
     "projects":  [
                      {
