@@ -1,8 +1,8 @@
 {
     "schema_version":  "2.0",
     "format":  "json",
-    "updated_at":  "2026-12-13T21:35:49+03:00",
-    "total_incidents":  5,
+    "updated_at":  "2026-12-14T04:18:26+03:00",
+    "total_incidents":  8,
     "incidents":  [
                       {
                           "timestamp":  "2026-12-13T20:55:13+03:00",
@@ -34,6 +34,27 @@
                       },
                       {
                           "timestamp":  "2026-12-13T21:35:49+03:00",
+                          "source":  "wl_builder",
+                          "status":  "BUILD_FAIL",
+                          "target":  "D:\\projects\\wiki-live-core\\docs\\RUST",
+                          "message":  "ExitCode=101"
+                      },
+                      {
+                          "timestamp":  "2026-12-14T04:17:49+03:00",
+                          "source":  "wl_builder",
+                          "status":  "BUILD_FAIL",
+                          "target":  "D:\\projects\\wiki-live-core\\docs\\RUST",
+                          "message":  "ExitCode=101"
+                      },
+                      {
+                          "timestamp":  "2026-12-14T04:18:12+03:00",
+                          "source":  "wl_builder",
+                          "status":  "BUILD_FAIL",
+                          "target":  "D:\\projects\\wiki-live-core\\docs\\RUST",
+                          "message":  "ExitCode=101"
+                      },
+                      {
+                          "timestamp":  "2026-12-14T04:18:26+03:00",
                           "source":  "wl_builder",
                           "status":  "BUILD_FAIL",
                           "target":  "D:\\projects\\wiki-live-core\\docs\\RUST",
