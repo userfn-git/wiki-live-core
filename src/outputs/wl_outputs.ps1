@@ -78,7 +78,7 @@ function global:wl-run-suite {
         Write-Host "[DONE] Full WikiLife suite passed with zero failures." -ForegroundColor Green
         return $true
     } else {
-        Write-Host "[FAIL] Suite finished with $($failed.Count) failure(s) — logged automatically." -ForegroundColor Red
+        Write-Host "[FAIL] Suite finished with $($failed.Count) failure(s) - logged automatically." -ForegroundColor Red
         return $false
     }
 }
