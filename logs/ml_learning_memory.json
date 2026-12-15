@@ -1,8 +1,8 @@
 {
     "schema_version":  "2.0",
     "format":  "json",
-    "updated_at":  "2026-12-14T18:46:05+03:00",
-    "total_events":  220,
+    "updated_at":  "2026-12-15T20:25:36+03:00",
+    "total_events":  225,
     "events":  [
                    {
                        "timestamp":  "2026-12-13T20:57:36+03:00",
@@ -1323,6 +1323,36 @@
                        "action":  "AUTO_COMMIT",
                        "status":  "PASS",
                        "details":  "wiki-live-core (feature/wikilive-core-clean): 2 files"
+                   },
+                   {
+                       "timestamp":  "2026-12-14T18:46:11+03:00",
+                       "action":  "GIT_SYNC",
+                       "status":  "COMMITTED",
+                       "details":  "feature/wikilive-core-sync -\u003e chore(wikilive): sync guards, bridge, provisioner, formats, ml_router \u0026 linker"
+                   },
+                   {
+                       "timestamp":  "2026-12-14T21:44:46+03:00",
+                       "action":  "BUILD_RUST",
+                       "status":  "PASS",
+                       "details":  "Built D:\\projects\\wiki-live-core\\docs\\RUST cleanly"
+                   },
+                   {
+                       "timestamp":  "2026-12-15T20:25:17+03:00",
+                       "action":  "LINK_ALL",
+                       "status":  "PASS",
+                       "details":  "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
+                   },
+                   {
+                       "timestamp":  "2026-12-15T20:25:36+03:00",
+                       "action":  "FNT_BRIDGE_SYNC",
+                       "status":  "PASS",
+                       "details":  "Synced to D:\\projects\\fn-terminal\\logs\\fn_think_bridge.json"
+                   },
+                   {
+                       "timestamp":  "2026-12-15T20:25:36+03:00",
+                       "action":  "LINK_ALL",
+                       "status":  "PASS",
+                       "details":  "Linked modules: autopilot, bridge, bridge_manager, fn_terminal_bridge, builder, format_gate, git_commits, git_publisher, scope_guard, history_manager, linker, turbo_bridge, outputs, provisioner, think_engine, winget"
                    }
                ]
 }
