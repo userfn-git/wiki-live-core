@@ -1,10 +1,10 @@
 {
     "schema_version":  "2.0",
-    "timestamp":  "2026-12-15T20:25:18+03:00",
+    "timestamp":  "2026-12-16T12:06:14+03:00",
     "terminal":  {
                      "profile":  true,
                      "bom_free_pipe":  true,
-                     "jq_active":  false
+                     "jq_active":  true
                  },
     "projects":  [
                      {
@@ -38,8 +38,15 @@
                      {
                          "name":  "fn_physics_engine",
                          "path":  "D:\\projects\\fn_physics_engine",
-                         "is_git":  false,
-                         "branch":  "N/A",
+                         "is_git":  true,
+                         "branch":  "main",
+                         "uncommitted":  0
+                     },
+                     {
+                         "name":  "fn_rlbot",
+                         "path":  "D:\\projects\\fn_rlbot",
+                         "is_git":  true,
+                         "branch":  "master",
                          "uncommitted":  0
                      },
                      {
@@ -57,6 +64,13 @@
                          "uncommitted":  0
                      },
                      {
+                         "name":  "rlbot_workspace",
+                         "path":  "D:\\projects\\rlbot_workspace",
+                         "is_git":  false,
+                         "branch":  "N/A",
+                         "uncommitted":  0
+                     },
+                     {
                          "name":  "rocketleague-monorepo",
                          "path":  "D:\\projects\\rocketleague-monorepo",
                          "is_git":  true,
@@ -67,8 +81,8 @@
                          "name":  "wiki-live-core",
                          "path":  "D:\\projects\\wiki-live-core",
                          "is_git":  true,
-                         "branch":  "feature/wikilive-core-sync",
-                         "uncommitted":  2
+                         "branch":  "main",
+                         "uncommitted":  1
                      }
                  ],
     "departments":  {
