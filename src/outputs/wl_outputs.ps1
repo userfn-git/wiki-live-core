@@ -46,7 +46,7 @@ function global:wl-exec {
 }
 
 function global:wl-run-suite {
-    $reportPath = "D:\projects\wiki-live-core\logs\last_run_report.json"
+    $reportPath = "G:\userfn-git\repos\wiki-live-core\logs\last_run_report.json"
     $utf8NoBom  = New-Object System.Text.UTF8Encoding $false
     $results    = @()
 
@@ -85,7 +85,7 @@ function global:wl-run-suite {
 
 Set-Alias -Name wsuite -Value wl-run-suite -Scope Global -Force
 function global:wl-verify-all {
-    $rootDir     = "D:\projects\wiki-live-core"
+    $rootDir     = "G:\userfn-git\repos\wiki-live-core"
     $profilePath = "D:\terminals\config\master_profile.ps1"
     $reportPath  = Join-Path $rootDir "logs\last_run_report.json"
     $utf8NoBom   = New-Object System.Text.UTF8Encoding $false

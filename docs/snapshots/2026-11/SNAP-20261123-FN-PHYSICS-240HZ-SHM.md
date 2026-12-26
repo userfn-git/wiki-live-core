@@ -2,7 +2,7 @@
 
 - **Date:** 2026-11-23
 - **Tree Path & Branch:** `PATH-02: Knowledge Management` -> `BR05: Gemini Session Tree Snapshots`
-- **Target Repositories:** `D:\projects\fn_physics_engine` & `D:\projects\wiki-live-core`
+- **Target Repositories:** `D:\projects\fn_physics_engine` & `G:\userfn-git\repos\wiki-live-core`
 - **Workstation Profile:** `FN-WORKSTATION` (Windows 11 Pro, MSYS2 UCRT64 GCC 16.2.0, Python 3.12 `D:\envs\rl_py_env`, GTX 1660 Ti 6GB VRAM, 32GB RAM, Strict `D:\` Isolation)
 
 ---
@@ -15,14 +15,14 @@ Completed the end-to-end, zero-mock, State-Driven closed-loop physics optimizati
 ## 2. Verified Architectural Milestones
 
 ### A. Strict Drive D: Isolation (`DemosEpic` & `Config` NTFS Junctions)
-- **Replay Storage Isolation:** Enforced directory `Junction` links for `D:\Games\RocketLeague\TAGame\DemosEpic`, `D:\Games\RocketLeague_Config\TAGame\DemosEpic`, and `Documents\My Games\Rocket League\TAGame\DemosEpic` pointing exclusively to `D:\Games\RocketLeague_Replays`.
+- **Replay Storage Isolation:** Enforced directory `Junction` links for `D:\Epic Games\rocketleague\TAGame\DemosEpic`, `D:\Games\RocketLeague_Config\TAGame\DemosEpic`, and `Documents\My Games\Rocket League\TAGame\DemosEpic` pointing exclusively to `D:\Games\RocketLeague_Replays`.
 - **Configuration Isolation:** Enforced directory `Junction` linking `Documents\My Games\Rocket League\TAGame\Config` directly to `D:\Games\RocketLeague_Config\TAGame\Config`, eliminating all Unreal Engine 3 write footprint on Drive `C:` while preserving `0.05` deadzone and KBM bindings.
-- **Zero-Bloat Replay Vault Harvester (`rl auto`):** Moves saved `.replay` files immediately upon lock release from `D:\Games\RocketLeague_Replays` into `D:\projects\wiki-live-core\data\replays_vault`, keeping active game replay folders 100% empty.
+- **Zero-Bloat Replay Vault Harvester (`rl auto`):** Moves saved `.replay` files immediately upon lock release from `D:\Games\RocketLeague_Replays` into `G:\userfn-git\repos\wiki-live-core\data\replays_vault`, keeping active game replay folders 100% empty.
 
 ### B. Official Epic Games `MatchStatsExporter_TA` Integration (Forms 1–4)
-- **Authoritative Schema Reference:** Archived complete field definitions, visibility flags (`CONDITIONAL`, `SPECTATOR`, `TEAM`, `REPLAY`), 15 match/replay lifecycle events, and 6 two-way socket commands in `D:\projects\wiki-live-core\docs\reference\EPIC_STATS_API_SCHEMA.md` (`PATH02-BR04`).
+- **Authoritative Schema Reference:** Archived complete field definitions, visibility flags (`CONDITIONAL`, `SPECTATOR`, `TEAM`, `REPLAY`), 15 match/replay lifecycle events, and 6 two-way socket commands in `G:\userfn-git\repos\wiki-live-core\docs\reference\EPIC_STATS_API_SCHEMA.md` (`PATH02-BR04`).
 - **120Hz Two-Way Stream Engine (`tools/official_stats_api_bridge.py` / `rl stats` & `rl cmd`):**
-  - Configured `D:\Games\RocketLeague\TAGame\Config\TAStatsAPI.ini` (`PacketSendRate=120`, `Port=49123`, `WebPort=49124`).
+  - Configured `D:\Epic Games\rocketleague\TAGame\Config\TAStatsAPI.ini` (`PacketSendRate=120`, `Port=49123`, `WebPort=49124`).
   - Streams and segregates live telemetry into 5 structured CSV logs (`official_stats_telemetry.csv`, `official_ball_hits.csv`, `official_boost_pickups.csv`, `official_goals_crossbars.csv`, `official_statfeed_events.csv`) while isolating goal replay frames (`GoalReplayStart` to `GoalReplayEnd`).
   - Supports outbound JSON client control (`rl cmd`) for `LoadReplay`, `SeekReplay`, `SetGameSpeed`, `ChangePOV`, `SetHUDVisibility`, and `SetMatchPaused`.
 
@@ -43,7 +43,7 @@ Completed the end-to-end, zero-mock, State-Driven closed-loop physics optimizati
 
 ## 4. Repository Synchronization State
 - **`D:\projects\fn_physics_engine` (`origin/main`):** Synchronized with official 120Hz two-way bridge, `DemosEpic` harvester, anti-stagnation time trainer, `yusra_curve_math_tuner.py`, and promoted Pure-ASCII `<250`-line Lua macro.
-- **`D:\projects\wiki-live-core` (`origin/main`):** Synchronized with `EPIC_STATS_API_SCHEMA.md`, `src/yusra_agent.py` Replay Director, and finalized `SNAP-20261123-FN-PHYSICS-240HZ-SHM.md`.
+- **`G:\userfn-git\repos\wiki-live-core` (`origin/main`):** Synchronized with `EPIC_STATS_API_SCHEMA.md`, `src/yusra_agent.py` Replay Director, and finalized `SNAP-20261123-FN-PHYSICS-240HZ-SHM.md`.
 ---
 
 ## Finalized Session Milestone: FN PRO v9.6.0 & WikiLife Cut-and-Purge Pipeline
@@ -53,5 +53,5 @@ Completed the end-to-end, zero-mock, State-Driven closed-loop physics optimizati
   - **Context Speedflips:** A + MB4 (Q) for Left Speedflip, D + MB5 (E) for Right Speedflip (leaves aerial Q/E unintercepted when A/D are released).
   - **Ergonomic Half-Flip:** S + Left Shift with automatic Q/E roll direction detection and 480ms forward cancel.
   - **Aerial & Dash Controls:** MB7 (Fast Aerial), MB8 (Hold-to-Loop ChainDash), G6 Sniper button excluded.
-- **Replay Harvester & Telemetry:** Windows Shell MyDocuments (D:\Documents\My Games\Rocket League\TAGame) unified via NTFS Junctions with icacls Full Control; yusra_autoplan_daemon.py cuts & purges replays directly to D:\projects\wiki-live-core\data\replays_vault and generates rrocket.exe analytics debriefs.
+- **Replay Harvester & Telemetry:** Windows Shell MyDocuments (D:\Documents\My Games\Rocket League\TAGame) unified via NTFS Junctions with icacls Full Control; yusra_autoplan_daemon.py cuts & purges replays directly to G:\userfn-git\repos\wiki-live-core\data\replays_vault and generates rrocket.exe analytics debriefs.
 - **In-Game Curve HUD:** Replaced external Chrome plotting with yusra_ingame_curve_hud.py (127.0.0.1:49125 frameless overlay).

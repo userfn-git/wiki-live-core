@@ -10,18 +10,18 @@ from datetime import datetime
 OLLAMA_URL = "http://127.0.0.1:11434/api/chat"
 MODEL_NAME = "wikilife-yusra"
 ALLOWED_ROOTS = [
-    os.path.abspath(r"D:\projects\wiki-live-core"),
+    os.path.abspath(r"G:\userfn-git\repos\wiki-live-core"),
     os.path.abspath(r"D:\projects\fn_physics_engine"),
     os.path.abspath(r"D:\Lua"),
     os.path.abspath(r"D:\terminals\config"),
 ]
 AUDIT_LOG = r"D:\projects\fn_physics_engine\math\math_hub_audit.log"
-SYNC_QUEUE = r"D:\projects\wiki-live-core\docs\offline_sync_queue.jsonl"
+SYNC_QUEUE = r"G:\userfn-git\repos\wiki-live-core\docs\offline_sync_queue.jsonl"
 
 SYSTEM_GUARD = (
     "You are Yusra (يسرى), strictly a local terminal and workspace agent under WikiLife Core "
     "(4 Paths / 12 Branches). Never invent fictional files, zodiac/astrology topics, or fake Git pushes. "
-    "Always report real files only from D:\\projects\\wiki-live-core, D:\\projects\\fn_physics_engine, "
+    "Always report real files only from G:\\userfn-git\\repos\\wiki-live-core, D:\\projects\\fn_physics_engine, "
     "D:\\projects\\fn_physics_engine\\math, or D:\\Lua. "
     "Write explanations in clean colloquial Saudi Arabic outside code blocks, with pure English code/commands."
 )

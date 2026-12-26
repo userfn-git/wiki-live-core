@@ -15,7 +15,7 @@
                           "timestamp":  "2026-12-13T21:14:37+03:00",
                           "source":  "wl_git_publisher",
                           "status":  "PUSH_FAIL",
-                          "target":  "D:\\projects\\wiki-live-core (feature/wikilive-core-sync)",
+                          "target":  "G:\\userfn-git\\repos\\wiki-live-core (feature/wikilive-core-sync)",
                           "message":  "ExitCode=1"
                       },
                       {
@@ -29,56 +29,56 @@
                           "timestamp":  "2026-12-13T21:35:48+03:00",
                           "source":  "wl_provisioner",
                           "status":  "CREATED_FILE",
-                          "target":  "D:\\projects\\wiki-live-core\\docs\\RUST\\Cargo.toml",
+                          "target":  "G:\\userfn-git\\repos\\wiki-live-core\\docs\\RUST\\Cargo.toml",
                           "message":  "Auto-created missing file"
                       },
                       {
                           "timestamp":  "2026-12-13T21:35:49+03:00",
                           "source":  "wl_builder",
                           "status":  "BUILD_FAIL",
-                          "target":  "D:\\projects\\wiki-live-core\\docs\\RUST",
+                          "target":  "G:\\userfn-git\\repos\\wiki-live-core\\docs\\RUST",
                           "message":  "ExitCode=101"
                       },
                       {
                           "timestamp":  "2026-12-14T04:17:49+03:00",
                           "source":  "wl_builder",
                           "status":  "BUILD_FAIL",
-                          "target":  "D:\\projects\\wiki-live-core\\docs\\RUST",
+                          "target":  "G:\\userfn-git\\repos\\wiki-live-core\\docs\\RUST",
                           "message":  "ExitCode=101"
                       },
                       {
                           "timestamp":  "2026-12-14T04:18:12+03:00",
                           "source":  "wl_builder",
                           "status":  "BUILD_FAIL",
-                          "target":  "D:\\projects\\wiki-live-core\\docs\\RUST",
+                          "target":  "G:\\userfn-git\\repos\\wiki-live-core\\docs\\RUST",
                           "message":  "ExitCode=101"
                       },
                       {
                           "timestamp":  "2026-12-14T04:18:26+03:00",
                           "source":  "wl_builder",
                           "status":  "BUILD_FAIL",
-                          "target":  "D:\\projects\\wiki-live-core\\docs\\RUST",
+                          "target":  "G:\\userfn-git\\repos\\wiki-live-core\\docs\\RUST",
                           "message":  "ExitCode=101"
                       },
                       {
                           "timestamp":  "2026-12-14T10:52:39+03:00",
                           "source":  "wl_builder",
                           "status":  "BUILD_FAIL",
-                          "target":  "D:\\projects\\wiki-live-core\\docs\\RUST",
+                          "target":  "G:\\userfn-git\\repos\\wiki-live-core\\docs\\RUST",
                           "message":  "ExitCode=1"
                       },
                       {
                           "timestamp":  "2026-12-14T10:52:54+03:00",
                           "source":  "wl_builder",
                           "status":  "BUILD_FAIL",
-                          "target":  "D:\\projects\\wiki-live-core\\docs\\RUST",
+                          "target":  "G:\\userfn-git\\repos\\wiki-live-core\\docs\\RUST",
                           "message":  "ExitCode=1"
                       },
                       {
                           "timestamp":  "2026-12-14T11:30:53+03:00",
                           "source":  "wl_builder",
                           "status":  "BUILD_FAIL",
-                          "target":  "D:\\projects\\wiki-live-core\\docs\\RUST",
+                          "target":  "G:\\userfn-git\\repos\\wiki-live-core\\docs\\RUST",
                           "message":  "ExitCode=1"
                       },
                       {

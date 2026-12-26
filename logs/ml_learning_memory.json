@@ -110,7 +110,7 @@
                        "timestamp":  "2026-12-13T21:19:56+03:00",
                        "action":  "BUILD_RUST",
                        "status":  "PASS",
-                       "details":  "Built D:\\projects\\wiki-live-core\\docs\\RUST cleanly"
+                       "details":  "Built G:\\userfn-git\\repos\\wiki-live-core\\docs\\RUST cleanly"
                    },
                    {
                        "timestamp":  "2026-12-13T21:21:58+03:00",
@@ -128,7 +128,7 @@
                        "timestamp":  "2026-12-13T21:29:32+03:00",
                        "action":  "GIT_PUSH",
                        "status":  "PASS",
-                       "details":  "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
+                       "details":  "Pushed feature/wikilive-core-clean from G:\\userfn-git\\repos\\wiki-live-core to origin"
                    },
                    {
                        "timestamp":  "2026-12-13T21:31:11+03:00",
@@ -152,7 +152,7 @@
                        "timestamp":  "2026-12-13T21:31:19+03:00",
                        "action":  "GIT_PUSH",
                        "status":  "PASS",
-                       "details":  "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
+                       "details":  "Pushed feature/wikilive-core-clean from G:\\userfn-git\\repos\\wiki-live-core to origin"
                    },
                    {
                        "timestamp":  "2026-12-13T21:33:54+03:00",
@@ -164,7 +164,7 @@
                        "timestamp":  "2026-12-13T21:33:55+03:00",
                        "action":  "THINK_AUDIT",
                        "status":  "FINDINGS",
-                       "details":  "Local bloated branch \u0027feature/wikilive-core-sync\u0027 still exists. | Dependabot vulnerabilities source: D:\\projects\\wiki-live-core\\package-lock.json"
+                       "details":  "Local bloated branch \u0027feature/wikilive-core-sync\u0027 still exists. | Dependabot vulnerabilities source: G:\\userfn-git\\repos\\wiki-live-core\\package-lock.json"
                    },
                    {
                        "timestamp":  "2026-12-13T21:34:08+03:00",
@@ -176,7 +176,7 @@
                        "timestamp":  "2026-12-13T21:34:09+03:00",
                        "action":  "THINK_AUDIT",
                        "status":  "FINDINGS",
-                       "details":  "Local bloated branch \u0027feature/wikilive-core-sync\u0027 still exists. | Dependabot vulnerabilities source: D:\\projects\\wiki-live-core\\package-lock.json"
+                       "details":  "Local bloated branch \u0027feature/wikilive-core-sync\u0027 still exists. | Dependabot vulnerabilities source: G:\\userfn-git\\repos\\wiki-live-core\\package-lock.json"
                    },
                    {
                        "timestamp":  "2026-12-13T21:35:20+03:00",
@@ -206,7 +206,7 @@
                        "timestamp":  "2026-12-13T21:35:33+03:00",
                        "action":  "GIT_PUSH",
                        "status":  "PASS",
-                       "details":  "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
+                       "details":  "Pushed feature/wikilive-core-clean from G:\\userfn-git\\repos\\wiki-live-core to origin"
                    },
                    {
                        "timestamp":  "2026-12-13T21:35:48+03:00",
@@ -218,13 +218,13 @@
                        "timestamp":  "2026-12-13T21:36:43+03:00",
                        "action":  "THINK_AUDIT",
                        "status":  "FINDINGS",
-                       "details":  "Local bloated branch \u0027feature/wikilive-core-sync\u0027 still exists. | Dependabot vulnerabilities source: D:\\projects\\wiki-live-core\\package-lock.json"
+                       "details":  "Local bloated branch \u0027feature/wikilive-core-sync\u0027 still exists. | Dependabot vulnerabilities source: G:\\userfn-git\\repos\\wiki-live-core\\package-lock.json"
                    },
                    {
                        "timestamp":  "2026-12-13T21:37:17+03:00",
                        "action":  "THINK_AUDIT",
                        "status":  "FINDINGS",
-                       "details":  "Dependabot vulnerabilities source: D:\\projects\\wiki-live-core\\package-lock.json"
+                       "details":  "Dependabot vulnerabilities source: G:\\userfn-git\\repos\\wiki-live-core\\package-lock.json"
                    },
                    {
                        "timestamp":  "2026-12-13T21:39:13+03:00",
@@ -290,7 +290,7 @@
                        "timestamp":  "2026-12-13T21:44:01+03:00",
                        "action":  "GIT_PUSH",
                        "status":  "PASS",
-                       "details":  "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
+                       "details":  "Pushed feature/wikilive-core-clean from G:\\userfn-git\\repos\\wiki-live-core to origin"
                    },
                    {
                        "timestamp":  "2026-12-13T21:46:39+03:00",
@@ -350,7 +350,7 @@
                        "timestamp":  "2026-12-13T21:48:01+03:00",
                        "action":  "GIT_PUSH",
                        "status":  "PASS",
-                       "details":  "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
+                       "details":  "Pushed feature/wikilive-core-clean from G:\\userfn-git\\repos\\wiki-live-core to origin"
                    },
                    {
                        "timestamp":  "2026-12-13T21:48:15+03:00",
@@ -392,7 +392,7 @@
                        "timestamp":  "2026-12-13T21:48:38+03:00",
                        "action":  "GIT_PUSH",
                        "status":  "PASS",
-                       "details":  "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
+                       "details":  "Pushed feature/wikilive-core-clean from G:\\userfn-git\\repos\\wiki-live-core to origin"
                    },
                    {
                        "timestamp":  "2026-12-13T21:56:35+03:00",
@@ -434,7 +434,7 @@
                        "timestamp":  "2026-12-13T21:56:58+03:00",
                        "action":  "GIT_PUSH",
                        "status":  "PASS",
-                       "details":  "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
+                       "details":  "Pushed feature/wikilive-core-clean from G:\\userfn-git\\repos\\wiki-live-core to origin"
                    },
                    {
                        "timestamp":  "2026-12-13T23:32:25+03:00",
@@ -476,7 +476,7 @@
                        "timestamp":  "2026-12-13T23:33:04+03:00",
                        "action":  "GIT_PUSH",
                        "status":  "PASS",
-                       "details":  "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
+                       "details":  "Pushed feature/wikilive-core-clean from G:\\userfn-git\\repos\\wiki-live-core to origin"
                    },
                    {
                        "timestamp":  "2026-12-13T23:36:28+03:00",
@@ -518,7 +518,7 @@
                        "timestamp":  "2026-12-13T23:36:53+03:00",
                        "action":  "GIT_PUSH",
                        "status":  "PASS",
-                       "details":  "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
+                       "details":  "Pushed feature/wikilive-core-clean from G:\\userfn-git\\repos\\wiki-live-core to origin"
                    },
                    {
                        "timestamp":  "2026-12-13T23:51:20+03:00",
@@ -560,7 +560,7 @@
                        "timestamp":  "2026-12-13T23:51:44+03:00",
                        "action":  "GIT_PUSH",
                        "status":  "PASS",
-                       "details":  "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
+                       "details":  "Pushed feature/wikilive-core-clean from G:\\userfn-git\\repos\\wiki-live-core to origin"
                    },
                    {
                        "timestamp":  "2026-12-13T23:57:51+03:00",
@@ -602,7 +602,7 @@
                        "timestamp":  "2026-12-13T23:58:16+03:00",
                        "action":  "GIT_PUSH",
                        "status":  "PASS",
-                       "details":  "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
+                       "details":  "Pushed feature/wikilive-core-clean from G:\\userfn-git\\repos\\wiki-live-core to origin"
                    },
                    {
                        "timestamp":  "2026-12-14T00:00:48+03:00",
@@ -644,7 +644,7 @@
                        "timestamp":  "2026-12-14T00:01:14+03:00",
                        "action":  "GIT_PUSH",
                        "status":  "PASS",
-                       "details":  "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
+                       "details":  "Pushed feature/wikilive-core-clean from G:\\userfn-git\\repos\\wiki-live-core to origin"
                    },
                    {
                        "timestamp":  "2026-12-14T00:03:03+03:00",
@@ -686,7 +686,7 @@
                        "timestamp":  "2026-12-14T00:03:30+03:00",
                        "action":  "GIT_PUSH",
                        "status":  "PASS",
-                       "details":  "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
+                       "details":  "Pushed feature/wikilive-core-clean from G:\\userfn-git\\repos\\wiki-live-core to origin"
                    },
                    {
                        "timestamp":  "2026-12-14T00:04:35+03:00",
@@ -728,7 +728,7 @@
                        "timestamp":  "2026-12-14T00:09:07+03:00",
                        "action":  "GIT_PUSH",
                        "status":  "PASS",
-                       "details":  "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
+                       "details":  "Pushed feature/wikilive-core-clean from G:\\userfn-git\\repos\\wiki-live-core to origin"
                    },
                    {
                        "timestamp":  "2026-12-14T00:10:55+03:00",
@@ -770,7 +770,7 @@
                        "timestamp":  "2026-12-14T00:11:20+03:00",
                        "action":  "GIT_PUSH",
                        "status":  "PASS",
-                       "details":  "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
+                       "details":  "Pushed feature/wikilive-core-clean from G:\\userfn-git\\repos\\wiki-live-core to origin"
                    },
                    {
                        "timestamp":  "2026-12-14T00:12:58+03:00",
@@ -812,7 +812,7 @@
                        "timestamp":  "2026-12-14T00:13:22+03:00",
                        "action":  "GIT_PUSH",
                        "status":  "PASS",
-                       "details":  "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
+                       "details":  "Pushed feature/wikilive-core-clean from G:\\userfn-git\\repos\\wiki-live-core to origin"
                    },
                    {
                        "timestamp":  "2026-12-14T00:18:06+03:00",
@@ -854,7 +854,7 @@
                        "timestamp":  "2026-12-14T00:18:31+03:00",
                        "action":  "GIT_PUSH",
                        "status":  "PASS",
-                       "details":  "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
+                       "details":  "Pushed feature/wikilive-core-clean from G:\\userfn-git\\repos\\wiki-live-core to origin"
                    },
                    {
                        "timestamp":  "2026-12-14T00:21:55+03:00",
@@ -896,7 +896,7 @@
                        "timestamp":  "2026-12-14T00:22:20+03:00",
                        "action":  "GIT_PUSH",
                        "status":  "PASS",
-                       "details":  "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
+                       "details":  "Pushed feature/wikilive-core-clean from G:\\userfn-git\\repos\\wiki-live-core to origin"
                    },
                    {
                        "timestamp":  "2026-12-14T00:25:53+03:00",
@@ -938,7 +938,7 @@
                        "timestamp":  "2026-12-14T00:26:19+03:00",
                        "action":  "GIT_PUSH",
                        "status":  "PASS",
-                       "details":  "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
+                       "details":  "Pushed feature/wikilive-core-clean from G:\\userfn-git\\repos\\wiki-live-core to origin"
                    },
                    {
                        "timestamp":  "2026-12-14T00:29:51+03:00",
@@ -980,7 +980,7 @@
                        "timestamp":  "2026-12-14T00:30:17+03:00",
                        "action":  "GIT_PUSH",
                        "status":  "PASS",
-                       "details":  "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
+                       "details":  "Pushed feature/wikilive-core-clean from G:\\userfn-git\\repos\\wiki-live-core to origin"
                    },
                    {
                        "timestamp":  "2026-12-14T00:33:35+03:00",
@@ -1022,7 +1022,7 @@
                        "timestamp":  "2026-12-14T00:34:00+03:00",
                        "action":  "GIT_PUSH",
                        "status":  "PASS",
-                       "details":  "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
+                       "details":  "Pushed feature/wikilive-core-clean from G:\\userfn-git\\repos\\wiki-live-core to origin"
                    },
                    {
                        "timestamp":  "2026-12-14T02:04:14+03:00",
@@ -1064,7 +1064,7 @@
                        "timestamp":  "2026-12-14T02:04:37+03:00",
                        "action":  "GIT_PUSH",
                        "status":  "PASS",
-                       "details":  "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
+                       "details":  "Pushed feature/wikilive-core-clean from G:\\userfn-git\\repos\\wiki-live-core to origin"
                    },
                    {
                        "timestamp":  "2026-12-14T03:40:18+03:00",
@@ -1100,7 +1100,7 @@
                        "timestamp":  "2026-12-14T04:17:20+03:00",
                        "action":  "GIT_PUSH",
                        "status":  "PASS",
-                       "details":  "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
+                       "details":  "Pushed feature/wikilive-core-clean from G:\\userfn-git\\repos\\wiki-live-core to origin"
                    },
                    {
                        "timestamp":  "2026-12-14T04:17:26+03:00",
@@ -1118,13 +1118,13 @@
                        "timestamp":  "2026-12-14T04:17:33+03:00",
                        "action":  "GIT_PUSH",
                        "status":  "PASS",
-                       "details":  "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
+                       "details":  "Pushed feature/wikilive-core-clean from G:\\userfn-git\\repos\\wiki-live-core to origin"
                    },
                    {
                        "timestamp":  "2026-12-14T04:18:38+03:00",
                        "action":  "BUILD_RUST",
                        "status":  "PASS",
-                       "details":  "Built D:\\projects\\wiki-live-core\\docs\\RUST cleanly"
+                       "details":  "Built G:\\userfn-git\\repos\\wiki-live-core\\docs\\RUST cleanly"
                    },
                    {
                        "timestamp":  "2026-12-14T04:19:14+03:00",
@@ -1142,7 +1142,7 @@
                        "timestamp":  "2026-12-14T04:19:21+03:00",
                        "action":  "GIT_PUSH",
                        "status":  "PASS",
-                       "details":  "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
+                       "details":  "Pushed feature/wikilive-core-clean from G:\\userfn-git\\repos\\wiki-live-core to origin"
                    },
                    {
                        "timestamp":  "2026-12-14T04:20:36+03:00",
@@ -1160,7 +1160,7 @@
                        "timestamp":  "2026-12-14T04:20:44+03:00",
                        "action":  "GIT_PUSH",
                        "status":  "PASS",
-                       "details":  "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
+                       "details":  "Pushed feature/wikilive-core-clean from G:\\userfn-git\\repos\\wiki-live-core to origin"
                    },
                    {
                        "timestamp":  "2026-12-14T09:54:14+03:00",
@@ -1208,13 +1208,13 @@
                        "timestamp":  "2026-12-14T09:54:24+03:00",
                        "action":  "GIT_PUSH",
                        "status":  "PASS",
-                       "details":  "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
+                       "details":  "Pushed feature/wikilive-core-clean from G:\\userfn-git\\repos\\wiki-live-core to origin"
                    },
                    {
                        "timestamp":  "2026-12-14T17:20:04+03:00",
                        "action":  "BUILD_RUST",
                        "status":  "PASS",
-                       "details":  "Built D:\\projects\\wiki-live-core\\docs\\RUST cleanly"
+                       "details":  "Built G:\\userfn-git\\repos\\wiki-live-core\\docs\\RUST cleanly"
                    },
                    {
                        "timestamp":  "2026-12-14T17:28:51+03:00",
@@ -1256,7 +1256,7 @@
                        "timestamp":  "2026-12-14T17:29:09+03:00",
                        "action":  "GIT_PUSH",
                        "status":  "PASS",
-                       "details":  "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
+                       "details":  "Pushed feature/wikilive-core-clean from G:\\userfn-git\\repos\\wiki-live-core to origin"
                    },
                    {
                        "timestamp":  "2026-12-14T17:33:28+03:00",
@@ -1304,13 +1304,13 @@
                        "timestamp":  "2026-12-14T17:35:49+03:00",
                        "action":  "GIT_PUSH",
                        "status":  "PASS",
-                       "details":  "Pushed feature/wikilive-core-clean from D:\\projects\\wiki-live-core to origin"
+                       "details":  "Pushed feature/wikilive-core-clean from G:\\userfn-git\\repos\\wiki-live-core to origin"
                    },
                    {
                        "timestamp":  "2026-12-14T18:43:35+03:00",
                        "action":  "BUILD_RUST",
                        "status":  "PASS",
-                       "details":  "Built D:\\projects\\wiki-live-core\\docs\\RUST cleanly"
+                       "details":  "Built G:\\userfn-git\\repos\\wiki-live-core\\docs\\RUST cleanly"
                    },
                    {
                        "timestamp":  "2026-12-14T18:46:04+03:00",
@@ -1334,7 +1334,7 @@
                        "timestamp":  "2026-12-14T21:44:46+03:00",
                        "action":  "BUILD_RUST",
                        "status":  "PASS",
-                       "details":  "Built D:\\projects\\wiki-live-core\\docs\\RUST cleanly"
+                       "details":  "Built G:\\userfn-git\\repos\\wiki-live-core\\docs\\RUST cleanly"
                    },
                    {
                        "timestamp":  "2026-12-15T20:25:17+03:00",

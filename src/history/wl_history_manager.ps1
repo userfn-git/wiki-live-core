@@ -2,7 +2,7 @@
 # Tracks pending/interrupted foundational tasks so error-fixing never drops core goals.
 
 function global:wl-task-init {
-    $qFile = "D:\projects\wiki-live-core\logs\task_queue.json"
+    $qFile = "G:\userfn-git\repos\wiki-live-core\logs\task_queue.json"
     $utf8NoBom = New-Object System.Text.UTF8Encoding $false
     if (-not (Test-Path $qFile)) {
         $doc = [ordered]@{
@@ -23,7 +23,7 @@ function global:wl-task-set {
         [string]$Note = ""
     )
     wl-task-init
-    $qFile     = "D:\projects\wiki-live-core\logs\task_queue.json"
+    $qFile     = "G:\userfn-git\repos\wiki-live-core\logs\task_queue.json"
     $utf8NoBom = New-Object System.Text.UTF8Encoding $false
     $doc       = Get-Content -Path $qFile -Raw | ConvertFrom-Json
     $list      = New-Object System.Collections.ArrayList
@@ -55,7 +55,7 @@ function global:wl-task-set {
 
 function global:wl-task-pending {
     wl-task-init
-    $qFile = "D:\projects\wiki-live-core\logs\task_queue.json"
+    $qFile = "G:\userfn-git\repos\wiki-live-core\logs\task_queue.json"
     $doc   = Get-Content -Path $qFile -Raw | ConvertFrom-Json
     $pend  = @($doc.tasks | Where-Object { $_.status -ne "DONE" })
 

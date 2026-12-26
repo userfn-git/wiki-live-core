@@ -3,7 +3,7 @@
 
 function global:wl-build-rust {
     param(
-        [string]$RustPath = "D:\projects\wiki-live-core\docs\RUST"
+        [string]$RustPath = "G:\userfn-git\repos\wiki-live-core\docs\RUST"
     )
     if (-not (Test-Path (Join-Path $RustPath "Cargo.toml"))) {
         Write-Host "[FAIL] Cargo.toml not found at $RustPath" -ForegroundColor Red

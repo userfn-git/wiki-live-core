@@ -42,7 +42,7 @@ function global:wl-heavy-bridge {
     param(
         [Parameter(Mandatory=$true)]$Data
     )
-    $worker = "D:\projects\wiki-live-core\src\objects\wl_heavy_worker.py"
+    $worker = "G:\userfn-git\repos\wiki-live-core\src\objects\wl_heavy_worker.py"
     if (-not (Test-Path $worker)) {
         Write-Host "[FAIL] Heavy worker missing: $worker" -ForegroundColor Red
         return $null

@@ -6,7 +6,7 @@ function global:wl-learn-record {
         [Parameter(Mandatory=$true)][string]$Status,
         [Parameter(Mandatory=$true)][string]$Details
     )
-    $memPath   = "D:\projects\wiki-live-core\logs\ml_learning_memory.json"
+    $memPath   = "G:\userfn-git\repos\wiki-live-core\logs\ml_learning_memory.json"
     $utf8NoBom = New-Object System.Text.UTF8Encoding $false
     $list      = New-Object System.Collections.ArrayList
 
@@ -36,7 +36,7 @@ function global:wl-learn-record {
 }
 
 function global:wl-link-all {
-    $rootDir      = "D:\projects\wiki-live-core"
+    $rootDir      = "G:\userfn-git\repos\wiki-live-core"
     $srcDir       = Join-Path $rootDir "src"
     $manifestPath = Join-Path $srcDir "bridge\bridge_manifest.json"
     $profilePath  = "D:\terminals\config\master_profile.ps1"
@@ -77,7 +77,7 @@ function global:wl-link-all {
 
     if ($mObj) {
         if (-not ($mObj.endpoints.PSObject.Properties.Name -contains "ml_learning_memory")) {
-            $mObj.endpoints | Add-Member -NotePropertyName "ml_learning_memory" -NotePropertyValue "D:\projects\wiki-live-core\logs\ml_learning_memory.json"
+            $mObj.endpoints | Add-Member -NotePropertyName "ml_learning_memory" -NotePropertyValue "G:\userfn-git\repos\wiki-live-core\logs\ml_learning_memory.json"
         }
         [System.IO.File]::WriteAllText($manifestPath, ($mObj | ConvertTo-Json -Depth 5), $utf8NoBom)
     }
@@ -95,7 +95,7 @@ function global:wl-git-sync {
         [string]$Branch = "feature/wikilive-core-sync",
         [string]$Message = "chore(wikilive): sync guards, bridge, provisioner, formats, ml_router & linker"
     )
-    $rootDir = "D:\projects\wiki-live-core"
+    $rootDir = "G:\userfn-git\repos\wiki-live-core"
     Write-Host "`n[LINKER-GIT] Running mandatory Format Gate audit before Git sync..." -ForegroundColor Cyan
     if (Get-Command wl-format-audit -ErrorAction SilentlyContinue) {
         if (-not (wl-format-audit)) {

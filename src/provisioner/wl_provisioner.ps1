@@ -7,7 +7,7 @@ function global:wl-log-incident {
         [Parameter(Mandatory=$true)][string]$Target,
         [Parameter(Mandatory=$true)][string]$Message
     )
-    $logDir  = "D:\projects\wiki-live-core\logs"
+    $logDir  = "G:\userfn-git\repos\wiki-live-core\logs"
     $logFile = Join-Path $logDir "incidents.json"
     $utf8NoBom = New-Object System.Text.UTF8Encoding $false
     if (-not (Test-Path $logDir)) { New-Item -ItemType Directory -Path $logDir -Force | Out-Null }
@@ -62,7 +62,7 @@ function global:wl-ensure-file {
 }
 
 function global:wl-heal-all {
-    $manifestPath = "D:\projects\wiki-live-core\src\bridge\bridge_manifest.json"
+    $manifestPath = "G:\userfn-git\repos\wiki-live-core\src\bridge\bridge_manifest.json"
     if (-not (Test-Path $manifestPath)) {
         Write-Host "[FAIL] Bridge manifest missing: $manifestPath" -ForegroundColor Red
         return $false

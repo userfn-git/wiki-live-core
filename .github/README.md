@@ -1,4 +1,4 @@
-﻿# FN | WikiLife Core - المرجع الشخصي والجذع المعرفي (Yusra Trunk)
+# FN | WikiLife Core - المرجع الشخصي والجذع المعرفي (Yusra Trunk)
 
 [![WikiLife Core CI](https://github.com/userfn-git/wiki-live-core/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/userfn-git/wiki-live-core/actions/workflows/ci.yml)
 
@@ -7,7 +7,7 @@
 ---
 
 ## 1. هويتي البرمجية ونواة النظام (Personal Core)
-هذا المستودع هو المركز الشخصي الموحد لإدارة مشاريعي البرمجية، محركات الإدخال والأتمتة، والتوثيق المعرفي السحابي بإشراف **يسرى** على المسار المحلي `D:\projects\wiki-live-core`.
+هذا المستودع هو المركز الشخصي الموحد لإدارة مشاريعي البرمجية، محركات الإدخال والأتمتة، والتوثيق المعرفي السحابي بإشراف **يسرى** على المسار المحلي `G:\userfn-git\repos\wiki-live-core`.
 
 ## 2. بيئة التشغيل والعتاد المعتمد (System Stack)
 - **النظام المحلي:** Windows 11 Pro 64-bit | PowerShell & MSYS2 Bash
@@ -24,7 +24,7 @@
 
 ## 4. اختصاراتي السريعة (Quick Commands)
 - فحص النظام: `python tests/verify_all.py`
-- لوحة التحكم: `start chrome D:\projects\wiki-live-core\docs\dashboard.html`
+- لوحة التحكم: `start chrome G:\userfn-git\repos\wiki-live-core\docs\dashboard.html`
 
 ---
 > **[MUTUAL-LOCK]:** Synchronized with [Gemini.md](./Gemini.md) on branch main.

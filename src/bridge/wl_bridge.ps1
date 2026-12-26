@@ -15,7 +15,7 @@ function global:wl-bridge-check {
     param(
         [switch]$CheckOnly
     )
-    $manifestPath = "D:\projects\wiki-live-core\src\bridge\bridge_manifest.json"
+    $manifestPath = "G:\userfn-git\repos\wiki-live-core\src\bridge\bridge_manifest.json"
     if (-not (Test-Path $manifestPath)) {
         Write-Host "[FAIL] Bridge manifest missing: $manifestPath" -ForegroundColor Red
         return $false

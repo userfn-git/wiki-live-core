@@ -70,7 +70,7 @@ function global:wl-auto-save {
         [string]$Branch  = "feature/wikilive-core-clean",
         [switch]$AllBranches
     )
-    $rootDir = "D:\projects\wiki-live-core"
+    $rootDir = "G:\userfn-git\repos\wiki-live-core"
     Write-Host "`n================ WIKILIFE AUTO-SAVE & PUSH ================" -ForegroundColor Cyan
 
     if (Get-Command wl-link-all -ErrorAction SilentlyContinue) {

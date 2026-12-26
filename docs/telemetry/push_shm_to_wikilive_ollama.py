@@ -3,8 +3,8 @@ from datetime import datetime
 
 FMT = '<IIffffffffIiQ'
 SIZE = struct.calcsize(FMT)
-OUT_MD = r'D:\projects\wiki-live-core\docs\telemetry\latest_live_curve_yusra.md'
-OUT_JSON = r'D:\projects\wiki-live-core\docs\telemetry\latest_live_curve_state.json'
+OUT_MD = r'G:\userfn-git\repos\wiki-live-core\docs\telemetry\latest_live_curve_yusra.md'
+OUT_JSON = r'G:\userfn-git\repos\wiki-live-core\docs\telemetry\latest_live_curve_state.json'
 
 def eval_pro_127(v: float, dz: float = 0.05, gain: float = 1.27) -> float:
     av = abs(v)

@@ -1,7 +1,7 @@
 import json, sys, urllib.request
 from pathlib import Path
 
-ROOT       = Path(r"D:\projects\wiki-live-core")
+ROOT       = Path(r"G:\userfn-git\repos\wiki-live-core")
 REGISTRY   = Path(__file__).parent / "branch_registry.json"
 MANIFEST   = ROOT / "src" / "bridge" / "bridge_manifest.json"
 OLLAMA_URL = "http://127.0.0.1:11434"

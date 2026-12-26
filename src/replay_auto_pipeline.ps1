@@ -2,7 +2,7 @@ $ErrorActionPreference = 'Continue'
 
 $docsDir     = [Environment]::GetFolderPath('MyDocuments')
 $demosDir    = Join-Path $docsDir 'My Games\Rocket League\TAGame\Demos'
-$wikiRoot    = 'D:\projects\wiki-live-core'
+$wikiRoot    = 'G:\userfn-git\repos\wiki-live-core'
 $wikiRawDir  = Join-Path $wikiRoot 'replays\raw'
 $wikiDocsDir = Join-Path $wikiRoot 'docs\replays'
 $wikiTelDir  = Join-Path $wikiRoot 'docs\telemetry'

@@ -23,7 +23,7 @@
                      },
                      {
                          "name":  "fn-rl-curve-suite",
-                         "path":  "D:\\projects\\fn-rl-curve-suite",
+                         "path":  "G:\\userfn-git\\repos\\fn-rl-curve-suite",
                          "is_git":  true,
                          "branch":  "main",
                          "uncommitted":  0
@@ -58,14 +58,14 @@
                      },
                      {
                          "name":  "rocketleague-monorepo",
-                         "path":  "D:\\projects\\rocketleague-monorepo",
+                         "path":  "G:\\userfn-git\\repos\\rocketleague-monorepo",
                          "is_git":  true,
                          "branch":  "main",
                          "uncommitted":  0
                      },
                      {
                          "name":  "wiki-live-core",
-                         "path":  "D:\\projects\\wiki-live-core",
+                         "path":  "G:\\userfn-git\\repos\\wiki-live-core",
                          "is_git":  true,
                          "branch":  "feature/wikilive-core-sync",
                          "uncommitted":  2

@@ -10,7 +10,7 @@ import urllib.request
 from datetime import datetime
 from pathlib import Path
 
-WIKI_ROOT   = Path(r"D:\projects\wiki-live-core")
+WIKI_ROOT   = Path(r"G:\userfn-git\repos\wiki-live-core")
 LUA_ROOT    = Path(r"D:\Lua")
 SNAP_DIR    = WIKI_ROOT / "docs" / "snapshots"
 OLLAMA_URL  = "http://127.0.0.1:11434/api/generate"

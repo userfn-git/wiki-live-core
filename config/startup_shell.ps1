@@ -1,4 +1,4 @@
-﻿$Repo = "D:\projects\wiki-live-core"
+$Repo = "G:\userfn-git\repos\wiki-live-core"
 if (Test-Path $Repo) { Set-Location $Repo }
 function global:prompt { "[FN-WIKILIFE | ADMIN] PS $($executionContext.SessionState.Path.CurrentLocation)> " }
 $LockOk = (Test-Path "$Repo\Gemini.md") -and (Test-Path "$Repo\README.md") -and (Test-Path "$Repo\config\mutual_lock.json")

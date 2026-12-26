@@ -1,7 +1,7 @@
 # Official Epic Games Rocket League Match Stats API Schema (`MatchStatsExporter_TA`)
 
 - **Authoritative Source:** Epic Games / Psyonix Developer Documentation (`MatchStatsExporter_TA`)
-- **Configuration File:** `D:\Games\RocketLeague\TAGame\Config\TAStatsAPI.ini`
+- **Configuration File:** `D:\Epic Games\rocketleague\TAGame\Config\TAStatsAPI.ini`
 - **Transport:** Local TCP (`127.0.0.1:49123`) & WebSocket (`127.0.0.1:49124`), capped at `120Hz` (`PacketSendRate=120`).
 - **Telemetry Envelope (Client -> Tool):** `{"Event": "<EventName>", "Data": { ... }}`
 - **Command Envelope (Tool -> Client):** `{"Command": "<CommandName>", "Data": { ... }}`

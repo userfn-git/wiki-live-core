@@ -1,4 +1,4 @@
-﻿# ADR-0013: Automated Forensic Checkpoint, Kernel Hive Unload, and C:\ Root Sentinel
+# ADR-0013: Automated Forensic Checkpoint, Kernel Hive Unload, and C:\ Root Sentinel
 
 - **Status:** Accepted & Active
 - **Date:** 2026-11-18
@@ -27,10 +27,10 @@ We adopt a two-pillar security architecture within `wiki-live-core`:
 2. **WIM & Junction Detachment:** Run `dism.exe /Cleanup-Mountpoints`, `Dismount-WindowsImage -Discard`, and strip `ReparsePoint` junctions without traversing target trees.
 3. **64-Thread Backup-Mode Mirror Wipe:** Execute `robocopy.exe <EmptyDir> C:\$WINDOWS.~BT /MIR /B /MT:64` to bypass ACL bottlenecks and purge 246k+ binaries in under 20 seconds.
 4. **Kernel Registry Hive Unload:** Enumerate `HKLM:\SYSTEM\CurrentControlSet\Control\hivelist` for `NewOS` or `Windows.old` mounts and detach them via `reg.exe unload`, with fallback registration in `Session Manager\PendingFileRenameOperations` for Kernel Transaction Manager (`.TM.blf`) files.
-5. **Trigger Lockdown:** Disable scheduled tasks under `\Microsoft\Windows\Setup\*` and `\Microsoft\Windows\UpdateOrchestrator\*`, set `DisableOSUpgrade = 1`, and redirect update staging to `D:\projects\wiki-live-core\.isolation\WindowsUpdates`.
+5. **Trigger Lockdown:** Disable scheduled tasks under `\Microsoft\Windows\Setup\*` and `\Microsoft\Windows\UpdateOrchestrator\*`, set `DisableOSUpgrade = 1`, and redirect update staging to `G:\userfn-git\repos\wiki-live-core\.isolation\WindowsUpdates`.
 
 ### Pillar B: Automated Forensic Checkpoint (`WikiLife_Forensic_Checkpoint`)
-Deploy a persistent background sentinel (`D:\projects\wiki-live-core\.isolation\checkpoint\wikilife_checkpoint_sentinel.ps1`) running as `NT AUTHORITY\SYSTEM` at startup and every 5 minutes:
+Deploy a persistent background sentinel (`G:\userfn-git\repos\wiki-live-core\.isolation\checkpoint\wikilife_checkpoint_sentinel.ps1`) running as `NT AUTHORITY\SYSTEM` at startup and every 5 minutes:
 - **Process Interception:** Captures any invocation of `SetupHost.exe` or `SetupPrep.exe`, logs PID, Parent PID, CommandLine, Authenticode signature status, and `SHA-256` hash to `.isolation\checkpoint\logs\Forensic_Intercept_<timestamp>.json`.
 - **Native EDR / Defender ASR Integration:** Enforces Windows Defender Attack Surface Reduction rule `b2b3f03d-6a65-4f7b-a9c7-1c7ef74a9ba4` (Block untrusted/unsigned processes) and triggers `Start-MpScan -ScanType CustomScan` on intercepted binaries before terminating the process and wiping unauthorized root folders.
 

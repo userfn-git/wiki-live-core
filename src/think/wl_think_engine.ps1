@@ -5,7 +5,7 @@ function global:wl-think {
     param(
         [switch]$AutoFix
     )
-    $rootDir      = "D:\projects\wiki-live-core"
+    $rootDir      = "G:\userfn-git\repos\wiki-live-core"
     $projectsRoot = "D:\projects"
     $profilePath  = "D:\terminals\config\master_profile.ps1"
     $manifestPath = Join-Path $rootDir "src\bridge\bridge_manifest.json"

@@ -1,7 +1,7 @@
 import json, subprocess, sys
 from pathlib import Path
 
-DEBUG_DIR = Path(r"D:\projects\wiki-live-core\docs\RUST\target\debug")
+DEBUG_DIR = Path(r"G:\userfn-git\repos\wiki-live-core\docs\RUST\target\debug")
 
 def find_rust_bin():
     if DEBUG_DIR.exists():

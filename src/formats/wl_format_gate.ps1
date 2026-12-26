@@ -5,7 +5,7 @@ function global:wl-format-check {
     param(
         [Parameter(Mandatory=$true)][string]$Path
     )
-    $policyPath = "D:\projects\wiki-live-core\src\formats\format_policy.json"
+    $policyPath = "G:\userfn-git\repos\wiki-live-core\src\formats\format_policy.json"
     if (-not (Test-Path $policyPath)) {
         Write-Host "[FAIL] Format policy missing: $policyPath" -ForegroundColor Red
         return $false
@@ -30,9 +30,9 @@ function global:wl-format-check {
 }
 
 function global:wl-format-audit {
-    $policyPath = "D:\projects\wiki-live-core\src\formats\format_policy.json"
+    $policyPath = "G:\userfn-git\repos\wiki-live-core\src\formats\format_policy.json"
     $policy = Get-Content -Path $policyPath -Raw | ConvertFrom-Json
-    $targets = @("D:\projects\wiki-live-core\src", "D:\projects\wiki-live-core\logs")
+    $targets = @("G:\userfn-git\repos\wiki-live-core\src", "G:\userfn-git\repos\wiki-live-core\logs")
     $bad = @()
 
     Write-Host "`n[FORMAT-GATE] Auditing project folders for blocked formats..." -ForegroundColor Cyan
