@@ -112,3 +112,6 @@ fn_warp/**/__pycache__/
 lua_core/luajit.exe
 lua_core/*.jsonl
 lua_core/*.log
+
+# Prevent duplicate skill sync copies
+.posit/assistant/skills/vercel-optimize/
