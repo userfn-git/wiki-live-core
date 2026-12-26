@@ -1,3 +1,13 @@
+# MIRAL_PS_ENGLISH_GUARD_V1
+import re
+MIRAL_CONFIG_PATH = r"C:\Dev\core\miral\miral_rust_warp.json"
+POWERSHELL_STRICT_ENGLISH_ONLY = True
+_ARABIC_RE = re.compile(r"[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]")
+
+def assert_powershell_english_only(script_text: str) -> None:
+    if POWERSHELL_STRICT_ENGLISH_ONLY and _ARABIC_RE.search(script_text):
+        raise ValueError("Policy violation: Arabic/non-English characters are forbidden in PowerShell blocks.")
+
 import json
 import os
 import socket
