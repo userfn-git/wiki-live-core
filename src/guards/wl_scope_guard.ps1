@@ -20,7 +20,7 @@ function global:wl-verify {
 }
 
 function global:wl-reload {
-    $p = "D:\terminals\config\master_profile.ps1"
+    $p = "C:\Dev\core\terminals\config\master_profile.ps1"
     if (-not (Test-Path $p)) {
         Write-Host "[FAIL] Profile not found: $p" -ForegroundColor Red
         return $false

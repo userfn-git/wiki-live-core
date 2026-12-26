@@ -7,7 +7,7 @@ function global:wl-think {
     )
     $rootDir      = "G:\userfn-git\repos\wiki-live-core"
     $projectsRoot = "D:\projects"
-    $profilePath  = "D:\terminals\config\master_profile.ps1"
+    $profilePath  = "C:\Dev\core\terminals\config\master_profile.ps1"
     $manifestPath = Join-Path $rootDir "src\bridge\bridge_manifest.json"
     $omniMapPath  = Join-Path $rootDir "logs\think_omni_map.json"
     $utf8NoBom    = New-Object System.Text.UTF8Encoding $false

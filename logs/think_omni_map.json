@@ -30,14 +30,14 @@
                      },
                      {
                          "name":  "fn-terminal",
-                         "path":  "D:\\projects\\fn-terminal",
+                         "path":  "C:\\Dev\\core\\terminal",
                          "is_git":  true,
                          "branch":  "master",
                          "uncommitted":  0
                      },
                      {
                          "name":  "fn_physics_engine",
-                         "path":  "D:\\projects\\fn_physics_engine",
+                         "path":  "G:\\userfn-git\\repos\\fn-rl-curve-suite",
                          "is_git":  false,
                          "branch":  "N/A",
                          "uncommitted":  0

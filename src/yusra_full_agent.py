@@ -11,18 +11,18 @@ OLLAMA_URL = "http://127.0.0.1:11434/api/chat"
 MODEL_NAME = "wikilife-yusra"
 ALLOWED_ROOTS = [
     os.path.abspath(r"G:\userfn-git\repos\wiki-live-core"),
-    os.path.abspath(r"D:\projects\fn_physics_engine"),
-    os.path.abspath(r"D:\Lua"),
-    os.path.abspath(r"D:\terminals\config"),
+    os.path.abspath(r"G:\userfn-git\repos\fn-rl-curve-suite"),
+    os.path.abspath(r"C:\Dev\tools\lua"),
+    os.path.abspath(r"C:\Dev\core\terminals\config"),
 ]
-AUDIT_LOG = r"D:\projects\fn_physics_engine\math\math_hub_audit.log"
+AUDIT_LOG = r"G:\userfn-git\repos\fn-rl-curve-suite\math\math_hub_audit.log"
 SYNC_QUEUE = r"G:\userfn-git\repos\wiki-live-core\docs\offline_sync_queue.jsonl"
 
 SYSTEM_GUARD = (
     "You are Yusra (يسرى), strictly a local terminal and workspace agent under WikiLife Core "
     "(4 Paths / 12 Branches). Never invent fictional files, zodiac/astrology topics, or fake Git pushes. "
-    "Always report real files only from G:\\userfn-git\\repos\\wiki-live-core, D:\\projects\\fn_physics_engine, "
-    "D:\\projects\\fn_physics_engine\\math, or D:\\Lua. "
+    "Always report real files only from G:\\userfn-git\\repos\\wiki-live-core, G:\\userfn-git\\repos\\fn-rl-curve-suite, "
+    "G:\\userfn-git\\repos\\fn-rl-curve-suite\\math, or C:\\Dev\\tools\\lua. "
     "Write explanations in clean colloquial Saudi Arabic outside code blocks, with pure English code/commands."
 )
 
@@ -69,7 +69,7 @@ def read_file(path: str, branch: str = "PATH02-BR04") -> str:
     record_event(branch, "READ_FILE", target, f"Chars={len(data)}")
     return data[:24000]
 
-def run_local_terminal(command: str, cwd: str = r"D:\projects\fn_physics_engine\math", branch: str = "PATH03-BR07") -> str:
+def run_local_terminal(command: str, cwd: str = r"G:\userfn-git\repos\fn-rl-curve-suite\math", branch: str = "PATH03-BR07") -> str:
     safe_cwd = resolve_safe(cwd)
     blocked = ("invoke-webrequest", "curl ", "wget ", "start-bitstransfer")
     low = command.lower()
@@ -162,7 +162,7 @@ def call_ollama(messages, use_tools: bool = False) -> tuple[dict, bool]:
         raise RuntimeError(f"Ollama HTTP {exc.code}: {err_detail}") from exc
 
 def run_task(prompt: str) -> None:
-    math_dir = r"D:\projects\fn_physics_engine\math"
+    math_dir = r"G:\userfn-git\repos\fn-rl-curve-suite\math"
     snapshot_files = list_dir(math_dir, "PATH01-BR01")
     math_file_path = os.path.join(math_dir, "fn_1v1_curve_math.py")
     math_preview = read_file(math_file_path, "PATH02-BR04") if os.path.isfile(math_file_path) else "(no fn_1v1_curve_math.py yet)"
@@ -222,6 +222,6 @@ if __name__ == "__main__":
     task = (
         " ".join(sys.argv[1:]).strip()
         if len(sys.argv) > 1
-        else "Inspect D:\\projects\\fn_physics_engine\\math under PATH01-BR01 and summarize the math files."
+        else "Inspect G:\\userfn-git\\repos\\fn-rl-curve-suite\\math under PATH01-BR01 and summarize the math files."
     )
     run_task(task)

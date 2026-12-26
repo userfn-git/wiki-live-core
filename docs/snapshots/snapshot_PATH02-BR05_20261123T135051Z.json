@@ -1,10 +1,10 @@
 {
   "title": "Session Log Conversion to JSON",
   "branch": "PATH02-BR05",
-  "summary": "Built local offline wikilife-yusra model on GTX 1660 Ti, isolated models on D:\\Tools\\Ollama\\models, deployed local REST client, archiver, and GitHub Actions CI.",
+  "summary": "Built local offline wikilife-yusra model on GTX 1660 Ti, isolated models on C:\\Dev\\tools\\ollama\\models, deployed local REST client, archiver, and GitHub Actions CI.",
   "decisions": [
     "Build local offline wikilife-yusra model on GTX 1660 Ti",
-    "Isolate models on D:\\Tools\\Ollama\\models",
+    "Isolate models on C:\\Dev\\tools\\ollama\\models",
     "Deploy local REST client, archiver, and GitHub Actions CI"
   ],
   "next_actions": [

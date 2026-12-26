@@ -25,7 +25,7 @@ VK_Q, VK_E = 0x51, 0x45
 VK_1, VK_2 = 0x31, 0x32
 VK_LBUTTON, VK_RBUTTON = 0x01, 0x02
 
-LOCK_FILE = r"D:\terminals\config\curve_guard\baseline_lock.json"
+LOCK_FILE = r"C:\Dev\core\terminals\config\curve_guard\baseline_lock.json"
 DODGE_WINDOW_SEC = 1.25
 
 user32 = ctypes.windll.user32

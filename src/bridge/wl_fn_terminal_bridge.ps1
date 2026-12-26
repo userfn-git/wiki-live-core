@@ -6,7 +6,7 @@ function global:wl-fnt-sync {
         [switch]$RunThinkFirst
     )
     $srcMap    = "G:\userfn-git\repos\wiki-live-core\logs\think_omni_map.json"
-    $dstBridge = "D:\projects\fn-terminal\logs\fn_think_bridge.json"
+    $dstBridge = "C:\Dev\core\terminal\logs\fn_think_bridge.json"
     $utf8NoBom = New-Object System.Text.UTF8Encoding $false
 
     if ($RunThinkFirst -and (Get-Command wl-think -ErrorAction SilentlyContinue)) {

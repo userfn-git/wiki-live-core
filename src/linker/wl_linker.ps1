@@ -39,7 +39,7 @@ function global:wl-link-all {
     $rootDir      = "G:\userfn-git\repos\wiki-live-core"
     $srcDir       = Join-Path $rootDir "src"
     $manifestPath = Join-Path $srcDir "bridge\bridge_manifest.json"
-    $profilePath  = "D:\terminals\config\master_profile.ps1"
+    $profilePath  = "C:\Dev\core\terminals\config\master_profile.ps1"
     $utf8NoBom    = New-Object System.Text.UTF8Encoding $false
 
     Write-Host "`n[LINKER] Auto-discovering & linking all WikiLife modules..." -ForegroundColor Cyan

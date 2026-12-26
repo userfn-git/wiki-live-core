@@ -2,8 +2,8 @@
 
 - **Date:** 2026-11-23
 - **Tree Path & Branch:** `PATH-02: Knowledge Management` -> `BR05: Gemini Session Tree Snapshots`
-- **Target Repositories:** `D:\projects\fn_physics_engine` & `G:\userfn-git\repos\wiki-live-core`
-- **Workstation Profile:** `FN-WORKSTATION` (Windows 11 Pro, MSYS2 UCRT64 GCC 16.2.0, Python 3.12 `D:\envs\rl_py_env`, GTX 1660 Ti 6GB VRAM, 32GB RAM, Strict `D:\` Isolation)
+- **Target Repositories:** `G:\userfn-git\repos\fn-rl-curve-suite` & `G:\userfn-git\repos\wiki-live-core`
+- **Workstation Profile:** `FN-WORKSTATION` (Windows 11 Pro, MSYS2 UCRT64 GCC 16.2.0, Python 3.12 `C:\Dev\tools\python\envs\rl_py_env`, GTX 1660 Ti 6GB VRAM, 32GB RAM, Strict `D:\` Isolation)
 
 ---
 
@@ -29,26 +29,26 @@ Completed the end-to-end, zero-mock, State-Driven closed-loop physics optimizati
 ### C. Adaptive Math Curve Tuner (`rl tune`) & Self-Healing Lua Promotion
 - **Custom Map & Replay Drag Analyzer (`tools/yusra_curve_math_tuner.py`):** Evaluates `turning_drag_ratio` (`avg_powerslide_speed / avg_speed`) and `supersonic_ratio` from official 120Hz telemetry, recalibrates shaping exponents (`curve_alpha`, `Pace`, `double_w_ms`, `triple_w_ms`), synthesizes Pure-ASCII `<250`-line candidates (`FN_PRO_CURVE_TUNED_*.lua`), and renders 200-DPI Before-vs-After comparison curves in Google Chrome.
 - **Time-Bound Anti-Stagnation Bot Arena (`rl train [2h|120m]`):** Enforces signature novelty (`seen` set + adaptive neighborhood expansion) grounded in official 120Hz telemetry and halts immediately when `RocketLeague.exe` launches.
-- **State-Driven Self-Healing Promotion:** Uses explicit `Test-Path` / `Get-ChildItem` state checks (compatible with silent error handling in `master_profile.ps1`) to archive `D:\Lua\FN_PRO_v9.4.0_FINAL.lua` into `lua/archive/`, promote verified candidates, and sync the Windows Clipboard via `rl lua`.
+- **State-Driven Self-Healing Promotion:** Uses explicit `Test-Path` / `Get-ChildItem` state checks (compatible with silent error handling in `master_profile.ps1`) to archive `C:\Dev\tools\lua\FN_PRO_v9.4.0_FINAL.lua` into `lua/archive/`, promote verified candidates, and sync the Windows Clipboard via `rl lua`.
 
 ### D. Interactive Replay Director in Local Terminal Agent (`src/yusra_agent.py`)
 - Armed `wikilife-yusra` (`rl agent`) with `control_rocket_league_client` validated against official Epic Games schema constraints (`Focus` `"Ball"` or digit shortcut, 6 approved `Perspective` modes, `Speed >= 0`), enabling natural-language replay direction over TCP `127.0.0.1:49123`.
 
 ---
 
-## 3. Unified 13-Action `rl` CLI (`D:\terminals\config\master_profile.ps1`)
+## 3. Unified 13-Action `rl` CLI (`C:\Dev\core\terminals\config\master_profile.ps1`)
 - `rl agent [--auto]` | `rl train [2h|120m]` | `rl auto [--watch]` | `rl stats [Player]` | `rl cmd <Name> <Json>` | `rl tune` | `rl live` | `rl play` | `rl yusra` | `rl replay` | `rl plot` | `rl lua` | `rl status` | `rl stop`.
 
 ---
 
 ## 4. Repository Synchronization State
-- **`D:\projects\fn_physics_engine` (`origin/main`):** Synchronized with official 120Hz two-way bridge, `DemosEpic` harvester, anti-stagnation time trainer, `yusra_curve_math_tuner.py`, and promoted Pure-ASCII `<250`-line Lua macro.
+- **`G:\userfn-git\repos\fn-rl-curve-suite` (`origin/main`):** Synchronized with official 120Hz two-way bridge, `DemosEpic` harvester, anti-stagnation time trainer, `yusra_curve_math_tuner.py`, and promoted Pure-ASCII `<250`-line Lua macro.
 - **`G:\userfn-git\repos\wiki-live-core` (`origin/main`):** Synchronized with `EPIC_STATS_API_SCHEMA.md`, `src/yusra_agent.py` Replay Director, and finalized `SNAP-20261123-FN-PHYSICS-240HZ-SHM.md`.
 ---
 
 ## Finalized Session Milestone: FN PRO v9.6.0 & WikiLife Cut-and-Purge Pipeline
 
-- **Lua Macro Finalized ($lineCount lines, Pure ASCII):** D:\Lua\FN_PRO_v9.4.0_FINAL.lua (v9.6.0 G502 X Q/E-Context Edition).
+- **Lua Macro Finalized ($lineCount lines, Pure ASCII):** C:\Dev\tools\lua\FN_PRO_v9.4.0_FINAL.lua (v9.6.0 G502 X Q/E-Context Edition).
   - **Engine Toggle:** MB3 (Middle Mouse Click) with deterministic 1ms PrecisionSleep and ClearAllInputs() failsafe.
   - **Context Speedflips:** A + MB4 (Q) for Left Speedflip, D + MB5 (E) for Right Speedflip (leaves aerial Q/E unintercepted when A/D are released).
   - **Ergonomic Half-Flip:** S + Left Shift with automatic Q/E roll direction detection and 480ms forward cancel.

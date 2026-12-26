@@ -1,7 +1,7 @@
-E:\Lua\scripts\core_config.lua (3874 bytes)
-E:\Lua\scripts\ghub_action_pipe.lua (5686 bytes)
-E:\Lua\scripts\luajit_hw_bridge.lua (18123 bytes)
-=== SOURCE: E:\Lua\scripts\luajit_hw_bridge.lua ===
+C:\Dev\tools\lua\scripts\core_config.lua (3874 bytes)
+C:\Dev\tools\lua\scripts\ghub_action_pipe.lua (5686 bytes)
+C:\Dev\tools\lua\scripts\luajit_hw_bridge.lua (18123 bytes)
+=== SOURCE: C:\Dev\tools\lua\scripts\luajit_hw_bridge.lua ===
 local action_pipe = require("ghub_action_pipe")
 action_pipe.init()
 -- ==============================================================================
@@ -122,9 +122,9 @@ end
 local INPUT_KEYBOARD, KEYEVENTF_KEYUP, KEYEVENTF_SCANCODE, INPUT_SIZE = 1, 0x0002, 0x0008, ffi.sizeof("INPUT")
 local WH_KEYBOARD_LL, WM_KEYDOWN, WM_KEYUP, WM_SYSKEYDOWN, WM_SYSKEYUP, LLKHF_INJECTED, PM_REMOVE =
 	13, 0x0100, 0x0101, 0x0104, 0x0105, 0x10, 0x01
-E:\Lua\scripts\luajit_hw_bridge.lua.bak (18137 bytes)
-E:\Lua\scripts\newton_bridge_reader.py (1313 bytes)
-=== SOURCE: E:\Lua\scripts\newton_bridge_reader.py ===
+C:\Dev\tools\lua\scripts\luajit_hw_bridge.lua.bak (18137 bytes)
+C:\Dev\tools\lua\scripts\newton_bridge_reader.py (1313 bytes)
+=== SOURCE: C:\Dev\tools\lua\scripts\newton_bridge_reader.py ===
 import json
 import os
 
@@ -162,13 +162,13 @@ class NewtonBridgeJsonReader:
             f"Vz:{s.get('vz', 0.0):.0f} | Flip:{s.get('flip', 'READY')} | "
             f"Motion:{s.get('motion', 'IDLE')} ({s.get('dur_ms', 0.0):.1f}ms)"
         )
-E:\Lua\scripts\newton_xray_monitor.py (10858 bytes)
-E:\Lua\scripts\newton_xray_monitor.py.bak (9231 bytes)
-E:\Lua\scripts\xray_hud.lua (4665 bytes)
-E:\Lua\scripts\dist\lua51.dll (602379 bytes)
-E:\Lua\scripts\dist\luajit_hw_bridge_bc.hpp (85120 bytes)
-E:\Lua\scripts\dist\luajit_hw_bridge_host.cpp (898 bytes)
-=== SOURCE: E:\Lua\scripts\dist\luajit_hw_bridge_host.cpp ===
+C:\Dev\tools\lua\scripts\newton_xray_monitor.py (10858 bytes)
+C:\Dev\tools\lua\scripts\newton_xray_monitor.py.bak (9231 bytes)
+C:\Dev\tools\lua\scripts\xray_hud.lua (4665 bytes)
+C:\Dev\tools\lua\scripts\dist\lua51.dll (602379 bytes)
+C:\Dev\tools\lua\scripts\dist\luajit_hw_bridge_bc.hpp (85120 bytes)
+C:\Dev\tools\lua\scripts\dist\luajit_hw_bridge_host.cpp (898 bytes)
+=== SOURCE: C:\Dev\tools\lua\scripts\dist\luajit_hw_bridge_host.cpp ===
 #include <cstdio>
 #include <windows.h>
 extern "C" {
@@ -204,13 +204,13 @@ int main(int argc, char** argv) {
     lua_close(L);
     return 0;
 }
-E:\Lua\scripts\dist\luajit_hw_bridge.bundle.lua (24123 bytes)
-=== SOURCE: E:\Lua\scripts\dist\luajit_hw_bridge.bundle.lua ===
+C:\Dev\tools\lua\scripts\dist\luajit_hw_bridge.bundle.lua (24123 bytes)
+=== SOURCE: C:\Dev\tools\lua\scripts\dist\luajit_hw_bridge.bundle.lua ===
 -- Bundled by lua-bundle.lua (LuaJIT 2.1 FFI Standalone) | 2026-12-12 22:05:22
--- Entry: E:\Lua\scripts\luajit_hw_bridge.lua | Modules packed: 1
+-- Entry: C:\Dev\tools\lua\scripts\luajit_hw_bridge.lua | Modules packed: 1
 
 package.preload["ghub_action_pipe"] = function(...)
-    -- Source: E:/Lua/scripts/ghub_action_pipe.lua
+    -- Source: C:/Dev/tools/lua/scripts/ghub_action_pipe.lua
 local ffi = require("ffi")
 local bit = require("bit")
 
@@ -326,6 +326,6 @@ local function dispatch_message(raw)
         local ack = string.format('{"status":"OK","actionId":%q}\n', action_id)
         kernel32.WriteFile(M.handle, ack, #ack, M.bytes_written, nil)
     else
-E:\Lua\scripts\dist\luajit_hw_bridge.exe (652288 bytes)
-E:\Lua\scripts\dist\luajit_hw_bridge.luac (16995 bytes)
-E:\Lua\scripts\__pycache__\newton_bridge_reader.cpython-312.pyc (2598 bytes)
+C:\Dev\tools\lua\scripts\dist\luajit_hw_bridge.exe (652288 bytes)
+C:\Dev\tools\lua\scripts\dist\luajit_hw_bridge.luac (16995 bytes)
+C:\Dev\tools\lua\scripts\__pycache__\newton_bridge_reader.cpython-312.pyc (2598 bytes)

@@ -6,9 +6,9 @@ $wikiRoot    = 'G:\userfn-git\repos\wiki-live-core'
 $wikiRawDir  = Join-Path $wikiRoot 'replays\raw'
 $wikiDocsDir = Join-Path $wikiRoot 'docs\replays'
 $wikiTelDir  = Join-Path $wikiRoot 'docs\telemetry'
-$engRoot     = 'D:\projects\fn_physics_engine'
+$engRoot     = 'G:\userfn-git\repos\fn-rl-curve-suite'
 $engRepDir   = Join-Path $engRoot 'replays'
-$venvPython  = 'D:\envs\rl_py_env\Scripts\python.exe'
+$venvPython  = 'C:\Dev\tools\python\envs\rl_py_env\Scripts\python.exe'
 $pushScript  = Join-Path $wikiTelDir 'push_shm_to_wikilive_ollama.py'
 $utf8NoBom   = New-Object System.Text.UTF8Encoding($false)
 

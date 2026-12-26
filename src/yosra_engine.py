@@ -11,7 +11,7 @@ from datetime import datetime
 from pathlib import Path
 
 WIKI_ROOT   = Path(r"G:\userfn-git\repos\wiki-live-core")
-LUA_ROOT    = Path(r"D:\Lua")
+LUA_ROOT    = Path(r"C:\Dev\tools\lua")
 SNAP_DIR    = WIKI_ROOT / "docs" / "snapshots"
 OLLAMA_URL  = "http://127.0.0.1:11434/api/generate"
 MODEL_NAME  = os.environ.get("YUSRA_LOCAL_MODEL", "wikilife-yusra")
@@ -50,7 +50,7 @@ def create_tree_snapshot(note: str = "Automated State Checkpoint") -> Path:
 
 ## Active Runtime Telemetry
 - **Active Lua Script:** `{state['active_lua']}` ({state['active_lua_lines']} lines)
-- **Preserved Lua Releases (`D:\\Lua\\releases`):**
+- **Preserved Lua Releases (`C:\\Dev\\tools\\lua\\releases`):**
 {releases_md}
 """
     snap_file.write_text(content, encoding="utf-8")

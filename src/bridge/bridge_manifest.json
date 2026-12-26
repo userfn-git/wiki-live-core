@@ -2,7 +2,7 @@
     "module":  "wl_bridge",
     "encoding_policy":  "utf8-no-bom",
     "endpoints":  {
-                      "profile":  "D:\\terminals\\config\\master_profile.ps1",
+                      "profile":  "C:\\Dev\\core\\terminals\\config\\master_profile.ps1",
                       "scope_guard":  "G:\\userfn-git\\repos\\wiki-live-core\\src\\guards\\wl_scope_guard.ps1",
                       "ml_registry":  "G:\\userfn-git\\repos\\wiki-live-core\\src\\ml_router\\branch_registry.json",
                       "ml_router":  "G:\\userfn-git\\repos\\wiki-live-core\\src\\ml_router\\ml_router.py",
