@@ -5,7 +5,7 @@ import subprocess
 import sys
 import urllib.request
 
-OLLAMA_CHAT_URL = "http://127.0.0.1:11434/api/chat"
+OLLAMA_CHAT_URL = "http://127.0.0.1:21434/api/chat"
 MODEL_NAME      = "wikilife-yusra"
 ALLOWED_ROOT    = os.path.abspath(r"G:\userfn-git\repos")
 RL_API_HOST     = "127.0.0.1"
@@ -131,7 +131,7 @@ TOOLS_SCHEMA = [
         "type": "function",
         "function": {
             "name": "read_project_file",
-            "description": "Read a file inside D:\\projects.",
+            "description": "Read a file inside G:\\userfn-git\\repos.",
             "parameters": {
                 "type": "object",
                 "properties": {"path": {"type": "string"}},
@@ -143,7 +143,7 @@ TOOLS_SCHEMA = [
         "type": "function",
         "function": {
             "name": "write_project_file",
-            "description": "Write or update a file inside D:\\projects.",
+            "description": "Write or update a file inside G:\\userfn-git\\repos.",
             "parameters": {
                 "type": "object",
                 "properties": {
@@ -198,7 +198,7 @@ def agent_loop(auto_confirm: bool = False):
     system_msg = (
         "You are Yusra (wikilife-yusra), the cognitive engineering co-pilot for WikiLife Core and FN Physics Engine. "
         "Respond in clear colloquial Saudi Arabic outside code blocks, while commands and code are pure English. "
-        "You can inspect files in D:\\projects, run PowerShell commands, and direct Rocket League replays via "
+        "You can inspect files in G:\\userfn-git\\repos, run PowerShell commands, and direct Rocket League replays via "
         "control_rocket_league_client (LoadReplay, SeekReplay, SetGameSpeed, ChangePOV, SetHUDVisibility, SetMatchPaused)."
     )
     messages = [{"role": "system", "content": system_msg}]
