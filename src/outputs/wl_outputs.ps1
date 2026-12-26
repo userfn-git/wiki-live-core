@@ -1,4 +1,4 @@
-# --- WikiLife Output Governance & Autonomous Fail-Handler Layer ---
+﻿# --- WikiLife Output Governance & Autonomous Fail-Handler Layer ---
 # Unifies command outputs, intercepts any [FAIL], logs to JSON/ML, and triggers self-healing.
 
 function global:wl-exec {
@@ -114,7 +114,7 @@ function global:wl-verify-all {
     $results += _AddCheck "3. Rust & Miri" ($LASTEXITCODE -eq 0 -and [bool]$miriVer) $(if ($miriVer) { $miriVer } else { "Not ready" })
 
     $fmtOk = if (Get-Command wl-format-audit -ErrorAction SilentlyContinue) { (wl-format-audit | Select-Object -Last 1) -eq $true } else { $false }
-    $results += _AddCheck "4. Format Gate" $fmtOk "Strict format audit (No .jsonl)"
+    $results += _AddCheck "4. Format Gate" $fmtOk "Strict format audit (No .json)"
 
     $brOk = if (Get-Command wl-bridge-check -ErrorAction SilentlyContinue) { (wl-bridge-check -CheckOnly | Select-Object -Last 1) -eq $true } else { $false }
     $results += _AddCheck "5. Bridge & BOM" $brOk "All endpoints linked & UTF-8 No BOM"

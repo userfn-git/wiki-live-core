@@ -1,4 +1,4 @@
-{
+﻿{
     "schema_version":  "2.0",
     "timestamp":  "2026-12-13T21:07:20+03:00",
     "overall_status":  "PASS",
@@ -22,7 +22,7 @@
                    {
                        "check":  "4. Format Gate",
                        "status":  "PASS",
-                       "detail":  "Strict format audit (No .jsonl)"
+                       "detail":  "Strict format audit (No .json)"
                    },
                    {
                        "check":  "5. Bridge \u0026 BOM",

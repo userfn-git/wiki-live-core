@@ -1,4 +1,4 @@
-# --- WikiLife Omni-Access Think & Intervention Engine (v2.0: 1% -> 100%) ---
+﻿# --- WikiLife Omni-Access Think & Intervention Engine (v2.0: 1% -> 100%) ---
 # Full-spectrum visibility & autonomous intervention across Terminal, All Projects, All Departments, Bridges, Security & Local AI.
 
 function global:wl-think {

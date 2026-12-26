@@ -1,4 +1,4 @@
-{
+﻿{
     "schema_version":  "2.0",
     "format":  "json",
     "updated_at":  "2026-12-14T18:45:51+03:00",
@@ -8,8 +8,8 @@
                           "timestamp":  "2026-12-13T20:55:13+03:00",
                           "source":  "wl_format_gate",
                           "status":  "REJECTED",
-                          "target":  "bad_log.jsonl",
-                          "message":  "Blocked extension: .jsonl"
+                          "target":  "bad_log.json",
+                          "message":  "Blocked extension: .json"
                       },
                       {
                           "timestamp":  "2026-12-13T21:14:37+03:00",

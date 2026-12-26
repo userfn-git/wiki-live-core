@@ -1,4 +1,4 @@
-import json
+﻿import json
 import os
 import re
 import subprocess
@@ -16,7 +16,7 @@ ALLOWED_ROOTS = [
     os.path.abspath(r"C:\Dev\core\terminals\config"),
 ]
 AUDIT_LOG = r"G:\userfn-git\repos\fn-rl-curve-suite\math\math_hub_audit.log"
-SYNC_QUEUE = r"G:\userfn-git\repos\wiki-live-core\docs\offline_sync_queue.jsonl"
+SYNC_QUEUE = r"G:\userfn-git\repos\wiki-live-core\docs\offline_sync_queue.json"
 
 SYSTEM_GUARD = (
     "You are Yusra (يسرى), strictly a local terminal and workspace agent under WikiLife Core "
