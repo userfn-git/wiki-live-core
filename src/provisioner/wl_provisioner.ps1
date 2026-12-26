@@ -1,3 +1,15 @@
+﻿function Read-WikiJsonEntries {
+  param([string]$Path, [string]$FallbackKey = 'entries')
+  if (-not (Test-Path -LiteralPath $Path)) { return @() }
+  $raw = [System.IO.File]::ReadAllText($Path)
+  if ([string]::IsNullOrWhiteSpace($raw)) { return @() }
+  $obj = $raw | ConvertFrom-Json
+  if ($null -eq $obj) { return @() }
+  if ($obj.PSObject.Properties.Match('entries').Count -gt 0 -and $null -ne $obj.entries) { return @($obj.entries) }
+  if ($FallbackKey -and $obj.PSObject.Properties.Match($FallbackKey).Count -gt 0 -and $null -ne $obj.$FallbackKey) { return @($obj.$FallbackKey) }
+  return @($obj)
+}
+
 # --- WikiLife Provisioner & Auto-Heal Layer (Pure JSON v2.0) ---
 
 function global:wl-log-incident {
@@ -15,7 +27,7 @@ function global:wl-log-incident {
     $list = New-Object System.Collections.ArrayList
     if (Test-Path $logFile) {
         try {
-            $existing = Get-Content -Path $logFile -Raw | ConvertFrom-Json
+            $existing = Read-WikiJsonEntries -Path $logFile -FallbackKey 'incidents'
             if ($existing.incidents) { $list.AddRange(@($existing.incidents)) }
         } catch {}
     }

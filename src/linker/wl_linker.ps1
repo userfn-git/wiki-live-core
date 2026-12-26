@@ -1,3 +1,15 @@
+﻿function Read-WikiJsonEntries {
+  param([string]$Path, [string]$FallbackKey = 'entries')
+  if (-not (Test-Path -LiteralPath $Path)) { return @() }
+  $raw = [System.IO.File]::ReadAllText($Path)
+  if ([string]::IsNullOrWhiteSpace($raw)) { return @() }
+  $obj = $raw | ConvertFrom-Json
+  if ($null -eq $obj) { return @() }
+  if ($obj.PSObject.Properties.Match('entries').Count -gt 0 -and $null -ne $obj.entries) { return @($obj.entries) }
+  if ($FallbackKey -and $obj.PSObject.Properties.Match($FallbackKey).Count -gt 0 -and $null -ne $obj.$FallbackKey) { return @($obj.$FallbackKey) }
+  return @($obj)
+}
+
 # --- WikiLife Universal Linker, Git-Sync & ML Learning Layer ---
 
 function global:wl-learn-record {
@@ -12,7 +24,7 @@ function global:wl-learn-record {
 
     if (Test-Path $memPath) {
         try {
-            $existing = Get-Content -Path $memPath -Raw | ConvertFrom-Json
+            $existing = Read-WikiJsonEntries -Path $memPath -FallbackKey 'events'
             if ($existing.events) { $list.AddRange(@($existing.events)) }
         } catch {}
     }

@@ -1,3 +1,15 @@
+﻿function Read-WikiJsonEntries {
+  param([string]$Path, [string]$FallbackKey = 'entries')
+  if (-not (Test-Path -LiteralPath $Path)) { return @() }
+  $raw = [System.IO.File]::ReadAllText($Path)
+  if ([string]::IsNullOrWhiteSpace($raw)) { return @() }
+  $obj = $raw | ConvertFrom-Json
+  if ($null -eq $obj) { return @() }
+  if ($obj.PSObject.Properties.Match('entries').Count -gt 0 -and $null -ne $obj.entries) { return @($obj.entries) }
+  if ($FallbackKey -and $obj.PSObject.Properties.Match($FallbackKey).Count -gt 0 -and $null -ne $obj.$FallbackKey) { return @($obj.$FallbackKey) }
+  return @($obj)
+}
+
 # --- WikiLife History, Context & Deferred-Task Queue Manager ---
 # Tracks pending/interrupted foundational tasks so error-fixing never drops core goals.
 
@@ -25,7 +37,7 @@ function global:wl-task-set {
     wl-task-init
     $qFile     = "G:\userfn-git\repos\wiki-live-core\logs\task_queue.json"
     $utf8NoBom = New-Object System.Text.UTF8Encoding $false
-    $doc       = Get-Content -Path $qFile -Raw | ConvertFrom-Json
+    $doc = Read-WikiJsonEntries -Path $qFile -FallbackKey 'tasks'
     $list      = New-Object System.Collections.ArrayList
     if ($doc.tasks) { $list.AddRange(@($doc.tasks)) }
 
@@ -56,7 +68,7 @@ function global:wl-task-set {
 function global:wl-task-pending {
     wl-task-init
     $qFile = "G:\userfn-git\repos\wiki-live-core\logs\task_queue.json"
-    $doc   = Get-Content -Path $qFile -Raw | ConvertFrom-Json
+    $doc = Read-WikiJsonEntries -Path $qFile -FallbackKey 'tasks'
     $pend  = @($doc.tasks | Where-Object { $_.status -ne "DONE" })
 
     Write-Host "`n================ WIKILIFE HISTORY & TASK QUEUE ================" -ForegroundColor Cyan

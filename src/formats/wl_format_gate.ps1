@@ -1,3 +1,15 @@
+﻿function Read-WikiJsonEntries {
+  param([string]$Path, [string]$FallbackKey = 'entries')
+  if (-not (Test-Path -LiteralPath $Path)) { return @() }
+  $raw = [System.IO.File]::ReadAllText($Path)
+  if ([string]::IsNullOrWhiteSpace($raw)) { return @() }
+  $obj = $raw | ConvertFrom-Json
+  if ($null -eq $obj) { return @() }
+  if ($obj.PSObject.Properties.Match('entries').Count -gt 0 -and $null -ne $obj.entries) { return @($obj.entries) }
+  if ($FallbackKey -and $obj.PSObject.Properties.Match($FallbackKey).Count -gt 0 -and $null -ne $obj.$FallbackKey) { return @($obj.$FallbackKey) }
+  return @($obj)
+}
+
 # --- WikiLife Format Governance Gate ---
 # Accepts or rejects file formats during creation, build, or import.
 
@@ -10,7 +22,7 @@ function global:wl-format-check {
         Write-Host "[FAIL] Format policy missing: $policyPath" -ForegroundColor Red
         return $false
     }
-    $policy = Get-Content -Path $policyPath -Raw | ConvertFrom-Json
+    $policy = Read-WikiJsonEntries -Path $policyPath -FallbackKey 'blocked_extensions'
     $ext = [System.IO.Path]::GetExtension($Path).ToLowerInvariant()
 
     if ($policy.blocked_extensions -contains $ext) {
@@ -31,7 +43,7 @@ function global:wl-format-check {
 
 function global:wl-format-audit {
     $policyPath = "G:\userfn-git\repos\wiki-live-core\src\formats\format_policy.json"
-    $policy = Get-Content -Path $policyPath -Raw | ConvertFrom-Json
+    $policy = Read-WikiJsonEntries -Path $policyPath -FallbackKey 'blocked_extensions'
     $targets = @("G:\userfn-git\repos\wiki-live-core\src", "G:\userfn-git\repos\wiki-live-core\logs")
     $bad = @()
 

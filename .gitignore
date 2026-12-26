@@ -1,4 +1,4 @@
-# Windows System
+﻿# Windows System
 Thumbs.db
 Desktop.ini
 $RECYCLE.BIN/
@@ -99,7 +99,7 @@ archive_e_drive/
 data/rl_replays/
 
 # WikiLife Phase 2 - FN-FIX runtime & integrity lock
-fn_fix_memory.jsonl
+fn_fix_memory.json
 backups/
 *.bak_*
 *.legacy_bak_*
@@ -110,7 +110,7 @@ fn_warp/**/*.obj
 fn_warp/**/*.bak
 fn_warp/**/__pycache__/
 lua_core/luajit.exe
-lua_core/*.jsonl
+lua_core/*.json
 lua_core/*.log
 
 # Prevent duplicate skill sync copies
