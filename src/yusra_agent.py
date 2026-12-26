@@ -7,7 +7,7 @@ import urllib.request
 
 OLLAMA_CHAT_URL = "http://127.0.0.1:11434/api/chat"
 MODEL_NAME      = "wikilife-yusra"
-ALLOWED_ROOT    = os.path.abspath(r"D:\projects")
+ALLOWED_ROOT    = os.path.abspath(r"G:\userfn-git\repos")
 RL_API_HOST     = "127.0.0.1"
 RL_API_PORT     = 49125
 
