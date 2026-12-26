@@ -20,7 +20,7 @@
 | **PATH-01: البنية والتحكم** | `BR01`..`BR03` | قفل الجذع `main`، محرك `Blob/Tree/Commit`، وتأمين `SSH` |
 | **PATH-02: إدارة المعرفة** | `BR04`..`BR06` | قرارات `ADR-0001..0012`، أرشفة `Snapshots`، وصياغة يسرى |
 | **PATH-03: التطوير والبرمجة** | `BR07`..`BR09` | فروع `Git-flow`، محولات السحابة، وفحص `GitHub Actions` |
-| **PATH-04: النشر والإحاطة** | `BR10`..`BR12` | بيانات `JSON-LD`، معايير `NPOV`، ومقاييس `FN Telemetry` |
+| **PATH-04: النشر والإحاطة** | `BR10`..`BR12` | بيانات `JSON`، معايير `NPOV`، ومقاييس `FN Telemetry` |
 
 ## 4. اختصاراتي السريعة (Quick Commands)
 - فحص النظام: `python tests/verify_all.py`

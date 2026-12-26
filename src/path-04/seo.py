@@ -1,5 +1,5 @@
 """
-PATH04-BR10: تهيئة محركات البحث SEO و JSON-LD
+PATH04-BR10: تهيئة محركات البحث SEO و JSON
 Part of WikiLife Core Architecture (PATH-04).
 """
 
