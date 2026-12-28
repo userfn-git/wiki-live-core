@@ -1,77 +1,196 @@
 {
-  "version": 2,
   "skills": {
+    "build-in-public-post": {
+      "commit": "6b6667c3dc5165a6f6f7b476aa07e0d37d170b90",
+      "computedHash": "5247a325fdff2fc87b606b1d08969dfbc451b1efd02ff4bee7cb9d30df24b4e7",
+      "skillPath": "skills/official/build-in-public-post/SKILL.md",
+      "source": "Memories-ai-labs/Luci-skills",
+      "sourceType": "github"
+    },
+    "daily-standup": {
+      "commit": "6b6667c3dc5165a6f6f7b476aa07e0d37d170b90",
+      "computedHash": "89bc832f6ef9922e921beec61a3cfa98bb1fe1e3eb269755b5c395d18ec1749e",
+      "skillPath": "skills/official/daily-standup/SKILL.md",
+      "source": "Memories-ai-labs/Luci-skills",
+      "sourceType": "github"
+    },
     "deploy-to-vercel": {
-      "source": "git@github.com:vercel-labs/agent-skills.git",
-      "sourceUrl": "git@github.com:vercel-labs/agent-skills.git",
       "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
-      "sourceType": "git",
+      "computedHash": "66b99dfa063b1c405155e9bffd99c04ca3e312e81b168d540b757bb194b7400a",
       "skillPath": "skills/deploy-to-vercel/SKILL.md",
-      "computedHash": "66b99dfa063b1c405155e9bffd99c04ca3e312e81b168d540b757bb194b7400a"
+      "source": "git@github.com:vercel-labs/agent-skills.git",
+      "sourceType": "git",
+      "sourceUrl": "git@github.com:vercel-labs/agent-skills.git"
+    },
+    "distill-my-life": {
+      "commit": "6b6667c3dc5165a6f6f7b476aa07e0d37d170b90",
+      "computedHash": "0d96a57f265631cb29c25fd15a1637beff168cda96a45659e5f8174501a78d8f",
+      "skillPath": "skills/official/distill-my-life/SKILL.md",
+      "source": "Memories-ai-labs/Luci-skills",
+      "sourceType": "github"
+    },
+    "luci": {
+      "commit": "6b6667c3dc5165a6f6f7b476aa07e0d37d170b90",
+      "computedHash": "487c26dbb4afe5987caec5377598ee5d86bcc32c1824ac01239574b39810309c",
+      "skillPath": "skills/official/luci/SKILL.md",
+      "source": "Memories-ai-labs/Luci-skills",
+      "sourceType": "github"
+    },
+    "luci-profile": {
+      "commit": "6b6667c3dc5165a6f6f7b476aa07e0d37d170b90",
+      "computedHash": "c5df867a1f6ef082362b5fec516831587c007b0b3f710d8c5f86d9ca864dddd8",
+      "skillPath": "skills/official/luci-profile/SKILL.md",
+      "source": "Memories-ai-labs/Luci-skills",
+      "sourceType": "github"
+    },
+    "luci-setup": {
+      "commit": "6b6667c3dc5165a6f6f7b476aa07e0d37d170b90",
+      "computedHash": "1fbde4495fb1a7ed7f599642738bd91ba4701802b9dc553fac7e1f92dcc83a15",
+      "skillPath": "skills/official/luci-setup/SKILL.md",
+      "source": "Memories-ai-labs/Luci-skills",
+      "sourceType": "github"
+    },
+    "luci-todos": {
+      "commit": "6b6667c3dc5165a6f6f7b476aa07e0d37d170b90",
+      "computedHash": "a52d000990c2b330ff7b0a3a7f5627575ad43e0d875320c17b328aab269862b2",
+      "skillPath": "skills/official/luci-todos/SKILL.md",
+      "source": "Memories-ai-labs/Luci-skills",
+      "sourceType": "github"
+    },
+    "meeting-follow-up": {
+      "commit": "6b6667c3dc5165a6f6f7b476aa07e0d37d170b90",
+      "computedHash": "4ee035aee5bd0bc2fe028435bde1151daf25a5bdbe0c4b572268a3f1879dd951",
+      "skillPath": "skills/official/meeting-follow-up/SKILL.md",
+      "source": "Memories-ai-labs/Luci-skills",
+      "sourceType": "github"
+    },
+    "pick-up-where-i-left-off": {
+      "commit": "6b6667c3dc5165a6f6f7b476aa07e0d37d170b90",
+      "computedHash": "6df619d5631bf798853fc90c22eb998cb2705fcd791e5f69d8a5e3e3ca9735dc",
+      "skillPath": "skills/official/pick-up-where-i-left-off/SKILL.md",
+      "source": "Memories-ai-labs/Luci-skills",
+      "sourceType": "github"
+    },
+    "pr-write-up": {
+      "commit": "6b6667c3dc5165a6f6f7b476aa07e0d37d170b90",
+      "computedHash": "856d4f74ab966722ac9a115b0fc23b178f1ad8a25e806bf707feb7ae59402993",
+      "skillPath": "skills/official/pr-write-up/SKILL.md",
+      "source": "Memories-ai-labs/Luci-skills",
+      "sourceType": "github"
+    },
+    "pre-meeting-brief": {
+      "commit": "6b6667c3dc5165a6f6f7b476aa07e0d37d170b90",
+      "computedHash": "9da10627579d91ce8049e6258e99642fdf6b9f4788ccaa9f05724b1803222b7c",
+      "skillPath": "skills/official/pre-meeting-brief/SKILL.md",
+      "source": "Memories-ai-labs/Luci-skills",
+      "sourceType": "github"
+    },
+    "reading-notes": {
+      "commit": "6b6667c3dc5165a6f6f7b476aa07e0d37d170b90",
+      "computedHash": "a48725b06c087b51d113afcf945205e2fabe1ae47f018c63fdde5ac48347429d",
+      "skillPath": "skills/official/reading-notes/SKILL.md",
+      "source": "Memories-ai-labs/Luci-skills",
+      "sourceType": "github"
+    },
+    "summarize-meeting": {
+      "commit": "6b6667c3dc5165a6f6f7b476aa07e0d37d170b90",
+      "computedHash": "9894af225ede3dd10cc47f76bf2446f3c6d2075851f0f794e4ecfdd560115d1f",
+      "skillPath": "skills/official/summarize-meeting/SKILL.md",
+      "source": "Memories-ai-labs/Luci-skills",
+      "sourceType": "github"
+    },
+    "time-audit": {
+      "commit": "6b6667c3dc5165a6f6f7b476aa07e0d37d170b90",
+      "computedHash": "05934594717337d532a58e1a0b6cc7f3991d496518895b07c93d5777bf5e2f8c",
+      "skillPath": "skills/official/time-audit/SKILL.md",
+      "source": "Memories-ai-labs/Luci-skills",
+      "sourceType": "github"
+    },
+    "timesheet": {
+      "commit": "6b6667c3dc5165a6f6f7b476aa07e0d37d170b90",
+      "computedHash": "d81da34ab5b86b3f5d7e2a9a7d92f6b75d9ccb04094c9c1a225cb16989f0c427",
+      "skillPath": "skills/official/timesheet/SKILL.md",
+      "source": "Memories-ai-labs/Luci-skills",
+      "sourceType": "github"
     },
     "vercel-cli-with-tokens": {
-      "source": "git@github.com:vercel-labs/agent-skills.git",
-      "sourceUrl": "git@github.com:vercel-labs/agent-skills.git",
       "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
-      "sourceType": "git",
+      "computedHash": "a294080c5464284c5ed06bde9e5bf0fb16981958600f4ae829eaab5d7f17d29a",
       "skillPath": "skills/vercel-cli-with-tokens/SKILL.md",
-      "computedHash": "a294080c5464284c5ed06bde9e5bf0fb16981958600f4ae829eaab5d7f17d29a"
+      "source": "git@github.com:vercel-labs/agent-skills.git",
+      "sourceType": "git",
+      "sourceUrl": "git@github.com:vercel-labs/agent-skills.git"
     },
     "vercel-composition-patterns": {
-      "source": "git@github.com:vercel-labs/agent-skills.git",
-      "sourceUrl": "git@github.com:vercel-labs/agent-skills.git",
       "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
-      "sourceType": "git",
+      "computedHash": "f711ed8b16162eaa712abbcdbbae6c926f86c57e60127735fecc3ad0dd85b3fa",
       "skillPath": "skills/composition-patterns/SKILL.md",
-      "computedHash": "f711ed8b16162eaa712abbcdbbae6c926f86c57e60127735fecc3ad0dd85b3fa"
+      "source": "git@github.com:vercel-labs/agent-skills.git",
+      "sourceType": "git",
+      "sourceUrl": "git@github.com:vercel-labs/agent-skills.git"
     },
     "vercel-optimize": {
-      "source": "git@github.com:vercel-labs/agent-skills.git",
-      "sourceUrl": "git@github.com:vercel-labs/agent-skills.git",
       "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
-      "sourceType": "git",
+      "computedHash": "f69b2d70e9928eb4ae0b0acdaabb2ba2f42ba694aa33df52b4ee41e8fb9ced60",
       "skillPath": "skills/vercel-optimize/SKILL.md",
-      "computedHash": "f69b2d70e9928eb4ae0b0acdaabb2ba2f42ba694aa33df52b4ee41e8fb9ced60"
+      "source": "git@github.com:vercel-labs/agent-skills.git",
+      "sourceType": "git",
+      "sourceUrl": "git@github.com:vercel-labs/agent-skills.git"
     },
     "vercel-react-best-practices": {
-      "source": "git@github.com:vercel-labs/agent-skills.git",
-      "sourceUrl": "git@github.com:vercel-labs/agent-skills.git",
       "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
-      "sourceType": "git",
+      "computedHash": "7991ed4fbecdac23f47c1a40c243e00a212a9e7f3604db93959b3ae11dffe299",
       "skillPath": "skills/react-best-practices/SKILL.md",
-      "computedHash": "7991ed4fbecdac23f47c1a40c243e00a212a9e7f3604db93959b3ae11dffe299"
+      "source": "git@github.com:vercel-labs/agent-skills.git",
+      "sourceType": "git",
+      "sourceUrl": "git@github.com:vercel-labs/agent-skills.git"
     },
     "vercel-react-native-skills": {
-      "source": "git@github.com:vercel-labs/agent-skills.git",
-      "sourceUrl": "git@github.com:vercel-labs/agent-skills.git",
       "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
-      "sourceType": "git",
+      "computedHash": "4c160f1f4e623b989cadb71f42a0813be574d172acf5e32a6411c87f3e28c05a",
       "skillPath": "skills/react-native-skills/SKILL.md",
-      "computedHash": "4c160f1f4e623b989cadb71f42a0813be574d172acf5e32a6411c87f3e28c05a"
+      "source": "git@github.com:vercel-labs/agent-skills.git",
+      "sourceType": "git",
+      "sourceUrl": "git@github.com:vercel-labs/agent-skills.git"
     },
     "vercel-react-view-transitions": {
-      "source": "git@github.com:vercel-labs/agent-skills.git",
-      "sourceUrl": "git@github.com:vercel-labs/agent-skills.git",
       "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
-      "sourceType": "git",
+      "computedHash": "d5bdffc1f132ae0d6d9260c260ae206d48cd83cb148e3e3b75fc1a3b94b249fa",
       "skillPath": "skills/react-view-transitions/SKILL.md",
-      "computedHash": "d5bdffc1f132ae0d6d9260c260ae206d48cd83cb148e3e3b75fc1a3b94b249fa"
+      "source": "git@github.com:vercel-labs/agent-skills.git",
+      "sourceType": "git",
+      "sourceUrl": "git@github.com:vercel-labs/agent-skills.git"
     },
     "web-design-guidelines": {
-      "source": "git@github.com:vercel-labs/agent-skills.git",
-      "sourceUrl": "git@github.com:vercel-labs/agent-skills.git",
       "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
-      "sourceType": "git",
+      "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71",
       "skillPath": "skills/web-design-guidelines/SKILL.md",
-      "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71"
+      "source": "git@github.com:vercel-labs/agent-skills.git",
+      "sourceType": "git",
+      "sourceUrl": "git@github.com:vercel-labs/agent-skills.git"
+    },
+    "weekly-review": {
+      "commit": "6b6667c3dc5165a6f6f7b476aa07e0d37d170b90",
+      "computedHash": "eaa1ab5645be10d314327127840c82301807d44ccacd3fff379c170151c3ced8",
+      "skillPath": "skills/official/weekly-review/SKILL.md",
+      "source": "Memories-ai-labs/Luci-skills",
+      "sourceType": "github"
+    },
+    "what-did-i-promise": {
+      "commit": "6b6667c3dc5165a6f6f7b476aa07e0d37d170b90",
+      "computedHash": "52f20a68c7708c2ce65a0d14135f6d0d8e067eda67928156d8de75b03885301e",
+      "skillPath": "skills/official/what-did-i-promise/SKILL.md",
+      "source": "Memories-ai-labs/Luci-skills",
+      "sourceType": "github"
     },
     "writing-guidelines": {
-      "source": "git@github.com:vercel-labs/agent-skills.git",
-      "sourceUrl": "git@github.com:vercel-labs/agent-skills.git",
       "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
-      "sourceType": "git",
+      "computedHash": "fe1390adbe2f7ba68d5fb85d3b14a1d55e71ce04cff5c175245c550d1c3a6f7e",
       "skillPath": "skills/writing-guidelines/SKILL.md",
-      "computedHash": "fe1390adbe2f7ba68d5fb85d3b14a1d55e71ce04cff5c175245c550d1c3a6f7e"
+      "source": "git@github.com:vercel-labs/agent-skills.git",
+      "sourceType": "git",
+      "sourceUrl": "git@github.com:vercel-labs/agent-skills.git"
     }
-  }
+  },
+  "version": 2
 }

@@ -1,0 +1,41 @@
+{
+  "profile_name": "FN_RL_240Hz",
+  "epic_app_name": "Sugar",
+  "epic_install_dir": "D:\\Epic Games\\rocketleague",
+  "hardware": {
+    "mouse": "Logitech G502 X (PID 0xC099)",
+    "keyboard": "Logitech PRO X 60 (PID 0x40AF)",
+    "polling_rate_hz": 1000
+  },
+  "mouse_bindings": {
+    "G1_arg1": { "action": "Boost", "game_key": "LeftMouseButton", "speed_cap_uus": 2300 },
+    "G2_arg2": { "action": "Jump", "game_key": "RightMouseButton", "secondary_jump_key": "K", "dodge_window_s": 1.25 },
+    "G3_arg3": { "action": "EngineToggle", "game_key": "MiddleMouseButton", "log": "[FN_PHYSICS_ENGINE] >> ENGINE ON / ENGINE OFF" },
+    "G4_arg4": { "action": "AirRollRight", "game_key": "E" },
+    "G5_arg5": { "action": "WavedashToggle", "secondary_jump_key": "K" },
+    "G6_arg6": { "action": "AirRollLeft", "game_key": "Q", "note": "Direct OnEvent press/release; never IsMouseButtonPressed(6)" },
+    "G7_arg7": { "action": "WavedashWaitMinus5ms", "delta_ms": -5 },
+    "G8_arg8": { "action": "WavedashWaitPlus5ms", "delta_ms": 5 }
+  },
+  "keyboard_bindings": {
+    "W": ["ThrottleForward", "PitchDown"],
+    "S": ["ThrottleReverse", "PitchUp"],
+    "A": ["SteerLeft", "YawLeft"],
+    "D": ["SteerRight", "YawRight"],
+    "Q": ["RollLeft"],
+    "E": ["RollRight"],
+    "K": ["Jump_Secondary"],
+    "LeftShift": ["Handbrake", "AirRoll"],
+    "SpaceBar": ["SecondaryCamera"]
+  },
+  "physics_constants": {
+    "tick_hz": 240,
+    "fixed_dt_s": 0.004167,
+    "ground_speed_cap_uus": 1410,
+    "boost_speed_cap_uus": 2300,
+    "gravity_uus2": -650,
+    "dodge_deadzone": 0.05,
+    "curve_exp": 1.27,
+    "pace": 1.04
+  }
+}
